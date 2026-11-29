@@ -191,6 +191,17 @@
 .bc small{font:800 11px/1.1 Tajawal,sans-serif;color:#3a1a06}
 .bval{font:400 17px/1.2 Lalezar,sans-serif;color:#4a1a7a}
 </style>
+<style>
+#cfM{z-index:120}
+.cfbox{width:min(340px,92vw);display:grid;justify-items:center;gap:8px;text-align:center;padding:18px 16px 16px;border:4px solid #2b160c;border-radius:22px;background:linear-gradient(#fff6e0,#f3d9a2);box-shadow:0 6px 0 #2b160c;animation:sheetup .25s ease-out}
+.cfbox h2{margin:0;font:400 26px/1.1 Lalezar,sans-serif;color:#3a1a06}
+.cfart{width:120px;height:110px;display:grid;place-items:center}.cfart svg,.cfart img{max-width:100%;max-height:100%}.cfart .kart svg{width:44px;height:44px}
+.cfn{font:400 21px/1.2 Lalezar,sans-serif;color:#3a1a06}
+.cfc{display:flex;align-items:center;gap:6px;padding:6px 16px;border-radius:14px;background:#2b160c;color:#ffe08a}.cfc svg{width:26px;height:26px}.cfc b{font:400 24px/1 Lalezar,sans-serif}
+.cfh{margin:0;font:700 13px/1.3 Tajawal,sans-serif;color:#6b4a35}
+.cfb{display:flex;gap:10px;margin-top:4px}.cfb .fbtn{min-width:110px}
+.cfb #cfN{background:#e8dcc8}.cfy{background:linear-gradient(#7ee07a,#2fa34a)!important;color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+</style>
 </head><body>
 <title>حارس الرمال</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2594,7 +2605,15 @@ function goldShopUI(){const ad=P.adg&&P.adg.d===today()?P.adg.n:0,left=3-ad;
   $('goldS').innerHTML=`<div class="scard go ad"><div class="stop">${ADCOIN} مجاناً</div><div class="sart">${gemPile(2,'coin')}</div><span class="sname">شاهد إعلان · باقي ${left} من 3 اليوم</span><button class="srib" data-adg="1" ${left>0?'':'disabled'} aria-label="شاهد إعلان وخذ ${ADCOIN} عملة، باقي ${left} اليوم">${left>0?'▶ شاهد':'بكرة'}</button></div>`+
     GOLDP.map((g,i)=>`<div class="scard go"><div class="stop">${g.c.toLocaleString('en')}</div><div class="sart">${gemPile(g.n,'coin')}</div><span class="sname">عملة ذهب</span><button class="srib gp" data-gc="${i}" ${P.gems<g.g?'disabled':''} aria-label="${g.c} عملة بـ ${g.g} جوهرة${P.gems<g.g?'، جواهرك ما تكفي':''}">${svg('gem')+g.g}</button></div>`).join('')}
 $('goldS').addEventListener('click',e=>{const a=e.target.closest('[data-adg]');if(a&&!a.disabled){watchAd(()=>{if(!P.adg||P.adg.d!==today())P.adg={d:today(),n:0};P.adg.n++;saveP();showReward({t:'c',v:ADCOIN},()=>menuUI())});return}
-  const b=e.target.closest('[data-gc]');if(b&&!b.disabled){const g=GOLDP[+b.dataset.gc];if(P.gems<g.g)return;P.gems-=g.g;saveP();coinsUI();showReward({t:'c',v:g.c},()=>menuUI())}});
+  const b=e.target.closest('[data-gc]');if(b&&!b.disabled){const g=GOLDP[+b.dataset.gc];if(P.gems<g.g)return;askBuy(g.c.toLocaleString('en')+(LANG==='en'?' coins':' عملة'),gemPile(g.n,'coin'),g.g,'g',()=>{if(P.gems<g.g)return;P.gems-=g.g;saveP();coinsUI();showReward({t:'c',v:g.c},()=>menuUI())})}});
+
+/* ===== v62: purchase confirmation ===== */
+function askBuy(name,art,cost,cur,yes){let m=document.getElementById('cfM');if(!m){m=document.createElement('div');m.id='cfM';m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','cfT');document.body.appendChild(m);
+    m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#cfN')){m.hidden=true;askBuy.back&&askBuy.back.focus&&askBuy.back.focus({preventScroll:true})}if(e.target.closest('#cfY')){m.hidden=true;const f=askBuy.yes;askBuy.yes=null;f&&f()}});
+    m.addEventListener('keydown',e=>{if(e.key==='Escape'){m.hidden=true}})}
+  askBuy.yes=yes;askBuy.back=document.activeElement;const have=cur==='g'?P.gems:P.coins,ic=svg(cur==='g'?'gem':'coin'),en=LANG==='en';
+  m.innerHTML=`<div class="cfbox"><h2 id="cfT">${en?'Confirm purchase':'تأكيد الشراء'}</h2><div class="cfart">${art}</div><b class="cfn">${name}</b><div class="cfc">${ic}<b>${cost.toLocaleString('en')}</b></div><p class="cfh">${en?'You have':'عندك'} ${have.toLocaleString('en')} · ${en?'after':'بعد الشراء'} ${(have-cost).toLocaleString('en')}</p><div class="cfb"><button class="fbtn" id="cfN">${en?'Cancel':'إلغاء'}</button><button class="fbtn cfy" id="cfY">${en?'Buy':'اشتر'}</button></div></div>`;
+  m.hidden=false;try{kPlay('open',.35)}catch(_){}setTimeout(()=>{const y=document.getElementById('cfY');y&&y.focus({preventScroll:true})},40)}
 function gemShopUI(){const ad=P.ad.d===today()?P.ad.n:0,left=ADMAX-ad;
   $('gemsS').innerHTML=`<div class="scard gm ad"><div class="stop">${ADGEM} مجاناً</div><div class="sart">${gemPile(1)}</div><span class="sname">شاهد إعلان · باقي ${left} من ${ADMAX} اليوم</span><button class="srib" data-ad="1" ${left>0?'':'disabled'} aria-label="شاهد إعلان وخذ ${ADGEM} جوهرة، باقي ${left} اليوم">${left>0?'▶ شاهد':'بكرة'}</button></div>`+
     GEMP.map((g,i)=>{const first=!P.gb.includes(i);return`<div class="scard gm">${first?'<span class="x2">×2</span>':''}<div class="stop">${g.g.toLocaleString('en')}</div><div class="sart">${gemPile(g.n)}</div>${first?`<span class="sname">أول مرة: ${(g.g*2).toLocaleString('en')}</span>`:'<span class="sname">&nbsp;</span>'}<button class="srib" data-gp="${i}" aria-label="${g.g} جوهرة${first?'، أول شراء ضعف '+g.g*2:''}، بسعر ${g.p} دولار">US$${g.p}</button></div>`}).join('')}
@@ -2641,7 +2660,7 @@ function wheelUI(B){const free=P.wh!==today(),tot=WHS2.reduce((a,b)=>a+b.w,0);
 function whLab(){for(const g of document.querySelectorAll('#whD .wl'))g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) rotate(${-whRot})`)}
 function whTick(){const p=$('whP');if(p){p.classList.remove('kick');void p.getBoundingClientRect();p.classList.add('kick')}
   try{if(A.ctx&&A.on&&A.fx){const t=T0();tone(A.fg,t,2100+Math.random()*200,.03,'square',.07);noise(A.fg,t,.025,.18,'highpass',3500)}}catch(e){}}
-function spinWheel(){if(whBusy)return;const free=P.wh!==today();if(!free){if(P.gems<WHGEM){$('whR').textContent='جواهرك ما تكفي';return}P.gems-=WHGEM}P.wh=today();saveP();coinsUI();sideUI();audioInit();whBusy=true;
+function spinWheel(){if(whBusy)return;const free=P.wh!==today();if(!free){if(P.gems<WHGEM){$('whR').textContent='جواهرك ما تكفي';return}if(!spinWheel.ok){askBuy(LANG==='en'?'Wheel spin':'لفّة عجلة الحظ','<span style="font-size:60px">🎡</span>',WHGEM,'g',()=>{spinWheel.ok=1;spinWheel();spinWheel.ok=0});return}P.gems-=WHGEM}P.wh=today();saveP();coinsUI();sideUI();audioInit();whBusy=true;
   $('whB').disabled=true;$('whH').disabled=true;$('whR').textContent='';$('whW').classList.add('on');
   try{if(A.ctx&&A.on&&A.fx){const t=T0();noise(A.fg,t,.6,.25,'bandpass',700,2,2400)}}catch(e){}
   const tot=WHS2.reduce((a,b)=>a+b.w,0);let x=Math.random()*tot,i=0;while(x>=WHS2[i].w){x-=WHS2[i].w;i++}
@@ -2717,7 +2736,7 @@ function vipShopUI(){const dl=vipOn()?Math.ceil((P.vip.until-Date.now())/864e5):
     return`<div class="scard sp ${o.cls}">${o.id==='gkb'?'<span class="x2 rare">نادر</span>':''}<div class="stop">${o.n}</div><div class="sart">${art}</div>${o.id==='gkb'?`<span class="sname"><span class="sr">${o.d}</span><span class="bval" aria-hidden="true">${LANG==='en'?'4 rewards in one bundle':'4 جوائز في حزمة وحدة'}</span></span>`:`<span class="sname">${o.d}</span>`}${btn}</div>`}).join('')}
 let spBuy=null;
 $('vipS').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b||b.disabled)return;const o=SPEC.find(x=>x.id===b.dataset.sp);
-  if(o.g){if(P.gems<o.g)return;P.gems-=o.g;P.keys.g++;P.keys.s++;P.keys.b+=5;saveP();coinsUI();showReward({t:'c',v:10000},()=>{toast('+1 مفتاح ذهبي +1 فضي +5 برونزي');menuUI()});return}
+  if(o.g){if(P.gems<o.g)return;askBuy(o.n,`<span class="kart">${keySvg('g')}${keySvg('s')}${keySvg('b')}</span>`,o.g,'g',()=>{if(P.gems<o.g)return;P.gems-=o.g;P.keys.g++;P.keys.s++;P.keys.b+=5;saveP();coinsUI();showReward({t:'c',v:10000},()=>{toast('+1 مفتاح ذهبي +1 فضي +5 برونزي');menuUI()})});return}
   spBuy=o.id;openFeat('spb')});
 function spbUI(B){const o=SPEC.find(x=>x.id===spBuy);B.innerHTML=`<div style="display:grid;justify-items:center;gap:8px;text-align:center"><b style="font:400 30px/1.1 Lalezar,sans-serif;color:#3a1a06">${o.n}</b><p class="fsub">${o.d}</p><p class="fsub">السعر في التطبيق: ${o.p}${o.id==='vip'?' في الشهر':''}. هذي نسخة تجريبية، فالشراء الحين ما ياخذ فلوس، وفي التطبيق بيكون عن طريق App Store و Google Play.</p><button class="fbtn fbig" id="spOk">خذها (تجربة)</button></div>`}
 function featClick4(e){const t=e.target;
@@ -3003,9 +3022,9 @@ function showOdds(id){const c=CHB[id],tot=c.w.reduce((a,b)=>a+b,0);$('odT').text
 $('odX').onclick=()=>{$('oddsM').hidden=true};$('oddsM').addEventListener('click',e=>{if(e.target===$('oddsM'))$('oddsM').hidden=true});
 $('cht').addEventListener('click',e=>{const inf=e.target.closest('.sinfo');if(inf){showOdds(inf.dataset.i);return}
   const b=e.target.closest('.srib');if(!b||b.disabled||b.dataset.sp!==undefined||b.dataset.gp!==undefined||b.dataset.ad!==undefined||b.dataset.adg!==undefined||b.dataset.gc!==undefined)return;
-  if(b.dataset.o!==undefined){const o=offersToday()[+b.dataset.o];if(!o||P.offers.b.includes(o.i)||P.coins<o.p)return;P.coins-=o.p;P.offers.b.push(o.i);const it={u:P.uid++,s:o.s,t:o.t,r:o.r,l:1,n:1};P.inv.push(it);saveP();revealItem(it,'عرض اليوم');menuUI();return}
+  if(b.dataset.o!==undefined){const o=offersToday()[+b.dataset.o];if(!o||P.offers.b.includes(o.i)||P.coins<o.p)return;if(!b.dataset.ok){askBuy(IT[o.s][o.t].n+' · '+RAR[o.r].n,`<span class="tile r${o.r}" style="--ts:110px">${itIco({s:o.s,t:o.t,r:o.r})}</span>`,o.p,'c',()=>{b.dataset.ok=1;b.click();delete b.dataset.ok});return}P.coins-=o.p;P.offers.b.push(o.i);const it={u:P.uid++,s:o.s,t:o.t,r:o.r,l:1,n:1};P.inv.push(it);saveP();revealItem(it,'عرض اليوم');menuUI();return}
   if(e.target.closest('[data-kc]'))return;if(b.dataset.adc!==undefined){watchAd(()=>{if(!P.adc||P.adc.d!==today())P.adc={d:today(),n:0};P.adc.n++;saveP();openChest('wood');menuUI()});return}
-  const id=b.dataset.c,c=CHB[id];if(id==='daily'){if(P.daily===today())return;P.daily=today()}else{if(P.gems<c.p)return;P.gems-=c.p}saveP();openChest(id);menuUI()});
+  const id=b.dataset.c,c=CHB[id];if(id==='daily'){if(P.daily===today())return;P.daily=today();saveP();openChest(id);menuUI()}else{if(P.gems<c.p)return;askBuy(c.n+' ×'+c.q,chestSvg(id),c.p,'g',()=>{if(P.gems<c.p)return;P.gems-=c.p;saveP();openChest(id);menuUI()})}});
 function revealItem(it,title){audioInit();openChest.it=it;openChest.items=[it];$('opI').className='opitem';clearTimeout(openChest.t1);clearTimeout(openChest.t2);const R=RAR[it.r];
   $('opC').hidden=true;$('opR').className='rays on'+(it.r?' r'+it.r:'');$('opI').innerHTML=rcard(it);$('opI').hidden=false;$('opB').hidden=false;$('opT').textContent=title+': '+R.n;$('opT').style.color=R.c;$('open').hidden=false;
   $('opEq').textContent=P.eq[it.s]?'بدّلها وجهّزها':'جهّزها الآن';sfx.chest(it.r);$('opEq').focus({preventScroll:true});$('live').textContent='اشتريت '+IT[it.s][it.t].n+'، '+R.n+'. '+iText(it)}
@@ -3149,7 +3168,7 @@ $('skB').onclick=openSkins;
 $('skX').onclick=()=>{$('skinM').hidden=true;menuUI()};$('skinM').addEventListener('click',e=>{if(e.target===$('skinM')){$('skinM').hidden=true;menuUI()}});
 $('skT').onclick=e=>{const b=e.target.closest('button');if(!b)return;skTab=b.dataset.k;skinUI();$('skT').querySelector(`[data-k="${skTab}"]`).focus()};
 $('skG').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;const t=b.dataset.t,pr=skPrice(skTab,t);
-  if(!skOwn(skTab,t)){if(P.coins<pr)return;P.coins-=pr;P.own[skTab+':'+t]=1;try{sfx.chest(2)}catch(_){}}
+  if(!skOwn(skTab,t)){if(P.coins<pr)return;if(!b.dataset.ok){askBuy(b.getAttribute('aria-label')||b.textContent.trim(),b.querySelector('svg,img')?b.querySelector('svg,img').outerHTML:'',pr,'c',()=>{b.dataset.ok=1;b.click();delete b.dataset.ok});return}P.coins-=pr;P.own[skTab+':'+t]=1;try{sfx.chest(2)}catch(_){}}
   P.sk[skTab]=t;saveP();C.wls='';skinUI();coinsUI();for(const x of document.querySelectorAll('.ni'))x.innerHTML=svg(x.dataset.i);
   const nb=$('skG').querySelector('.skc.on button');if(nb)nb.focus();try{say((skTab==='char'?CHRN[t]:SETN[t])+' صار مستخدم')}catch(_){}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b)sfx.click(b)});

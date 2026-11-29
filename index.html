@@ -139,6 +139,49 @@
 .ttr{position:absolute;top:4px;inset-inline-start:4px;z-index:2;background:#ffd34a;color:#3a1a06;border:2px solid #3a1a06;border-radius:8px;padding:0 5px;font:800 11px/1.5 Tajawal,sans-serif}
 .rays.rarew{filter:hue-rotate(-20deg) saturate(1.6) brightness(1.2)}
 </style>
+<style>
+/* ===== v61 chest opening ===== */
+#open .opbox{position:relative}
+.opstage{min-height:360px;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:visible}
+.opglow{position:absolute;left:50%;top:50%;width:min(420px,100vw);aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(.7 + var(--gl,.35)*.6));border-radius:50%;pointer-events:none;transition:transform .35s,opacity .35s;opacity:.85;
+  background:radial-gradient(circle,var(--gc,rgba(255,230,160,.55)) 0%,rgba(0,0,0,0) 62%)}
+.opglow::after{content:'';position:absolute;inset:18%;border-radius:50%;border:3px solid var(--gc2,rgba(255,240,200,.5));opacity:0}
+.opglow.on{transform:translate(-50%,-50%) scale(1.15);opacity:1;animation:glowp 2.4s ease-in-out infinite}
+.opglow.on::after{animation:ringo 2.4s ease-out infinite}
+.opglow.g0{--gc:rgba(230,236,240,.45);--gc2:rgba(255,255,255,.6)}.opglow.g1{--gc:rgba(80,160,255,.55);--gc2:rgba(140,200,255,.7)}.opglow.g2{--gc:rgba(190,110,255,.6);--gc2:rgba(220,170,255,.75)}.opglow.g3{--gc:rgba(255,200,60,.7);--gc2:rgba(255,230,140,.85)}.opglow.gx{--gc:rgba(255,120,40,.7);--gc2:rgba(255,215,90,.9)}
+@keyframes glowp{50%{transform:translate(-50%,-50%) scale(1.25)}}@keyframes ringo{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+.opfx{position:absolute;inset:-10% 0 0;pointer-events:none;overflow:hidden}
+.opfx i{position:absolute;bottom:-10px;left:var(--x);width:var(--s);height:var(--s);background:var(--vs6) center/contain no-repeat;opacity:0;animation:oprise var(--t) var(--d) linear infinite;filter:drop-shadow(0 0 4px rgba(255,230,150,.8))}
+@keyframes oprise{0%{transform:translateY(0) scale(.4) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-360px) scale(1) rotate(180deg);opacity:0}}
+.opped{position:absolute;left:50%;bottom:22px;width:min(240px,64vw);height:46px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,240,200,.45),rgba(255,200,120,.15) 55%,transparent 72%);pointer-events:none}
+.opchest{outline:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.opchest:focus-visible{filter:drop-shadow(0 0 10px #fff)}
+.opchest.idle{animation:opbob 1.8s ease-in-out infinite}
+@keyframes opbob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.opchest.knock{animation:opknock .4s ease-out}
+.opchest.k2{animation:opknock2 .45s ease-out}.opchest.k3{animation:opknock3 .5s ease-out}
+@keyframes opknock{0%{transform:scale(1)}25%{transform:scale(1.12,.9) rotate(-6deg)}55%{transform:scale(.95,1.08) rotate(5deg)}100%{transform:scale(1)}}
+@keyframes opknock2{0%{transform:scale(1)}20%{transform:scale(1.18,.86) rotate(8deg) translateY(4px)}50%{transform:scale(.92,1.12) rotate(-8deg) translateY(-10px)}100%{transform:scale(1)}}
+@keyframes opknock3{0%{transform:scale(1)}20%{transform:scale(1.22,.82) rotate(-10deg)}50%{transform:scale(.9,1.16) rotate(10deg) translateY(-16px)}100%{transform:scale(1.05)}}
+.opflash{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff,rgba(255,240,190,.6) 40%,transparent 70%)}
+.opflash.go{animation:opfl .7s ease-out}
+.opflash.go.r3{background:radial-gradient(circle,#fff,rgba(255,210,70,.8) 40%,transparent 70%)}.opflash.go.r2{background:radial-gradient(circle,#fff,rgba(200,130,255,.8) 40%,transparent 70%)}
+@keyframes opfl{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(14)}}
+.opitem.one{display:grid;place-items:center}
+.opcard{position:relative;display:grid;justify-items:center;gap:6px;animation:opcard .55s cubic-bezier(.2,1.4,.4,1) both}
+.opcard .rtile{animation:none}
+.opcard .beam{position:absolute;left:50%;bottom:30%;width:120px;height:420px;transform:translateX(-50%);background:linear-gradient(to top,color-mix(in srgb,var(--rc) 70%,transparent),transparent);filter:blur(6px);opacity:.75;z-index:-1;animation:opbeam 1.4s ease-in-out infinite alternate;pointer-events:none}
+.opcard .rn{font:400 26px/1 Lalezar,sans-serif;color:var(--rc);text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 14px color-mix(in srgb,var(--rc) 60%,transparent)}
+.opcard .rtile{width:190px}.opcard .rtile .tile{--ts:170px}
+.opcard.r3 .tile,.opcard.rw .tile{box-shadow:0 0 22px 6px color-mix(in srgb,var(--rc) 70%,transparent)}
+@keyframes opcard{0%{transform:translateY(120px) scale(.2) rotateY(90deg);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes opbeam{to{opacity:.4;width:150px}}
+.opn{margin:0;font:800 15px/1.3 Tajawal,sans-serif;color:#ffe9b8;min-height:20px;animation:opblink 1.2s ease-in-out infinite}
+@keyframes opblink{50%{opacity:.55}}
+.ops{margin-top:-4px;opacity:.85}
+@media(prefers-reduced-motion:reduce){.opfx,.opglow.on,.opglow.on::after,.opchest.idle,.opcard .beam,.opn{animation:none}}
+#root.lite .opfx{display:none}
+</style>
 </head><body>
 <title>حارس الرمال</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1355,7 +1398,7 @@ svg.spr{overflow:hidden}
 <div class="modal" id="open" hidden role="dialog" aria-modal="true" aria-labelledby="opT">
   <div class="opbox">
     <h2 id="opT">صندوق</h2>
-    <div class="opstage"><div class="rays" id="opR"></div><div class="opchest" id="opC"></div><div class="opitem" id="opI" hidden></div></div>
+    <div class="opstage" id="opSt"><div class="opglow" id="opR"></div><div class="opfx" id="opF" aria-hidden="true"></div><div class="opflash" id="opFl" aria-hidden="true"></div><div class="opped" aria-hidden="true"></div><div class="opchest" id="opC" role="button" tabindex="0"></div><div class="opitem" id="opI" hidden></div></div><p class="opn" id="opN" aria-live="polite"></p><button class="btn ghost sm ops" id="opS">اكشف الكل</button>
     <div class="btns" id="opB" hidden><button class="btn alt" id="opEq">جهّزها الآن</button><button class="btn ghost" id="opOk">تمام</button></div>
   </div>
 </div>
@@ -1546,7 +1589,7 @@ const sfx={
   mhit(){if(!ok('mh',300,1))return;if(kPlay('thud',.55,.8)){kPlay('fanfare',.35);return}const t=T0();tone(A.fg,t,90,.5,'sine',.5,40);noise(A.fg,t,.4,.5,'lowpass',2000,1,200);[0,4,7,11,14].forEach((d,i)=>tone(A.fg,t+.1+i*.05,nf(d,2),.3,'triangle',.12))},
   pop(r){if(!ok('pp',60,1))return;if(kPlay('pop'+Math.min(3,r|0),.42))return;const t=T0();tone(A.fg,t,nf(4+r*2,2),.15,'triangle',.14,nf(7+r*2,2))},
   rattle(){if(!ok('rt',300,1))return;if(kPlay('rattle',.6))return;const t=T0();for(let i=0;i<7;i++){tone(A.fg,t+i*.15,150+rnd()*80,.07,'square',.09,90);noise(A.fg,t+i*.15,.05,.12,'bandpass',900,2)}},
-  chest(r){if(!ok('ch',200,1))return;const t=T0();if(!kv('creak',.6,1,1.1))noise(A.fg,t,.2,.3,'lowpass',600);const n=[3,4,6,9][r];for(let i=0;i<n;i++)pluck(A.fg,t+.15+i*.07,nf(i*2%14,1),.35,.5);if(r>=2)tone(A.fg,t+.15,98,1.4,'sine',.22);if(r===3)noise(A.fg,t+.15,1.2,.2,'highpass',6000,1,0,.4)},
+  chest(r){if(!ok('ch',200,1))return;if(typeof chestTune==='function'&&aOk()){chestTune(r,1);return}const t=T0();if(!kv('creak',.6,1,1.1))noise(A.fg,t,.2,.3,'lowpass',600);const n=[3,4,6,9][r];for(let i=0;i<n;i++)pluck(A.fg,t+.15+i*.07,nf(i*2%14,1),.35,.5);if(r>=2)tone(A.fg,t+.15,98,1.4,'sine',.22);if(r===3)noise(A.fg,t+.15,1.2,.2,'highpass',6000,1,0,.4)},
   p_storm(){if(!ok('ps',300))return;if(kPlay('pwr',.4)){kPlay('storm',.55);return}sfx.fanfare();const t=T0()+.25;noise(A.fg,t,.5,.4,'bandpass',800,3,6000);[0,.08,.16,.24].forEach(k=>tone(A.fg,t+k,3200+k*5000,.18,'triangle',.08,5200))},
   p_shield(){if(!ok('ps',300))return;if(kPlay('pwr',.4)){kPlay('shield',.5);return}sfx.fanfare();const t=T0()+.2;[[110,.3],[165,.2],[277,.12],[392,.06]].forEach(([f,v])=>tone(A.fg,t,f,2.2,'sine',v,0,.01))},
   p_swift(){if(!ok('ps',300))return;if(kPlay('pwr',.4)){kPlay('swift',.45);return}sfx.fanfare();const t=T0()+.2;for(let i=0;i<10;i++)noise(A.fg,t+i*.03+rnd()*.02,.03,.35,'highpass',4500);tone(A.fg,t,1600,.4,'sawtooth',.12,180)},
@@ -2958,15 +3001,51 @@ function revealItem(it,title){audioInit();openChest.it=it;openChest.items=[it];$
   $('opC').hidden=true;$('opR').className='rays on'+(it.r?' r'+it.r:'');$('opI').innerHTML=rcard(it);$('opI').hidden=false;$('opB').hidden=false;$('opT').textContent=title+': '+R.n;$('opT').style.color=R.c;$('open').hidden=false;
   $('opEq').textContent=P.eq[it.s]?'بدّلها وجهّزها':'جهّزها الآن';sfx.chest(it.r);$('opEq').focus({preventScroll:true});$('live').textContent='اشتريت '+IT[it.s][it.t].n+'، '+R.n+'. '+iText(it)}
 function openChest(k){audioInit();dmDay();P.dm.chest++;const c=CHB[k],its=[];for(let i=0;i<c.q;i++)its.push(rollItem(c.w));let rareW=null;if((k==='silver'&&rnd()<.08)||(k==='gold'&&rnd()<.25)){const ts=['spear','censer','whip'],o=its[0];o.s='weapon';o.t=ts[(rnd()*3)|0];o.r=Math.max(1,o.r);rareW=o}if(k==='daily')P.coins+=50;saveP();coinsUI();openChest.items=its;openChest.it=its[0];
-  const best=Math.max(...its.map(i=>i.r)),m=$('open');$('opT').textContent=c.n+(c.q>1?' ×'+c.q:'');$('opT').style.color='';$('opC').innerHTML=chestSvg(k);$('opC').className='opchest shake';$('opC').hidden=false;$('opI').hidden=true;$('opI').className='opitem'+(its.length>1?' multi':'');$('opB').hidden=true;$('opR').className='rays';m.hidden=false;sfx.rattle();
-  clearTimeout(openChest.t1);clearTimeout(openChest.t2);
-  openChest.t1=setTimeout(()=>{$('opC').className='opchest burst';{const o=sprSvg('chest','chest_open');if(o)$('opC').innerHTML=o}$('opR').className='rays on'+(rareW?' r3 rarew':best?' r'+best:'');sfx.chest(rareW?3:best);if(rareW){announce('سلاح نادر!',0,1);try{kPlay('pwr',.5);kPlay('streak',.4)}catch(_){}}else if(best===3)announce('أسطوري!',0,1);else if(best===2)announce('ملحمي!',0,1);
-    openChest.t2=setTimeout(()=>{$('opC').hidden=true;$('opI').innerHTML=its.map((it,i)=>rcard(it,i*.22)).join('');$('opI').hidden=false;its.forEach((it,i)=>setTimeout(()=>sfx.pop(it.r),i*220));
-      setTimeout(()=>{$('opB').hidden=false;const R=RAR[best];$('opT').textContent=rareW?(LANG==='en'?'Rare weapon: ':'سلاح نادر: ')+IT.weapon[rareW.t].n+'!':its.length>1?'حصلت على '+its.length+' قطع!':R.n+'!';$('opT').style.color=rareW?'#ffd34a':R.c;
-        $('opEq').textContent=its.length>1?'عرض في المعدات':(P.eq[its[0].s]?'بدّلها وجهّزها':'جهّزها الآن');$('opEq').focus({preventScroll:true});
-        $('live').textContent='حصلت على: '+its.map(it=>IT[it.s][it.t].n+'، '+RAR[it.r].n).join('. ')+(mergeCount()?'. عندك قطع مكررة تقدر تدمجها في المعدات.':'')},its.length*220+200)},420)},1100)}
+  its.sort((a,b)=>(a===rareW)-(b===rareW)||a.r-b.r);/* best item revealed last */
+  const best=Math.max(...its.map(i=>i.r)),m=$('open'),O=openChest;O.st={k,its,i:-1,taps:0,phase:'closed',best,rareW,need:k==='daily'||k==='wood'?2:3};
+  $('opT').textContent=c.n+(c.q>1?' ×'+c.q:'');$('opT').style.color='';$('opC').innerHTML=chestSvg(k);$('opC').className='opchest idle';$('opC').hidden=false;$('opC').style.setProperty('--sh',0);
+  $('opI').hidden=true;$('opI').className='opitem';$('opI').innerHTML='';$('opB').hidden=true;$('opR').className='opglow g'+(rareW?'x':best);$('opR').style.setProperty('--gl',.35);$('opF').innerHTML=opSparks(14);
+  $('opN').textContent=LANG==='en'?'Tap the chest':'اضغط على الصندوق';$('opN').hidden=false;$('opS').hidden=false;m.hidden=false;clearTimeout(O.t1);clearTimeout(O.t2);
+  $('opC').setAttribute('aria-label',(LANG==='en'?'Tap to open ':'اضغط لفتح ')+c.n);setTimeout(()=>$('opC').focus({preventScroll:true}),60)}
+function opSparks(n){let h='';for(let i=0;i<n;i++)h+=`<i style="--x:${(Math.random()*100).toFixed(1)}%;--d:${(Math.random()*4).toFixed(2)}s;--t:${(3+Math.random()*3).toFixed(2)}s;--s:${(6+Math.random()*12).toFixed(0)}px"></i>`;return h}
+function opTap(){const O=openChest,st=O.st;if(!st)return;
+  if(st.phase==='closed'){st.taps++;audioInit();chestKnock(st.taps,st.need);const sh=st.taps/st.need;$('opC').style.setProperty('--sh',sh);$('opC').className='opchest knock';void $('opC').offsetWidth;$('opC').className='opchest knock k'+Math.min(3,st.taps);$('opR').style.setProperty('--gl',.35+sh*.5);
+    if(st.taps>=st.need){st.phase='open';opBurst();}else{const left=st.need-st.taps;$('opN').textContent=LANG==='en'?'Tap '+left+' more':'اضغط '+(left===1?'مرة كمان':left+' مرات كمان')}return}
+  if(st.phase==='reveal')opNext()}
+function opBurst(){const O=openChest,st=O.st;$('opC').className='opchest burst';{const o=sprSvg('chest','chest_open');if(o)$('opC').innerHTML=o}
+  $('opR').classList.add('on');$('opFl').className='opflash';void $('opFl').offsetWidth;$('opFl').className='opflash go';chestTune(st.rareW?4:st.best,st.its.length);
+  if(st.rareW){announce('سلاح نادر!',0,1)}else if(st.best===3)announce('أسطوري!',0,1);else if(st.best===2)announce('ملحمي!',0,1);
+  O.t1=setTimeout(()=>{$('opC').hidden=true;st.phase='reveal';opNext()},520)}
+function opNext(){const O=openChest,st=O.st;st.i++;const its=st.its;if(st.i>=its.length){opDone();return}
+  const it=its[st.i],R=RAR[it.r],rw=it===st.rareW,left=its.length-st.i-1;
+  $('opI').hidden=false;$('opI').className='opitem one';$('opI').innerHTML=`<div class="opcard r${it.r}${rw?' rw':''}" style="--rc:${rw?'#ffd34a':R.c}"><i class="beam"></i>${rcard(it,0)}<b class="rn">${rw?(LANG==='en'?'Rare weapon!':'سلاح نادر!'):R.n}</b></div>`;
+  $('opR').className='opglow on g'+(rw?'x':it.r);itemChime(rw?4:it.r);if(it.r>=2||rw){$('opFl').className='opflash';void $('opFl').offsetWidth;$('opFl').className='opflash go r'+it.r}
+  $('opN').textContent=left?(LANG==='en'?'Tap for the next item · '+left+' left':'اضغط للقطعة الجاية · باقي '+left):(LANG==='en'?'Tap to finish':'اضغط عشان تكمل');
+  $('live').textContent=IT[it.s][it.t].n+'، '+R.n+(rw?'، سلاح نادر':'')+'. '+(left?'باقي '+left:'')}
+function opDone(){const O=openChest,st=O.st;if(!st||st.phase==='done')return;st.phase='done';clearTimeout(O.t1);const its=st.its,best=st.best,rareW=st.rareW;
+  $('opC').hidden=true;$('opN').hidden=true;$('opS').hidden=true;$('opR').className='opglow on g'+(rareW?'x':best);
+  $('opI').hidden=false;$('opI').className='opitem'+(its.length>1?' multi':'');$('opI').innerHTML=its.map((it,i)=>rcard(it,i*.08)).join('');
+  $('opB').hidden=false;const R=RAR[best];$('opT').textContent=rareW?(LANG==='en'?'Rare weapon: ':'سلاح نادر: ')+IT.weapon[rareW.t].n+'!':its.length>1?'حصلت على '+its.length+' قطع!':R.n+'!';$('opT').style.color=rareW?'#ffd34a':R.c;
+  $('opEq').textContent=its.length>1?'عرض في المعدات':(P.eq[its[0].s]?'بدّلها وجهّزها':'جهّزها الآن');$('opEq').focus({preventScroll:true});
+  $('live').textContent='حصلت على: '+its.map(it=>IT[it.s][it.t].n+'، '+RAR[it.r].n).join('. ')+(mergeCount()?'. عندك قطع مكررة تقدر تدمجها في المعدات.':'')}
+function opSkip(){const st=openChest.st;if(!st)return;if(st.phase==='closed'){st.phase='open';chestTune(st.rareW?4:st.best,st.its.length)}opDone()}
+/* ---- chest music: soft magic pad + rising bell melody (no firework noises) ---- */
+function aOk(){return A.ctx&&A.on&&A.fx&&A.ctx.state==='running'}
+function bell(t,f,v,dur){const c=A.ctx;[[1,1],[2.003,.45],[3.01,.18],[4.2,.08]].forEach(([m,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur*(m===1?1:.6));o.connect(g);g.connect(A.fg);o.start(t);o.stop(t+dur+.05)})}
+function pad(t,fs,dur,v,bright){const c=A.ctx,f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.Q.value=.7;f.frequency.setValueAtTime(350,t);f.frequency.linearRampToValueAtTime(bright||1800,t+dur*.6);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.7,dur*.3));g.gain.setValueAtTime(v,t+dur*.7);g.gain.linearRampToValueAtTime(.0001,t+dur);f.connect(g);g.connect(A.fg);
+  for(const fr of fs)for(const d of[-6,6]){const o=c.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.detune.value=d;o.connect(f);o.start(t);o.stop(t+dur+.05)}}
+const NT=n=>261.63*Math.pow(2,n/12);
+function chestKnock(n,need){if(!aOk())return;if(kPlay('rattle',.35+.15*n))return;const t=A.ctx.currentTime;bell(t,NT(-12+n*4),.12,.35)}
+function chestTune(r,count){if(!aOk())return;const t=A.ctx.currentTime+.02,L=2.6+Math.min(4,count||1)*.55+(r>=3?1:0);
+  pad(t,[NT(-12),NT(-5),NT(0),NT(4)],L,.05,r>=3?2600:1800);if(r>=2)pad(t+L*.45,[NT(-7),NT(0),NT(5),NT(9)],L*.55,.04,2400);
+  const sc=[0,4,7,9,12,16,19,21,24,28],n=7+Math.min(3,r);for(let i=0;i<n;i++)bell(t+.08+i*.13,NT(sc[i]),.09+i*.006,1.4);
+  bell(t+.08+n*.13+.05,NT(sc[n-1]+(r>=3?12:0)),.14,2.4);if(r>=3){for(let i=0;i<6;i++)bell(t+1.6+i*.09,NT(24+[0,4,7,12,16,19][i]),.05,1.2)}}
+function itemChime(r){if(!aOk())return;const t=A.ctx.currentTime+.01,base=[0,2,4,7,7][r]||0,ch=[[0,4,7],[0,4,7,12],[0,4,7,11,14],[0,4,7,12,16,19],[0,5,9,12,17,21]][r]||[0,4,7];
+  ch.forEach((x,i)=>bell(t+i*.055,NT(base+x+(r>=3?12:7)),.08+r*.012,1.2+r*.3));if(r>=3)pad(t,[NT(base),NT(base+7),NT(base+12)],1.8,.035,3000);kPlay('pick',.25)}
 $('opEq').onclick=()=>{const its=openChest.items||[openChest.it];if(its.length===1&&its[0]){const it=its[0];P.eq[it.s]=it.u;delete it.n;saveP();popSlot=it.s;pvJump=.5;say('جهّزت '+IT[it.s][it.t].n)}$('open').hidden=true;$('opT').style.color='';goScr('eqt')};
 $('opOk').onclick=()=>{$('open').hidden=true;$('opT').style.color='';menuUI()};
+$('opSt').addEventListener('click',e=>{if(e.target.closest('.rtile')&&openChest.st&&openChest.st.phase==='done')return;opTap()});$('opC').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();opTap()}});$('opS').onclick=e=>{e.stopPropagation();opSkip()};
+$('open').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&openChest.st&&openChest.st.phase==='reveal'&&!e.target.closest('button')){e.preventDefault();opNext()}});
 function mapUI(){$('maps').innerHTML=Object.keys(MAPS).map(k=>{const m=MAPS[k],u=P.unl[k];return`<button class="mapb" data-m="${k}" aria-pressed="${MAP===m}" ${u?'':'disabled'} style="background:${m.bg}"><b>${m.n}</b><small>${u?m.d:'مقفلة: افز في '+MAPS[m.unlock].n+' عشان تفتحها.'}</small><small>${u?'العملات ×'+m.coin+(P.best[k]?'، أبعد جولة '+Math.min(LW,P.best[k]):''):''}</small></button>`}).join('')}
 $('maps').addEventListener('click',e=>{const b=e.target.closest('.mapb');if(!b||b.disabled)return;MAP=MAPS[b.dataset.m];P.map=b.dataset.m;homeView=b.dataset.m;saveP();cache=new Map();sandPat=null;say('اخترت '+MAP.n);demo()});
 

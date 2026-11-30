@@ -107,7 +107,7 @@
 <style>
 /* ===== v58 perks panel + khanjar tiers ===== */
 .ttier{position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;overflow:hidden}
-.tile:has(.ttier)>*:not(.ttier){position:relative;z-index:1}.tile:has(.ttier)>.tlv,.tile:has(.ttier)>.trar,.tile:has(.ttier)>.tst,.tile:has(.ttier)>.tmg,.tile:has(.ttier)>.tnew{position:absolute}
+.ttier~*{position:relative;z-index:1}.ttier~.tlv,.ttier~.trar,.ttier~.tst,.ttier~.tmg,.ttier~.tnew{position:absolute}
 .ttier.kt1{background:radial-gradient(circle at 50% 60%,#ffb347 0%,#e2401c 55%,#6a0d0d 100%)}
 .ttier.kt1::after{content:'';position:absolute;inset:-20%;background:radial-gradient(circle,rgba(255,220,120,.5) 0 2px,transparent 3px) 0 0/18px 18px;animation:ktup 2.4s linear infinite}
 .ttier.kt2{background:linear-gradient(145deg,#1b1410,#000 60%,#2a1d05);box-shadow:inset 0 0 0 3px #e8b83a,inset 0 0 18px rgba(255,200,60,.55)}
@@ -201,6 +201,16 @@
 .cfh{margin:0;font:700 13px/1.3 Tajawal,sans-serif;color:#6b4a35}
 .cfb{display:flex;gap:10px;margin-top:4px}.cfb .fbtn{min-width:110px}
 .cfb #cfN{background:#e8dcc8}.cfy{background:linear-gradient(#7ee07a,#2fa34a)!important;color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+</style>
+<style>/* ===== v41 device fit ===== */
+#home .hero{min-height:clamp(120px,30vh,240px)!important}
+@media(max-height:640px){#home.scr{gap:6px!important}#home .chap .chban{padding-top:4px!important;padding-bottom:4px!important}#home .dsb{padding:4px 3px 3px!important}}
+@media(max-width:360px){#home .hbtns{padding-left:62px!important;box-sizing:border-box!important}#home .hbtns .btn.big{font-size:30px!important;padding:10px 24px 8px!important;min-height:58px!important}}
+@media(max-width:380px){.fbox.logm .cal{gap:6px!important}.fbox.logm .cd{padding:18px 2px 6px!important}.fbox.logm .cd .art{width:44px!important;height:38px!important}.fbox.logm .cd.d7 .art{width:66px!important;height:52px!important}.fbox.logm .cd b{font-size:13px!important;line-height:1.15!important}.lrib{font-size:9.5px!important;padding:2px 4px 1px!important}.fbox.logm .cd .cpile>span{width:26px!important;height:26px!important}}
+#rotH{display:none}
+@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){#rotH{display:grid;position:fixed;inset:0;z-index:9000;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#3a2414,#120804);color:#ffe7b0;font:700 18px/1.5 Tajawal,sans-serif}#rotH svg{width:70px;height:70px;animation:rotph 2.2s ease-in-out infinite}}
+@keyframes rotph{0%,30%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){#rotH svg{animation:none}}
 </style>
 </head><body>
 <title>حارس الرمال</title>
@@ -1263,7 +1273,7 @@ svg.spr{overflow:hidden}
 <div id="ach" hidden aria-hidden="true"><div id="achI"></div><div><b id="achT"></b><span id="achS"></span></div></div>
 <div id="toast" hidden aria-hidden="true"></div>
 
-<section class="ov menu" id="title" aria-label="القائمة">
+<section class="ov menu" id="title" aria-label="القائمة"><div id="rotH" role="alert"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="4" fill="#ffd23f" stroke="#2b160c" stroke-width="2.4"/><rect x="17" y="9" width="14" height="27" rx="1.5" fill="#5bb8e8"/><circle cx="24" cy="40" r="1.8" fill="#2b160c"/></svg><span>لف جوالك وخله عمودي عشان تشوف القوائم كاملة.</span><small style="font-size:14px;opacity:.85">المعركة نفسها تشتغل عادي والجوال على جنب.</small></div>
   <header class="mtop">
     <div class="curs"><button class="gemc" id="gems"></button><span class="coins" id="coins" aria-live="polite"></span></div>
     <div class="kchip" id="kchip" role="group" aria-label="مفاتيحك وتذاكرك" style="display:none"></div><button class="prof" id="prof" aria-haspopup="dialog"><span class="pavw"><span class="pav" id="pAv"></span><i class="plb" id="pLv"></i></span><span class="pinf"><b id="pNm" data-notr></b><span class="pxb"><i id="pXp"></i><em id="pXt"></em></span></span></button>
@@ -1441,7 +1451,7 @@ const cv=$('c'),mctx=cv.getContext('2d',CX2());
 let ctx=mctx;
 let W=0,H=0,DPR=1,GQL=1.5,GQ=1;
 const resize=()=>{DPR=Math.min(2,window.devicePixelRatio||1);GQ=Math.min(DPR,LITE?1:GQL);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*GQ);cv.height=Math.round(H*GQ);mctx.setTransform(GQ,0,0,GQ,0,0)};
-const ro=new ResizeObserver(resize);ro.observe(cv);resize();
+if(window.ResizeObserver){new ResizeObserver(resize).observe(cv)}else{addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250))}resize();
 const TAU=Math.PI*2,rnd=Math.random;
 let S,joy=null,pickCb=null,saved=null;
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -1883,7 +1893,7 @@ function drawCompactSidearm(HH,walk=0,firing=false,aim=0){
   ctx.scale(u,u);
   // short barrel and upper slide
   ctx.fillStyle='#343638';ctx.strokeStyle='#17191a';ctx.lineWidth=1.1;
-  ctx.beginPath();ctx.roundRect(0,-4.8,17,5.2,1.2);ctx.fill();ctx.stroke();
+  ctx.beginPath();if(ctx.roundRect)ctx.roundRect(0,-4.8,17,5.2,1.2);else ctx.rect(0,-4.8,17,5.2);ctx.fill();ctx.stroke();
   ctx.fillStyle='#8b6945';ctx.fillRect(2,-5.8,10.5,1.2);
   ctx.fillStyle='#25282b';ctx.fillRect(13.5,-4.1,4.2,3.4);
   // trigger guard and grip
@@ -1955,7 +1965,7 @@ var Q34=-1;function playerAnim(P_,time,G,t){const inG=ctx===mctx,HH=inG?54:(PVH|
     if((key==='b'||key==='f')&&t==='6'&&RUNBI&&RUNFI){const fr=aniFrame(t,key,0);if(fr){const bk=key==='b',Q=lean?(bk?RUNQB:RUNQF):(bk?RUNB:RUNF),QI=lean?(bk?RUNQBI:RUNQFI):(bk?RUNBI:RUNFI);
       if(QI){const dh=fr.r[3]*HH/ATL[fr.s].ref*1.06,dw=dh*Q.w/Q.h,i=Math.floor(((P_.walk||0)%TAU+TAU)%TAU/TAU*Q.n)%Q.n,hd=Q.hand[i],hw=wep&&wep!=='rifle';
         ctx.save();ctx.translate(0,16);if(lean<0)ctx.scale(-1,1);const rw=RAREW(wep);if(rw)carryW(wep,-dw/2,-dh,dw,dh,P_.walk||0,1,bk?2:1);if(hw&&!hd&&!rw)heldS(wep,dw*.22,-dh*.5,HH,evo,P_);ctx.drawImage(QI,i*Q.w,0,Q.w,Q.h,-dw/2,-dh,dw,dh);if(rw)carryW(wep,-dw/2,-dh,dw,dh,P_.walk||0,0,bk?2:1,hd?[hd[0]+.5,hd[1]+1]:null);else if(hw&&hd)heldS(wep,hd[0]*dw,hd[1]*dh,HH,evo,P_);ctx.restore();return true}}}
-    if(key){const fr=aniFrame(t,key,0);if(fr){const[sx,sy,w,h]=fr.r,k=HH/ATL[fr.s].ref,dw=w*k,dh=h*k,ax=((ATL[fr.s].anc||{})[fr.nm]??.5)*dw,wk=P_.walk||0,bob=Math.abs(Math.sin(wk))*dh*.05,fl=key==='q'?(o===1?Q34:-Q34):1;
+    if(key){const fr=aniFrame(t,key,0);if(fr){const[sx,sy,w,h]=fr.r,k=HH/ATL[fr.s].ref,dw=w*k,dh=h*k,ax=((ATL[fr.s].anc||{})[fr.nm]??.5)*dw,wk=P_.walk||0,bob=Math.abs(Math.sin(wk))*dh*.05,fl=1;
       ctx.save();ctx.translate(0,16-bob);if(fl<0)ctx.scale(-1,1);ctx.rotate(Math.sin(wk)*.05);ctx.scale(1+Math.cos(wk*2)*.025,1-Math.cos(wk*2)*.025);ctx.drawImage(fr.im,sx,sy,w,h,-ax,-dh,dw,dh);ctx.restore();return true}}}
   let f=null,tilt=0,push=0;
   if(moving)f=aniFrame(t,'run',cyc('run'));
@@ -3208,16 +3218,16 @@ function opSkip(){const st=openChest.st;if(!st)return;if(st.phase==='closed'){st
 /* ---- chest music: soft magic pad + rising bell melody (no firework noises) ---- */
 function aOk(){return A.ctx&&A.on&&A.fx&&A.ctx.state==='running'}
 function bell(t,f,v,dur){const c=A.ctx;[[1,1],[2.003,.45],[3.01,.18],[4.2,.08]].forEach(([m,a])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur*(m===1?1:.6));o.connect(g);g.connect(A.fg);o.start(t);o.stop(t+dur+.05)})}
-function pad(t,fs,dur,v,bright){const c=A.ctx,f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.Q.value=.7;f.frequency.setValueAtTime(350,t);f.frequency.linearRampToValueAtTime(bright||1800,t+dur*.6);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.7,dur*.3));g.gain.setValueAtTime(v,t+dur*.7);g.gain.linearRampToValueAtTime(.0001,t+dur);f.connect(g);g.connect(A.fg);
+function chPad(t,fs,dur,v,bright){const c=A.ctx,f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.Q.value=.7;f.frequency.setValueAtTime(350,t);f.frequency.linearRampToValueAtTime(bright||1800,t+dur*.6);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.7,dur*.3));g.gain.setValueAtTime(v,t+dur*.7);g.gain.linearRampToValueAtTime(.0001,t+dur);f.connect(g);g.connect(A.fg);
   for(const fr of fs)for(const d of[-6,6]){const o=c.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.detune.value=d;o.connect(f);o.start(t);o.stop(t+dur+.05)}}
 const NT=n=>261.63*Math.pow(2,n/12);
 function chestKnock(n,need){if(!aOk())return;if(kPlay('rattle',.35+.15*n))return;const t=A.ctx.currentTime;bell(t,NT(-12+n*4),.12,.35)}
 function chestTune(r,count){if(!aOk())return;const t=A.ctx.currentTime+.02,L=2.6+Math.min(4,count||1)*.55+(r>=3?1:0);
-  pad(t,[NT(-12),NT(-5),NT(0),NT(4)],L,.05,r>=3?2600:1800);if(r>=2)pad(t+L*.45,[NT(-7),NT(0),NT(5),NT(9)],L*.55,.04,2400);
+  chPad(t,[NT(-12),NT(-5),NT(0),NT(4)],L,.05,r>=3?2600:1800);if(r>=2)chPad(t+L*.45,[NT(-7),NT(0),NT(5),NT(9)],L*.55,.04,2400);
   const sc=[0,4,7,9,12,16,19,21,24,28],n=7+Math.min(3,r);for(let i=0;i<n;i++)bell(t+.08+i*.13,NT(sc[i]),.09+i*.006,1.4);
   bell(t+.08+n*.13+.05,NT(sc[n-1]+(r>=3?12:0)),.14,2.4);if(r>=3){for(let i=0;i<6;i++)bell(t+1.6+i*.09,NT(24+[0,4,7,12,16,19][i]),.05,1.2)}}
 function itemChime(r){if(!aOk())return;const t=A.ctx.currentTime+.01,base=[0,2,4,7,7][r]||0,ch=[[0,4,7],[0,4,7,12],[0,4,7,11,14],[0,4,7,12,16,19],[0,5,9,12,17,21]][r]||[0,4,7];
-  ch.forEach((x,i)=>bell(t+i*.055,NT(base+x+(r>=3?12:7)),.08+r*.012,1.2+r*.3));if(r>=3)pad(t,[NT(base),NT(base+7),NT(base+12)],1.8,.035,3000);kPlay('pick',.25)}
+  ch.forEach((x,i)=>bell(t+i*.055,NT(base+x+(r>=3?12:7)),.08+r*.012,1.2+r*.3));if(r>=3)chPad(t,[NT(base),NT(base+7),NT(base+12)],1.8,.035,3000);kPlay('pick',.25)}
 $('opEq').onclick=()=>{const its=openChest.items||[openChest.it];if(its.length===1&&its[0]){const it=its[0];P.eq[it.s]=it.u;delete it.n;saveP();popSlot=it.s;pvJump=.5;say('جهّزت '+IT[it.s][it.t].n)}$('open').hidden=true;$('opT').style.color='';goScr('eqt')};
 $('opOk').onclick=()=>{$('open').hidden=true;$('opT').style.color='';menuUI()};
 $('opSt').addEventListener('click',e=>{if(e.target.closest('.rtile')&&openChest.st&&openChest.st.phase==='done')return;opTap()});$('opC').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();opTap()}});$('opS').onclick=e=>{e.stopPropagation();opSkip()};
@@ -3760,7 +3770,7 @@ Object.assign(TRD,{"روبوت مدرّع":"Armored Robot","روبوت متفج�
 "زومبي بطيء وزومبي سريع، وملك الزومبي في الآخر":"Slow zombies and fast zombies, and the Zombie King at the end","حي الزومبي":"Zombie District","شوارع مدينة فيها سيارات واقفة وحدائق صغيرة":"City streets with parked cars and small parks","الزومبي طالع من كل شارع":"Zombies come out of every street",
 "زومبي وأشباح وعقارب في الظلام":"Zombies, ghosts and scorpions in the dark","سراديب القلعة":"Fort Catacombs","سرداب حجري مسكّر تحت القلعة فيه أعمدة وعظام":"A closed stone crypt under the fort with pillars and bones","ما في مكان تهرب له":"There is nowhere to run",
 "خنافس وسرطانات، وخفافيش تطير في الكهف":"Beetles and crabs, and bats flying in the cave","كهف الهوتة":"Al Hoota Cave","كهف طيني فيه صخور مدببة وبرك ماء وفطر":"A muddy cave with pointed rocks, pools and mushrooms","مسكّر من كل الجهات":"Closed on every side",
-"أشباح ملونة، والشبح الأعظم في الآخر":"Colorful ghosts, and the Great Ghost at the end","متاهة الحبر":"Ink Maze","سرداب مرسوم بالحبر على الورق":"A crypt drawn in ink on paper","الأشباح تطلع من الرسومات":"Ghosts come out of the drawings","سرداب الصمود":"Survival Crypt"});
+"أشباح ملونة، والشبح الأعظم في الآخر":"Colorful ghosts, and the Great Ghost at the end","متاهة الحبر":"Ink Maze","سرداب مرسوم بالحبر على الورق":"A crypt drawn in ink on paper","الأشباح تطلع من الرسومات":"Ghosts come out of the drawings","سرداب الصمود":"Survival Crypt","لف جوالك وخله عمودي عشان تشوف القوائم كاملة":"Turn your phone upright to see the full menus","المعركة نفسها تشتغل عادي والجوال على جنب":"The battle itself works fine sideways"});
 
 var LANG=store('sg-lang')==='en'?'en':'ar';
 const AR_RUN=/[\u0600-\u06FF](?:[\u0600-\u06FF\u064B-\u065F\u0670\u0640\u060C\u061B\u061F]|[ ](?=[\u0600-\u06FF]))*/g;
@@ -3794,6 +3804,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
   if(q.parentNode!==L)L.appendChild(q);
   if(L.offsetHeight>avail()&&R.children.length<3)R.appendChild(q);
   const a=avail(),h=Math.max(L.offsetHeight,R.offsetHeight);if(h>a&&a>0){const k=Math.max(.5,a/h).toFixed(3);for(const c of [L,R]){c.style.transformOrigin='top center';c.style.transform='scale('+k+')'}}}
- window.addEventListener('resize',()=>requestAnimationFrame(fit));new ResizeObserver(()=>requestAnimationFrame(fit)).observe(document.body);setTimeout(fit,300);setTimeout(fit,1200);window.__fitSide=fit})();
+ window.addEventListener('resize',()=>requestAnimationFrame(fit));if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(fit)).observe(document.body);setTimeout(fit,300);setTimeout(fit,1200);window.__fitSide=fit})();
 </script>
 </body></html>

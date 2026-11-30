@@ -232,3 +232,38 @@ Animations needed per boss: move, windup, strike, recover, hurt, death (6 to 8 f
 - **Performance** (survival, about 175 enemies, headless): rendering went from 16.3 to 17.5 ms per frame.
 - Picture: docs/img/enemy_hurt_tint.png
 - **Revised boss animation requirements:** move, windup, strike, recover, death, plus idle if useful. Hurt is handled by the tint.
+
+## Boss art, batch 1 (bossZ, bossT, bossR, bossG): integrated into the draft
+- **Sources:** 17 sheets from Drive, saved in assets/boss_src/.
+- **Grids checked:**
+  - 15 frames: 3 × 5;
+  - 10 frames: 2 × 5;
+  - 5 frames: 1 × 5.
+  - Every frame was found.
+- **Used:** move, strike, and death, for all four bosses.
+  - Strike frames by state: windup is frames 1 to 4, strike is 5 and 6, recover is 7 and 8.
+  - The death animation plays once over 1.2 s, in a separate list. It does not change loot.
+- **Processing:**
+  - A baked background was removed (bossR-walk, bossT-move) by border colour plus peeling the light rim.
+  - Frames were chosen evenly, 8 per animation.
+  - Scale is shared per boss: each animation is matched to the body height of the move animation.
+  - The ground pivot is shared, at the bottom (0.86) and the body centre.
+  - Strips are 160 px WebP at q72, 582 KB in total.
+- **In the game:**
+  - Drawn size is r × 4.2. Collision radii are unchanged.
+  - The boss faces the player.
+  - The red hurt tint works on top of the art.
+- **Not used yet** (they need mechanics approved first):
+  - bossG cast;
+  - bossR laser and flight;
+  - bossT artillery;
+  - bossZ summon.
+- **Performance:** 20 maps plus survival run with no errors.
+- **Pictures:**
+  - docs/img/boss_art_strips.png
+  - docs/img/boss_art_ingame.png
+- **Regeneration notes:**
+  1. bossR-walk: a faint light trace of the "sticker" outline remains around the robot, and its viewing angle differs from slam and death. A clean transparent version is needed.
+  2. bossZ move: the frames go from walking to running instead of a repeating cycle. I used frames 6 to 15. A walking loop that starts and ends on the same pose is needed.
+  3. bossT move: baked dust, accepted.
+  4. Death frames: the projectiles and smoke are part of the frames, accepted for death only.

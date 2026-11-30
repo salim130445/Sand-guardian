@@ -2269,7 +2269,7 @@ const kill=e=>{const T=ET[e.type];S.kills++;if(BART[e.type]&&!S.demo){(S.bdz||(S
   S.gems.push({x:e.x,y:e.y,v:T.xp,big:T.xp>=3});
   if(rnd()<.035)S.items.push({x:e.x+10,y:e.y});else if(!S.demo&&rnd()<(T.n?.5:.006))S.mags.push({x:e.x-10,y:e.y,t:0});
   if(!S.demo){S.streak=S.time-S.lastKill<1.1?S.streak+1:1;S.lastKill=S.time;
-    const L={10:'سلسلة!',20:'رهيب!',35:'ما ينوقف!',50:'أسطورة الصحراء!'};if(L[S.streak]){toast('سلسلة ×'+S.streak);sfx.streak();announce(L[S.streak],0)}}
+    const L={10:'سلسلة!',20:'رهيب!',35:'ما ينوقف!',50:'أسطورة الصحراء!'};if(L[S.streak]&&S.streak>(S.stkMax||0)&&S.time-(S.stkT||-99)>15){S.stkMax=S.streak;S.stkT=S.time;toast('سلسلة ×'+S.streak);sfx.streak();announce(L[S.streak],0)}}
   if(e===S.mini){S.mini=null;S.boxes.push({x:e.x,y:e.y,t:0});confetti(e.x,e.y,40);S.shake=12;for(let i=0;i<6;i++)S.gems.push({x:e.x+(rnd()-.5)*60,y:e.y+(rnd()-.5)*60,v:3,big:true});ach('هزمت '+T.n+'!','+40 عملة وصندوق قوة','#a3172f','crit');announce('هزمت الزعيم!',0);say('هزمت '+T.n+'! ترك لك صندوق قوة.',true)}
   if(!S.demo&&!isBW()&&!T.n&&e.type!=='scorpling'){S.wk++;const goal=KG(S.wave),left=goal-S.wk;
     if(miniW()&&!S.miniDone&&S.wk>=Math.floor(goal/2))spawnMini();

@@ -115,3 +115,4 @@
   - No hit sound on a killing blow.
   - One death sound per kill: the family sound or the generic one, not both.
   - Hit sound throttle is 110 ms.
+- Kill-streak fix (owner): the streak notification (toast, sound, voice) was repeating in crowded fights. When the streak reset and climbed back to 10, it played again every few seconds. Each threshold now plays only once per match, when the streak first passes it, with at least 15 s between notifications.

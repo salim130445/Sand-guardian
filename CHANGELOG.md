@@ -124,3 +124,7 @@
 ## 2026-11-30: stop repeating background audio in matches
 - Removed the match music sequencer, which cycled through the same 64 steps indefinitely after the change from recorded tracks to synthesized music.
 - The menu track stops when a match starts and returns with the main menu. One-shot battle, pickup, and wave sounds still use the effects volume.
+- Repeating sound effects (the owner confirmed it is the SFX, not the music): the weapon auto-fire sounds repeated with every shot.
+  - Rifle, sling and sword now share one limit: at most one weapon sound every 0.65 s, at about half the volume.
+  - Zap: every 0.5 s. Explosion: every 0.4 s.
+  - Player hurt sound: every 0.9 s, quieter.

@@ -1602,13 +1602,13 @@ const sfx={
     if(fast)noise(A.fg,t,.3,.05,'bandpass',1800,3,900,.03)},
   squelch(big){if(!ok('sq',90))return;const t=T0();noise(A.fg,t,big?.5:.28,big?.3:.2,'lowpass',big?700:1100,1.2,140);tone(A.fg,t,big?110:170,big?.45:.25,'sawtooth',.1,45)},
   throw(){},
-  sling(){if(!ok('sl',90))return;if(kv('woosh',.38,1.4,1.6))return;const t=T0();tone(A.fg,t,520,.09,'triangle',.14,180);noise(A.fg,t,.06,.1,'bandpass',1200,2)},
-  rifle(){if(!ok('rf',90))return;if(kPlay(rnd()<.5?'m_rifle0':'m_rifle1',.34,.95+rnd()*.1))return;if(kv('gun',.45,1.3,1.5))return;const t=T0();if(!A.gun){const w=A.ctx.createWaveShaper(),cu=new Float32Array(512);for(let i=0;i<512;i++){const x=i/256-1;cu[i]=Math.tanh(x*7)}w.curve=cu;const g=A.ctx.createGain();g.gain.value=.6;w.connect(g);g.connect(A.fg);A.gun=w}const d=A.gun;
+  sling(){if(!ok('wpn',650))return;if(kv('woosh',.18,1.4,1.6))return;const t=T0();tone(A.fg,t,520,.09,'triangle',.14,180);noise(A.fg,t,.06,.1,'bandpass',1200,2)},
+  rifle(){if(!ok('wpn',650))return;if(kPlay(rnd()<.5?'m_rifle0':'m_rifle1',.2,.95+rnd()*.1))return;if(kv('gun',.45,1.3,1.5))return;const t=T0();if(!A.gun){const w=A.ctx.createWaveShaper(),cu=new Float32Array(512);for(let i=0;i<512;i++){const x=i/256-1;cu[i]=Math.tanh(x*7)}w.curve=cu;const g=A.ctx.createGain();g.gain.value=.6;w.connect(g);g.connect(A.fg);A.gun=w}const d=A.gun;
     noise(d,t,.035,1,'highpass',2200,.7);noise(d,t,.3,.95,'lowpass',2000,.8,220);tone(d,t,150,.2,'sine',1,36);tone(d,t,95,.12,'square',.35,40);
     noise(A.fg,t+.08,.8,.16,'bandpass',800,1.1,220,.04);noise(A.fg,t+.24,.6,.08,'bandpass',550,1,180,.05);
     noise(A.fg,t+.42,.03,.22,'highpass',3200,2);tone(A.fg,t+.42,1900,.025,'square',.06);noise(A.fg,t+.56,.035,.24,'highpass',2600,2);tone(A.fg,t+.56,1300,.03,'square',.06)},
-  boom(){if(!ok('bm',90))return;if(kv('boom',.55,.9,1.1))return;const t=T0();noise(A.fg,t,.35,.4,'lowpass',900,1,120);tone(A.fg,t,90,.3,'sine',.3,35)},
-  zap(){if(ok('zp',80)&&!kv('zap',.3,.95,1.1))noise(A.fg,T0(),.08,.15,'highpass',3500,2)},
+  boom(){if(!ok('bm',400))return;if(kv('boom',.4,.9,1.1))return;const t=T0();noise(A.fg,t,.35,.4,'lowpass',900,1,120);tone(A.fg,t,90,.3,'sine',.3,35)},
+  zap(){if(ok('zp',500)&&!kv('zap',.18,.95,1.1))noise(A.fg,T0(),.08,.15,'highpass',3500,2)},
   thunder(){if(!ok('tn',300))return;if(kPlay('thunder',.8))return;const t=T0();noise(A.fg,t,.12,.5,'highpass',2000,1);noise(A.fg,t+.05,.8,.4,'lowpass',400,1,80)},
   block(){if(ok('bl',100)&&!kv('pblock',.5,.95,1.1))tone(A.fg,T0(),900,.12,'square',.1,1400)},
   hit(){if(ok('hi',110)&&!kPlay(['hit15','hit12','hit11'][(rnd()*3)|0],.28,.9+rnd()*.25))tone(A.fg,T0(),240+rnd()*60,.06,'square',.06,120)},
@@ -1619,8 +1619,8 @@ const sfx={
   heal(){if(!ok('he',100))return;if(kPlay('heal',.4))return;const t=T0();[0,2,4,7].forEach((d,i)=>tone(A.fg,t+i*.07,nf(d,2),.25,'sine',.15))},
   level(){if(!ok('lv',200))return;const t=T0(),c=A.ctx;[[659.3,0,.5],[784,.1,.5],[987.8,.2,.5],[1318.5,.34,.9]].forEach(([f,o,d])=>{for(const [m,v] of [[1,.16],[2,.035],[3.01,.012]]){const os=c.createOscillator(),g=c.createGain();os.type='sine';os.frequency.value=f*m;g.gain.setValueAtTime(.0001,t+o);g.gain.exponentialRampToValueAtTime(v,t+o+.012);g.gain.exponentialRampToValueAtTime(.0001,t+o+d/m);os.connect(g);g.connect(A.fg);os.start(t+o);os.stop(t+o+d+.05)}})},
   evo(){if(!ok('ev',400))return;if(jPlay('win',1.06))return;const t=T0();[0,2,4,7,9,11,14].forEach((d,i)=>pluck(A.fg,t+i*.07,nf(d,1),.4,.6));tone(A.fg,t,110,1.5,'sine',.2)},
-  hurt(){if(!ok('hu',120))return;const t=T0();if(kPlay('hit08',.5,.9+rnd()*.1))return;tone(A.fg,t,180,.22,'sawtooth',.22,55);noise(A.fg,t,.15,.25,'lowpass',600)},
-  sword(){if(ok('sw',150)&&!kv('slash',.4,.95,1.15))noise(A.fg,T0(),.25,.35,'bandpass',500,2,3500)},
+  hurt(){if(!ok('hu',900))return;const t=T0();if(kPlay('hit08',.32,.9+rnd()*.1))return;tone(A.fg,t,180,.22,'sawtooth',.22,55);noise(A.fg,t,.15,.25,'lowpass',600)},
+  sword(){if(ok('wpn',650)&&!kv('slash',.22,.95,1.15))noise(A.fg,T0(),.25,.35,'bandpass',500,2,3500)},
   cry(){if(!ok('cy',2500))return;const t=T0();crySeg(t,.16);crySeg(t+.38,.07)},
   step(){if(ok('st',110)&&!kv('pstep',.16,.9,1.1))noise(A.fg,T0(),.05,.06,'lowpass',800)},
   spit(){if(!ok('sp',140))return;noise(A.fg,T0(),.16,.07,'bandpass',3600,1.2)},

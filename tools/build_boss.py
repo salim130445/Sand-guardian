@@ -4,8 +4,10 @@ import scipy.ndimage as nd
 S='assets/boss_src/';O='OUT_DIR/'
 def fgmask(a):
   al=a[...,3].astype(float);rgb=a[...,:3].astype(float)
-  if (al<10).mean()>0.05:            # true alpha
+  if (al<10).mean()>0.3:            # true alpha
     return al
+  if (al<10).mean()>0.05:
+    rgb_=a[...,:3].astype(float);wt=np.clip((rgb_.min(2)-150)/80,0,1)*np.clip(1-(rgb_.max(2)-rgb_.min(2))/50,0,1);return np.where(al>235,al,al*(1-wt)**2)*(al>18)
   # baked light background: near-white connected to border
   bgc=np.median(np.r_[rgb[0],rgb[-1],rgb[:,0],rgb[:,-1]],axis=0)
   wh=(np.abs(rgb-bgc).max(2)<28)|((rgb.min(2)>215)&((rgb.max(2)-rgb.min(2))<22))
@@ -48,12 +50,12 @@ def frames(path,rows,cols):
       out.append(dict(img=fr,bb=(xs.min(),ys.min(),xs.max()+1,ys.max()+1),edge=edge,foot=ys.max()+1))
   return out
 SPEC={
- 'bossZ':{'move':('bossZ-walk-v2-15f',3,5),'strike':('bossZ-claw-15f',3,5),'death':('bossZ-death-15f',3,5)},
- 'bossT':{'move':('bossT-move-15f',3,5),'strike':('bossT-fire-15f',3,5),'death':('bossT-death-15f',3,5)},
- 'bossR':{'move':('bossR-walk-v2-15f',3,5),'strike':('bossR-slam-15f',3,5),'death':('bossR-death-15f',3,5)},
- 'bossG':{'move':('bossG-move-5f',1,5),'strike':('bossG-strike-5f',1,5),'death':('bossG-death-10f',2,5)},
+ 'bossZ':{'move':('bossZ-walk-v2-15f',3,5),'strike':('bossZ-claw-15f',3,5),'death':('bossZ-death-15f',3,5),'summon':('bossZ-summon-15f',3,5,0,9)},
+ 'bossT':{'move':('bossT-move-15f',3,5),'strike':('bossT-fire-15f',3,5),'death':('bossT-death-15f',3,5),'artillery':('bossT-artillery-15f',3,5,0,15)},
+ 'bossR':{'move':('bossR-walk-v2-15f',3,5),'strike':('bossR-slam-15f',3,5),'death':('bossR-death-15f',3,5),'laser':('bossR-laser-15f',3,5,0,7),'flight':('bossR-flight-15f',3,5,0,15)},
+ 'bossG':{'move':('bossG-move-5f',1,5),'strike':('bossG-strike-5f',1,5),'death':('bossG-death-10f',2,5),'cast':('bossG-cast-10f',2,5,0,10)},
 }
-PICK={'move':8,'strike':8,'death':8};CELL=160
+PICK={'move':8,'strike':8,'death':8,'summon':8,'artillery':8,'laser':6,'flight':8,'cast':8};CELL=160
 rep={};J={}
 for boss,anims in SPEC.items():
   F={k:frames(S+v[0]+'.png',v[1],v[2]) for k,v in anims.items()}
@@ -63,6 +65,8 @@ for boss,anims in SPEC.items():
   rep[boss]={}
   for k,fl in F.items():
     good=[f for f in fl if f]
+    v=anims[k]
+    if len(v)>3:good=good[v[3]:v[4]]
     h0=np.median([g['bb'][3]-g['bb'][1] for g in good[:2]]);sck=sc*(hb/h0 if k!='move' else 1)
     n=PICK[k];sel=[good[round(i*(len(good)-1)/(n-1))] for i in range(n)]
     strip=Image.new('RGBA',(CELL*n,CELL))

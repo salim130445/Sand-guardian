@@ -107,3 +107,11 @@
 - Boss art for bossZ, bossT, bossR, bossG (move, strike, death).
 - Thin HP bar under the feet, player flash, enemy red hurt tint.
 - Removed the branch-only stress page.
+
+## 2026-11-30: boss abilities merged, plus a sound fix (owner)
+- Boss abilities: robot laser and flight, tank artillery, zombie summon, ghost cast. See docs/BOSS_ABILITIES.md.
+- Sound fix: the repeated sound at the start of play.
+  - The throw whoosh is quieter (0.13 instead of 0.28) and plays at most every 0.6 s (was 0.07 s).
+  - No hit sound on a killing blow.
+  - One death sound per kill: the family sound or the generic one, not both.
+  - Hit sound throttle is 110 ms.

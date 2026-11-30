@@ -116,3 +116,4 @@
   - One death sound per kill: the family sound or the generic one, not both.
   - Hit sound throttle is 110 ms.
 - Kill-streak fix (owner): the streak notification (toast, sound, voice) was repeating in crowded fights. When the streak reset and climbed back to 10, it played again every few seconds. Each threshold now plays only once per match, when the streak first passes it, with at least 15 s between notifications.
+- Fix (owner): the sound that kept repeating after "Fight" was the match music files 1, 2, 3 and 5. They are drum loops that repeat every 0.9 s. In those stages the game now uses the procedural melodic music (the original synth). The menu track and the boss track are unchanged.

@@ -1558,7 +1558,7 @@ function playStep(i,t){const K=mKey();if(K===5)return playSurv(i,t,MUS[5]);const
   if(K>=3&&bar===3&&s===0)riser(t,sd*16);
   if(K>=4&&s===0&&bar===0)tone(A.mg,t,m.root/2,sd*60,'triangle',.16,0,.3)}
 function sched(){if(!A.ctx||A.ctx.state!=='running')return;try{musTick()}catch(e){}const now=A.ctx.currentTime;if(A.next<now-.2)A.next=now+.05;
-  while(A.next<now+.12){A.bpm=MUS[mKey()].bpm;try{if(A.on&&A.mus&&mKey()===0&&!ML.src)playStep(A.step,A.next)}catch(e){}A.next+=60/A.bpm/4;A.step=(A.step+1)%64}}
+  while(A.next<now+.12){A.bpm=MUS[mKey()].bpm;try{if(A.on&&A.mus&&!(S&&S.mode==='pause')&&!ML.src&&SYNK(mKey()))playStep(A.step,A.next)}catch(e){}A.next+=60/A.bpm/4;A.step=(A.step+1)%64}}
 const ok=(k,ms,menu)=>{if(!A.ctx||!A.on||!A.fx||A.ctx.state!=='running'||(!menu&&S&&S.demo))return false;const n=performance.now();if(n-(A.last[k]||0)<ms)return false;A.last[k]=n;return true};
 const T0=()=>A.ctx.currentTime+.005;
 function crySeg(t,vol){const c=A.ctx,o=c.createOscillator(),v=c.createGain(),bp=c.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(2700,t);o.frequency.exponentialRampToValueAtTime(3300,t+.08);o.frequency.exponentialRampToValueAtTime(1600,t+.7);
@@ -1580,8 +1580,10 @@ var MUSF={"0": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2L
 function mDec(u){const bin=atob(u.slice(u.indexOf(',')+1)),n=bin.length,a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=bin.charCodeAt(i);return new Promise((ok,no)=>{const p=A.ctx.decodeAudioData(a.buffer,ok,no);if(p&&p.then)p.then(ok,no)})}
 function mLoad(k){if(MB[k]||mLoad['_'+k]||!A.ctx||!MUSF[k])return;mLoad['_'+k]=1;mDec(MUSF[k]).then(b=>{const d=b.getChannelData(0);let i=0,j=d.length-1;while(i<d.length&&Math.abs(d[i])<2e-4)i++;while(j>i&&Math.abs(d[j])<2e-4)j--;MB[k]={b,ls:i/b.sampleRate,le:(j+1)/b.sampleRate}}).catch(()=>{})}
 function mStop(fade=true){if(!ML.src)return;const t=A.ctx.currentTime,g=ML.g,s=ML.src;try{if(fade){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.6)}s.stop(t+(fade?.65:0))}catch(e){}ML.src=null;ML.g=null}
+const SYNK=k=>k===1||k===2||k===3||k===5;
 function musTick(){
   const cue=mKey(),run=cue===0?null:S;
+  if(SYNK(cue)){if(ML.src)mStop();ML.cue=cue;ML.run=run;return}
   if(run!==ML.run||cue!==ML.cue){
     mStop();ML.run=run;ML.cue=cue;ML.offset=0;ML.finished=false;
   }

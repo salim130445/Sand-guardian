@@ -161,3 +161,41 @@ Source: 4 sheets from ChatGPT through the owner's Google Drive, each 1774 × 887
 - Runtime: 128 px cells, about 28 to 39 KB per family. Size r × 2.8 (tested instead of 3.2), duration 0.55 s, at strike start.
 - **Note:** the texture is slightly grainy, like a mosaic, at large sizes. That is acceptable at 128.
 - Images: docs/img/slams_v2_light_dark.png, docs/img/slams_v2_ingame.png
+
+## Lightning, laser and tank shell (ChatGPT, via Drive): assets prepared only, not linked to gameplay
+These abilities and attacks are not built yet, so they are prepared for later, with no change to damage.
+
+### sky_lightning (assets/fx/sky_lightning_128x192.png)
+- 8 frames, each 128 × 192.
+- Pivot at the bottom centre (0.5, 0.86), on the ground impact point.
+- Haze floor 6. Edge alpha is 0, except frame 4 at 5: a very small touch at the top of the bolt.
+- Suggested: duration 0.6 s. The telegraph is frames 1 and 2 (the ground ring); damage lands on frame 5 (the peak).
+
+### robot_laser
+- The beam: laser_beam_tile_64x24.png. Its length comes from the drawImage width; its thickness stays at 24. Rotated to the aim.
+- The impact: laser_impact_96.png, a single frame (from frame 4). It plays only when the beam actually hits.
+- **Muzzle rejected:** the source has a baked mechanical disc that does not match our robots. Needed: a separate glow-only muzzle.
+
+### tank_shell
+- The projectile: tank_shell_projectile.png, one sprite with a trail (from frame 2). It points down-right at about 40 degrees, so it is rotated at runtime, and the game's physics moves it.
+- The impact: tank_shell_impact_5f_128.png, 5 frames, anchored near the bottom. It plays only on actual collision.
+- Not used: frames 1 to 3, because the projectile moving inside the frames is not used as movement in the world.
+
+## Player health bar and damage flash (owner request through ChatGPT)
+- **The bar:** a thin world-space bar under the feet.
+  - 48 × 4 px, at the player's centre +27 px.
+  - Dark background rgba(18,10,6,.6).
+  - Colour: green above 60%, amber above 30%, red below that.
+  - No text and no frame.
+- The large health bar at the top of the HUD is hidden. The element stays in the DOM.
+- **The flash:**
+  - A red tint on the player sprite only, drawn on an offscreen canvas with source-atop. Opacity 0.5, fading over 0.13 s.
+  - Only when HP actually drops. No flash on a block or during invulnerability (tested).
+  - Does not restack while the flash is still above 0.04.
+  - No sound.
+- Removed: the full-screen red tint on a hit.
+- **Test:**
+  - 20 hits in 10 seconds gave 19 flash starts, and the largest value was 0.13.
+  - A blocked hit: no flash and no HP change.
+  - 20 maps plus survival: no errors.
+  - Picture: docs/img/hp_bar_flash.png (full health, 50%, 20%, and during the flash).

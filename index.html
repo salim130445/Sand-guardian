@@ -1611,8 +1611,8 @@ const sfx={
   hit(){if(ok('hi',40)&&!kv('phit',.35,.9,1.15))tone(A.fg,T0(),240+rnd()*60,.06,'square',.06,120)},
   crit(){if(!ok('cr',120))return;const t=T0();if(kv('pheavy',.55,1.05,1.2)){tone(A.fg,t+.02,2400,.12,'triangle',.06);return}tone(A.fg,t,1500,.12,'square',.12,2600);tone(A.fg,t+.05,2400,.15,'triangle',.1)},
   kill(boss){if(!ok(boss?'kb':'ki',35))return;const t=T0();if(!boss&&kv('pkill',.5,.9,1.1))return;if(boss)kv('pheavy',.8,.7,.75);tone(A.fg,t,boss?300:520+rnd()*120,boss?.9:.14,'triangle',boss?.4:.16,boss?55:180);noise(A.fg,t,boss?1:.1,boss?.45:.12,'lowpass',boss?400:1100)},
-  date(){if(!ok('da',30))return;const n=performance.now();A.combo=n-A.comboT<450?Math.min(A.combo+1,14):0;A.comboT=n;if(kPlay('pick',.3,Math.pow(2,A.combo/14)))return;const t=T0(),f=nf(A.combo,1);tone(A.fg,t,f,.09,'sine',.14);tone(A.fg,t+.03,f*2,.07,'sine',.05)},
-  coin(){if(!ok('co',60,1))return;if(kv('coin',.55,.97,1.06))return;const t=T0();tone(A.fg,t,1320,.08,'square',.06);tone(A.fg,t+.06,1760,.14,'square',.06)},
+  date(){if(!ok('da',160))return;const n=performance.now();A.combo=n-A.comboT<450?Math.min(A.combo+1,4):0;A.comboT=n;if(kPlay('pick',.14,1+A.combo*.045))return;const t=T0(),f=nf(A.combo,1);tone(A.fg,t,f,.07,'sine',.055)},
+  coin(){if(!ok('co',200,1))return;if(kv('coin',.26,.97,1.03))return;const t=T0();tone(A.fg,t,880,.08,'sine',.035);tone(A.fg,t+.06,1175,.10,'sine',.025)},
   heal(){if(!ok('he',100))return;if(kPlay('heal',.4))return;const t=T0();[0,2,4,7].forEach((d,i)=>tone(A.fg,t+i*.07,nf(d,2),.25,'sine',.15))},
   level(){if(!ok('lv',200))return;if(jPlay('level'))return;const t=T0();[0,2,4,5,7].forEach((d,i)=>pluck(A.fg,t+i*.06,nf(d,1),.35,.4))},
   evo(){if(!ok('ev',400))return;if(jPlay('win',1.06))return;const t=T0();[0,2,4,7,9,11,14].forEach((d,i)=>pluck(A.fg,t+i*.07,nf(d,1),.4,.6));tone(A.fg,t,110,1.5,'sine',.2)},
@@ -1733,17 +1733,17 @@ Object.assign(ET,{
 Object.assign(MAPS,{
   forest:{tg:{ts:64,src:64,base:[['tw_grass',1]],pat:['tw_grass_p0','tw_grass_p5','tw_grass_p10'],pp:.38,dots:[['tw_grass_d3',.025],['tw_grass_d8',.02],['tw_grass_d13',.015]],tint:'rgba(20,60,30,.16)'},
     pr:{tree:{s:['rp_treeG','rp_treeT','rp_treeGs','rp_treeTs'],sz:100,by:1,r:15,cs:1,shade:40},bush:{s:['rp_bushG','rp_bushT','tw_bush','rp_bushGs'],sz:36},rock:{s:['tw_rock1','tw_rock2','tw_rock3'],sz:42,r:15,top:1},leaf:{s:['td_leaf','td_plant','td_plantB'],sz:26,fl:1},log:{s:['rp_log','rp_logs'],sz:42,r:12}},
-    mix:[['tree',.24],['bush',.16],['rock',.06],['leaf',.16],['log',.03]],cen:{s:'rp_treeG',sz:150,by:1},
+    mix:[['tree',.24],['bush',.16],['rock',.06],['leaf',.16],['log',.03]],cen:{s:'rp_treeG',sz:150,by:1,fp:[18,10,6,35]},
     boss:'bossM',minis:['glizard','ghawk','rcobra'],rg:['lizard','hawk'],em:{base:['lizard','cobra','lizard','beetle'],add:{2:'hawk',4:'charger',6:'splitter',8:'hawk'}},
     foes:'ضبان وكوبرا بين الشجر، وصقور تنقض من فوق',n:'غابة الجبل الأخضر',d:'عشب أخضر وشجر كثيف وصخور. الظل كثير بس الوحوش تختبي بين الشجر.',unlock:'wadi',sand:'#2ecc71',mult:1.4,coin:1.6,heat:.6,bg:'linear-gradient(160deg,#7ee08a,#1f8a4a)'},
   lake:{tg:{ts:64,src:64,base:[['rp_grass',1]],big:[{s:'rp_pond',sz:200,r:76},{s:'rp_pondS',sz:130,r:48},{s:'rp_dirtP',sz:170}],bp:.6},
     pr:{tree:{s:['rp_treeG','rp_treeGs','rp_treeT','rp_treeO'],sz:100,by:1,r:15,cs:1,shade:40},bush:{s:['rp_bushG','rp_bushGs','rp_bushT','rp_bushO'],sz:38},fence:{s:['rp_fenceL','rp_fence'],sz:58,r:0},log:{s:['rp_log','rp_logs','rp_barrel'],sz:40,r:12},rock:{s:['tw_rock1','tw_rock2'],sz:38,r:14,top:1},leaf:{s:['td_leaf','td_plant'],sz:24,fl:1}},
-    mix:[['tree',.2],['bush',.15],['fence',.04],['log',.04],['rock',.05],['leaf',.16]],cen:{s:'rp_pond',sz:210},
+    mix:[['tree',.2],['bush',.15],['fence',.04],['log',.04],['rock',.05],['leaf',.16]],cen:{s:'rp_pond',sz:210,flat:1},
     boss:'bossC',minis:['kcrab','glizard','kcrab'],rg:['crab','lizard'],em:{base:['crab','lizard','crab','cobra'],add:{2:'shell',4:'beetle',6:'shell',8:'charger'}},
     foes:'سرطانات حول البرك، وضبان وخنافس',n:'بحيرة الوادي',d:'برك ماء وسط العشب وشجر حولها. البرك ما تقدر تمشي فيها.',unlock:'forest',sand:'#8cc334',mult:1.6,coin:1.9,heat:.7,bg:'linear-gradient(160deg,#9fe3f0,#3f9a4a)'},
   farm:{tg:{ts:48,src:48,px:1,base:[['rb_grass',1]],big:[{tf:'rb_cropR',w:4,h:3,rim:'rb_dirt',fence:'rb_fence'},{tf:'rb_cropW',w:4,h:3,rim:'rb_dirt',fence:'rb_fence'},{tf:'rb_cropB',w:4,h:2,rim:'rb_dirt',fence:'rb_fence'},{s:'rb_field',sz:120}],bp:.62},
     pr:{tree:{s:['rb_treeG','rb_treeO','rb_treeT'],sz:92,by:1,r:14,cs:1,shade:38},pine:{s:['rb_pine','rb_pineO','rb_pineT'],sz:96,by:1,r:13,cs:1,shade:34},bush:{s:['rb_bushG','rb_bush1','rb_bush2','rb_bush3','rb_bush4'],sz:36},hedge:{s:'rb_hedge',sz:40,r:0},fence:{s:'rb_fence',sz:44}},
-    mix:[['tree',.14],['pine',.08],['bush',.18],['hedge',.04],['fence',.04]],cen:{s:'rb_field',sz:150},
+    mix:[['tree',.14],['pine',.08],['bush',.18],['hedge',.04],['fence',.04]],cen:{s:'rb_field',sz:150,flat:1},
     boss:'bossW',minis:['glizard','ghawk','glizard'],rg:['lizard','bomber'],em:{base:['lizard','scorp','beetle','lizard'],add:{2:'bomber',4:'hawk',6:'charger',8:'bomber'}},
     foes:'ضبان وعقارب في الحقول، وخنافس متفجرة',n:'مزارع الباطنة',d:'حقول ورد ومحاصيل وأسوار خشب وشجر. ساحة واسعة وحلوة.',unlock:'lake',sand:'#7fbf3f',mult:1.8,coin:2.1,heat:.8,bg:'linear-gradient(160deg,#c8ec7a,#5a9a2a)'},
   safari:{tg:{ts:64,src:64,base:[['tw_sand',1]],pat:['tw_sand_p0','tw_sand_p5','tw_sand_p10'],pp:.34,dots:[['tw_sand_d3',.02],['tw_sand_d8',.025],['tw_sand_d13',.02]]},
@@ -1757,35 +1757,35 @@ Object.assign(MAPS,{
     boss:'bossE',minis:['gdust','kcrab','ghawk'],rg:['splitter','shell'],em:{base:['splitter','shell','scorp','charger'],add:{2:'bomber',4:'hawk',6:'shell',8:'bomber'}},
     foes:'عقارب تنقسم وسرطانات مدرّعة بين الأبراج',n:'وادي الأبراج',d:'أرض حجرية فيها أبراج حراسة قديمة وصخور وشجر. الأبراج تسد الطريق.',unlock:'safari',sand:'#88a2a4',mult:2.5,coin:3.1,bg:'linear-gradient(160deg,#c4d4d6,#4a5e60)'},
   robo:{shape:'arena',half:600,tg:{ts:64,src:64,base:[['td_conc',5],['td_conc4',3],['td_conc2',1],['td_conc3',1]],wt:46,wc:'#34363e',haz:1,out:'#1d1e24',big:[{tf:'td_asph',w:4,h:3},{tf:'td_asph',w:3,h:3}],bp:.5},
-    pr:{crate:{s:['td_crate128','td_crate129','td_crate155','td_crate156'],sz:44,r:16,top:1},barrel:{s:['tk_barrelGrey','tk_barrelRed','tk_barrelGreen'],sz:34,by:1,r:12},box:{s:['tk_crateWood','tk_crateAmmo','tk_crateArmor','tk_crateRepair'],sz:36,r:14},wreck:{s:['tk_grey_w','tk_green_w'],sz:76,r:26}},
-    mix:[['crate',.1],['barrel',.08],['box',.06],['wreck',.02]],cen:{s:'tk_grey',sz:120},heat:.4,
+    pr:{crate:{s:['td_crate128','td_crate129','td_crate155','td_crate156'],sz:44,r:16,top:1,fp:[19,19,19]},barrel:{s:['tk_barrelGrey','tk_barrelRed','tk_barrelGreen'],sz:34,by:1,r:12},box:{s:['tk_crateWood','tk_crateAmmo','tk_crateArmor','tk_crateRepair'],sz:36,r:14,fp:[16,12,3,-4]},wreck:{s:['tk_grey_w','tk_green_w'],sz:76,r:26,fp:[36,10,6,-8]}},
+    mix:[['crate',.1],['barrel',.08],['box',.06],['wreck',.02]],cen:{s:'tk_grey',sz:120,fp:[54,20,22]},heat:.4,
     boss:'bossR',minis:['grobot','grobot','gtank'],rg:['rbG','rbR'],em:{base:['rbB','rbG','rbB','rbY'],add:{2:'rbR',4:'rbY',6:'rbR',8:'rbG'}},
     foes:'روبوتات بكل الألوان: سريعة ومدرّعة ومتفجرة',n:'مصنع الروبوتات',d:'ساحة مصنع مسكّرة فيها صناديق وبراميل. الروبوتات ما توقف.',unlock:'factory',sand:'#9bbfc1',mult:2.0,coin:2.4,bg:'linear-gradient(160deg,#c9dde0,#3a4a56)'},
   base:{tg:{ts:64,src:64,base:[['tw_dirt',1]],pat:['tw_dirt_p10','tw_dirt_p5','tw_dirt_p10'],pp:.3,dots:[['tw_dirt_d13',.02],['tw_dirt_d8',.015]],tint:'rgba(60,40,25,.2)',big:[{tf:'td_conc',w:4,h:3},{tf:'td_conc4',w:3,h:3},{tf:'td_conc',w:5,h:2}],bp:.45},
-    pr:{barrel:{s:['tk_barrelGreen','tk_barrelGrey','tk_barrelRed'],sz:34,by:1,r:12},box:{s:['tk_crateWood','tk_crateAmmo','tk_crateArmor','tk_crateRepair'],sz:38,r:14},wreck:{s:['tk_desert_w','tk_green_w','tk_grey_w','tk_navy_w'],sz:78,r:28},mine:{s:['tk_mineOff'],sz:22,fl:1},rock:{s:['tw_rock1','tw_rock3'],sz:40,r:14,top:1},crate:{s:['td_crate128','td_crate155'],sz:42,r:15,top:1}},
-    mix:[['barrel',.08],['box',.08],['wreck',.03],['mine',.05],['rock',.05],['crate',.05]],cen:{s:'tk_green',sz:130},
+    pr:{barrel:{s:['tk_barrelGreen','tk_barrelGrey','tk_barrelRed'],sz:34,by:1,r:12},box:{s:['tk_crateWood','tk_crateAmmo','tk_crateArmor','tk_crateRepair'],sz:38,r:14,fp:[17,12,3,-4]},wreck:{s:['tk_desert_w','tk_green_w','tk_grey_w','tk_navy_w'],sz:78,r:28,fp:[37,10,6,-8]},mine:{s:['tk_mineOff'],sz:22,fl:1},rock:{s:['tw_rock1','tw_rock3'],sz:40,r:14,top:1},crate:{s:['td_crate128','td_crate155'],sz:42,r:15,top:1}},
+    mix:[['barrel',.08],['box',.08],['wreck',.03],['mine',.05],['rock',.05],['crate',.05]],cen:{s:'tk_green',sz:130,fp:[58,20,24]},
     boss:'bossT',minis:['gtank','grobot','gtank'],rg:['rbG','tank'],em:{base:['rbB','rbB','tank','rbG'],add:{2:'rbR',4:'tank',6:'rbY',8:'rbR'}},
     foes:'دبابات صغيرة وروبوتات، والدبابة الأم في الآخر',n:'القاعدة العسكرية',d:'قاعدة مهجورة فيها دبابات خربانة وبراميل وصناديق ذخيرة.',unlock:'robo',sand:'#bb8044',mult:2.3,coin:2.8,heat:1.1,bg:'linear-gradient(160deg,#d8b880,#5a4a2a)'},
   plaza:{tg:{ts:48,src:48,px:1,zone:(tx,ty)=>PZT[plazaZ(tx,ty)],over:plazaOver,fix:plazaFix,zm:(tx,ty)=>{const z=plazaZ(tx,ty);return z==='G'?MAPS.plaza.zmix.G:z==='P'||z==='E'?MAPS.plaza.zmix.P:z==='V'?MAPS.plaza.zmix.V:z==='H'?MAPS.plaza.zmix.H:z==='S'?MAPS.plaza.zmix.S:[]}},
     zmix:{G:[['tree',.55],['bush',.25]],P:[['bench',.12],['bin',.08],['stall',.06],['bush',.1],['cone2',.04]],V:[['carV',.42]],H:[['carH',.45]],S:[['lamp',.3],['hyd',.1],['bin',.1]]},
-    pr:{tree:{s:['rc_treeG','rc_treeO','rc_treeT','rc_coneG','rc_coneT'],sz:96,by:1,r:13,cs:1,shade:34},bush:{s:['rc_bushG','rc_bushO','rc_bushT'],sz:34},bench:{s:['rc_bench'],sz:52,r:0},bin:{s:['rc_bin12','rc_bin13','rc_bin14','rc_bin15'],sz:30,by:1,r:9},stall:{s:['rc_stall','rc_stall2','rc_umb','rc_umb2'],sz:84,by:1,r:20,shade:30},cone2:{s:['rc_cone'],sz:26,by:1},
-      carV:{s:['rc_carGf','rc_carWf','rc_carOf','rc_carGb','rc_carWb','rc_carOb'],sz:84,by:1,r:30,nf:1},carH:{s:['rc_carG','rc_carW','rc_carO'],sz:84,by:1,r:34,sw:46},lamp:{s:['rc_lamp','rc_lamp2'],sz:110,by:1,r:7},hyd:{s:['rc_hyd'],sz:28,by:1,r:8}},
+    pr:{tree:{s:['rc_treeG','rc_treeO','rc_treeT','rc_coneG','rc_coneT'],sz:96,by:1,r:13,cs:1,shade:34},bush:{s:['rc_bushG','rc_bushO','rc_bushT'],sz:34},bench:{s:['rc_bench'],sz:52,r:0},bin:{s:['rc_bin12','rc_bin13','rc_bin14','rc_bin15'],sz:30,by:1,r:9},stall:{s:['rc_stall','rc_stall2','rc_umb','rc_umb2'],sz:84,by:1,r:20,shade:30,fp:[20,12,4]},cone2:{s:['rc_cone'],sz:26,by:1},
+      carV:{s:['rc_carGf','rc_carWf','rc_carOf','rc_carGb','rc_carWb','rc_carOb'],sz:84,by:1,r:30,nf:1,fp:[34,16,4]},carH:{s:['rc_carG','rc_carW','rc_carO'],sz:84,by:1,r:34,sw:46,fp:[56,14,4]},lamp:{s:['rc_lamp','rc_lamp2'],sz:110,by:1,r:7},hyd:{s:['rc_hyd'],sz:28,by:1,r:8}},
     mix:[],cen:{s:'rc_fountain',sz:150},heat:.8,
     boss:'bossZ',minis:['gzomb','gzomb','gzomb'],rg:['zomF','zomb'],em:{base:['zomb','zomb','zomF','zomb'],add:{2:'zomF',4:'bomber',6:'zomF',8:'charger'}},
     foes:'زومبي بطيء وزومبي سريع، وملك الزومبي في الآخر',n:'حي الزومبي',d:'شوارع مدينة فيها سيارات واقفة وحدائق صغيرة. الزومبي طالع من كل شارع.',unlock:'base',sand:'#3f3f3f',mult:2.6,coin:3.2,bg:'linear-gradient(160deg,#a8b4a0,#2a3a2a)'},
   crypt:{shape:'arena',half:560,tg:{ts:48,src:48,px:1,base:[['rd_f9',12],['rd_c9',.6],['rd_c13',.8]],wall:'rd_wall',wt:96,out:'#100c14'},
-    pr:{col:{s:['rd_col','rd_col2'],sz:92,by:1,r:15,cs:1},box:{s:['rd_box','rd_box2','rd_box3','rd_box4'],sz:40,r:14},bone:{s:['rd_bone0','rd_bone1','rd_bone2','rd_bone3'],sz:30,fl:1},web:{s:['rd_web'],sz:40,fl:1},lamp:{s:['rd_lamp','rd_lamp2'],sz:40,r:10},junk:{s:['rd_junk10','rd_junk11','rd_junk12','rd_deb'],sz:34,fl:1}},
-    mix:[['col',.07],['box',.08],['bone',.1],['web',.04],['lamp',.04],['junk',.06]],cen:{s:'rd_pool',sz:150},heat:.35,
+    pr:{col:{s:['rd_col','rd_col2'],sz:92,by:1,r:15,cs:1},box:{s:['rd_box','rd_box2','rd_box3','rd_box4'],sz:40,r:14,fp:[18,14,3,-4]},bone:{s:['rd_bone0','rd_bone1','rd_bone2','rd_bone3'],sz:30,fl:1},web:{s:['rd_web'],sz:40,fl:1},lamp:{s:['rd_lamp','rd_lamp2'],sz:40,r:10},junk:{s:['rd_junk10','rd_junk11','rd_junk12','rd_deb'],sz:34,fl:1}},
+    mix:[['col',.07],['box',.08],['bone',.1],['web',.04],['lamp',.04],['junk',.06]],cen:{s:'rd_pool',sz:150,flat:1},heat:.35,
     boss:'bossN',minis:['gzomb','gghost','kcrab'],rg:['zomb','ghost'],em:{base:['zomb','splitter','zomb','scorp'],add:{2:'ghost',4:'zomF',6:'ghost',8:'bomber'}},
     foes:'زومبي وأشباح وعقارب في الظلام',n:'سراديب القلعة',d:'سرداب حجري مسكّر تحت القلعة فيه أعمدة وعظام. ما في مكان تهرب له.',unlock:'mount',sand:'#2a2630',mult:2.2,coin:2.7,bg:'linear-gradient(160deg,#9a96a8,#1e1a26)'},
   cave:{shape:'arena',half:620,tg:{ts:48,src:48,px:1,base:[['rd_b9',12],['rd_bc9',.6],['rd_bc13',.8]],wall:'rd_wallB',wt:96,out:'#140c08',big:[{s:'rd_pool2',sz:150,r:58},{s:'rd_pool',sz:140,r:54}],bp:.4},
     pr:{rock:{s:['rd_rock0','rd_rock1','rd_rock2','rd_rock3','rd_rock4','rd_rock5','rd_rock6'],sz:80,by:1,r:15,cs:1},shroom:{s:['rd_shroom0','rd_shroom1','rd_shroom2','rd_shroom3'],sz:30,fl:1},vine:{s:['rd_vine'],sz:60,by:1},bone:{s:['rd_bone0','rd_bone2'],sz:28,fl:1},box:{s:['rd_box','rd_box3'],sz:40,r:14}},
-    mix:[['rock',.14],['shroom',.14],['vine',.04],['bone',.05],['box',.03]],cen:{s:'rd_pool2',sz:160},heat:.35,
+    mix:[['rock',.14],['shroom',.14],['vine',.04],['bone',.05],['box',.03]],cen:{s:'rd_pool2',sz:160,flat:1},heat:.35,
     boss:'bossC',minis:['kcrab','ghawk','gdust'],rg:['beetle','hawk'],em:{base:['beetle','splitter','crab','beetle'],add:{2:'hawk',4:'shell',6:'bomber',8:'hawk'}},
     foes:'خنافس وسرطانات، وخفافيش تطير في الكهف',n:'كهف الهوتة',d:'كهف طيني فيه صخور مدببة وبرك ماء وفطر. مسكّر من كل الجهات.',unlock:'crypt',sand:'#3a2418',mult:2.5,coin:3.0,bg:'linear-gradient(160deg,#c89a6a,#3a2010)'},
   sketch:{shape:'arena',half:560,tg:{ts:64,src:64,base:[['sc_tile',6],['sc_tiles',3],['sc_tiles_center',1],['sc_tiles_cracked',1.2],['sc_tiles_decorative',.3]],wall:'sc_wall',wt:64,out:'#2a2018'},
-    pr:{barrel:{s:['sc_barrel','sc_barrels','sc_barrels_stacked'],sz:52,r:16},crate:{s:['sc_crate','sc_crate_small','sc_chest'],sz:48,r:16},big:{s:['sc_coffin','sc_table','sc_cart'],sz:60,r:20},plant:{s:['sc_plants','sc_puddle'],sz:46,fl:1},statue:{s:['sc_dragon','sc_tree'],sz:70,r:24},trap:{s:['sc_trap'],sz:44,fl:1}},
-    mix:[['barrel',.07],['crate',.07],['big',.04],['plant',.08],['statue',.03],['trap',.03]],cen:{s:'sc_campfire',sz:110},heat:.35,
+    pr:{barrel:{s:['sc_barrel','sc_barrels','sc_barrels_stacked'],sz:52,r:16},crate:{s:['sc_crate','sc_crate_small','sc_chest'],sz:48,r:16,fp:[21,14,4,-6]},big:{s:['sc_coffin','sc_table','sc_cart'],sz:60,r:20,fp:[27,14,4,-6]},plant:{s:['sc_plants','sc_puddle'],sz:46,fl:1},statue:{s:['sc_dragon','sc_tree'],sz:70,r:24,fp:[26,14,4,-6]},trap:{s:['sc_trap'],sz:44,fl:1}},
+    mix:[['barrel',.07],['crate',.07],['big',.04],['plant',.08],['statue',.03],['trap',.03]],cen:{s:'sc_campfire',sz:110,flat:1},heat:.35,
     boss:'bossG',minis:['gghost','gghost','gzomb'],rg:['ghostG','ghost'],em:{base:['ghost','ghost','ghostG','splitter'],add:{2:'ghostR',4:'bomber',6:'ghostG',8:'ghostR'}},
     foes:'أشباح ملونة، والشبح الأعظم في الآخر',n:'متاهة الحبر',d:'سرداب مرسوم بالحبر على الورق. الأشباح تطلع من الرسومات.',unlock:'cave',sand:'#d8c49a',mult:3.0,coin:3.8,bg:'linear-gradient(160deg,#f2e2bc,#6a5434)'}
 });
@@ -2055,7 +2055,8 @@ function enemySpr(e){const T=ET[e.type];let sn=T.sp||e.type;if(T.rob)sn=sn.repla
   ctx.save();if(sn==='dust')ctx.rotate(Math.sin(ph*9)*.12);else ctx.rotate((dirR?1:-1)*Math.sin(ph*14)*.05);dSpr(q0,0,e.r*.55-bob,sz,.5,.92,flip);if(fl){ctx.globalAlpha=.85;dSpr(white(q0),0,e.r*.55-bob,sz,.5,.92,flip)}ctx.restore();return true}
 function tint(q,col){const key=col+q.s+q.r.join();let c=WHT.get(key);if(!c){const[sx,sy,w,h]=q.r;c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',CX2());g.drawImage(q.im,sx,sy,w,h,0,0,w,h);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,w,h);WHT.set(key,c)}return{im:c,r:[0,0,q.r[2],q.r[3]],s:q.s}}
 function castShadow(q,x,y,size,flip,byH,al){const sh=tint(q,'#3a1c06'),[ , ,w,h]=q.r,k=byH?size/h:size/Math.max(w,h),dw=w*k,dh=h*k;ctx.save();ctx.globalAlpha*=al||.26;ctx.translate(x,y);ctx.transform(flip?-1:1,0,-.6,-.34,0,0);ctx.drawImage(sh.im,0,0,w,h,-dw/2,0,dw,-dh);ctx.restore()}
-function propSpr(name,x,y,size,ay,s,byH,shw){const q=sprQ('world',name);if(!q)return false;const fl=s>.5;if(shw){ctx.save();ctx.globalAlpha*=.35;ell(x,y-2,shw*.8,shw*.25,0,'#5a3010');ctx.restore();castShadow(q,x,y-2,size,fl,byH)}dSpr(q,x,y,size,.5,ay,fl,byH);return true}
+let DEFER=0;const TALL=[];function defer(y,fn,bx){const sm=ctx.imageSmoothingEnabled;TALL.push({y,bx,f:()=>{const o=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=sm;fn();ctx.imageSmoothingEnabled=o}})}
+function propSpr(name,x,y,size,ay,s,byH,shw){const q=sprQ('world',name);if(!q)return false;const fl=s>.5;if(shw){ctx.save();ctx.globalAlpha*=.35;ell(x,y-2,shw*.8,shw*.25,0,'#5a3010');ctx.restore();castShadow(q,x,y-2,size,fl,byH)}if(DEFER&&shw)defer(y,()=>dSpr(q,x,y,size,.5,ay,fl,byH),byH?[x-size*.4,y-size,x+size*.4,y-size*.15]:null);else dSpr(q,x,y,size,.5,ay,fl,byH);return true}
 function groundPatch(x,y,rx,ry,c1,c2,seed,pave){ctx.save();ctx.beginPath();for(let i=0;i<=28;i++){const a=i/28*TAU,r=1+Math.sin(a*3+seed)*.07+Math.sin(a*7+seed*2)*.04;ctx.lineTo(x+Math.cos(a)*rx*r,y+Math.sin(a)*ry*r)}ctx.closePath();
   ctx.fillStyle='rgba(120,70,30,.25)';ctx.save();ctx.translate(3,4);ctx.fill();ctx.restore();
   const g=ctx.createRadialGradient(x-rx*.2,y-ry*.4,4,x,y,rx);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(110,62,24,.55)';ctx.lineWidth=2.2;ctx.stroke();
@@ -2063,7 +2064,7 @@ function groundPatch(x,y,rx,ry,c1,c2,seed,pave){ctx.save();ctx.beginPath();for(l
     ctx.fillStyle='rgba(255,240,200,.18)';for(let i=0;i<14;i++){const a=i*2.4+seed,r=(i*37%100)/100;ctx.fillRect(x+Math.cos(a)*rx*r*.8,y+Math.sin(a)*ry*r*.8,8,3)}}
   else{ctx.fillStyle='rgba(90,50,20,.18)';for(let i=0;i<30;i++){const a=i*2.4+seed,r=(i*37%100)/100;ctx.beginPath();ctx.arc(x+Math.cos(a)*rx*r,y+Math.sin(a)*ry*r,1.4,0,TAU);ctx.fill()}}
   ctx.restore();for(let i=0;i<9;i++){const a=i*.7+seed+.3,rr=1.04+(i%3)*.05;ellS(x+Math.cos(a)*rx*rr,y+Math.sin(a)*ry*rr,3+(i%2)*1.5,2.2+(i%2),0,pave?'#d6a86a':'#c49058','#6a4020',.8)}}
-function building(name,x,y,size,byH,patch){const q=sprQ('world',name);if(!q)return false;groundPatch(x,y-size*.06,patch[0],patch[1],patch[2],patch[3],x*.01+y*.007,patch[4]);castShadow(q,x,y-size*.05,size,false,byH,.3);dSpr(q,x,y,size,.5,1,false,byH);return true}
+function building(name,x,y,size,byH,patch){const q=sprQ('world',name);if(!q)return false;groundPatch(x,y-size*.06,patch[0],patch[1],patch[2],patch[3],x*.01+y*.007,patch[4]);castShadow(q,x,y-size*.05,size,false,byH,.3);if(DEFER)defer(y,()=>dSpr(q,x,y,size,.5,1,false,byH),[x-size*.35,y-size*(byH?1:.8),x+size*.35,y-size*.1]);else dSpr(q,x,y,size,.5,1,false,byH);return true}
 
 
 /* ---------- v53: map shapes (road / arena) + Kenney RPG Urban & Sketch Desert art (CC0) ---------- */
@@ -2083,8 +2084,8 @@ function groundU(cx,cy){const sh=MAP.shape;ctx.fillStyle=MAP.sand;ctx.fillRect(0
     const LOT=264,l0=Math.floor((cy-300)/LOT),l1=Math.floor((cy+H+300)/LOT);
     for(let li=l0;li<=l1;li++)for(const side of[-1,1]){const by=li*LOT+LOT-cy,bk='b'+Math.floor(uh(li,side)*8),r=URB.r[bk],bw=r[2]*UPX,gap=8;
       if(MAP.road==='roadC'&&uh(li,side+5)<.3){const tk=['treeO','treeOC','treeT','treeC'][Math.floor(uh(li,side+9)*4)];uDraw(tk,side<0?x0-70:x0+sw+70,by-40,.5,1)}else uDraw(bk,side<0?x0-gap-bw:x0+sw+gap,by,0,1);
-      if(uh(li,side+3)<.55)uDraw(['lampA','lampG','lampB'][Math.floor(uh(li,side+4)*3)],side<0?x0+18:x0+sw-18,by-LOT/2,.5,1,.8);
-      else if(uh(li,side+3)<.75)uDraw(['bin','bench','hyd','mail','can'][Math.floor(uh(li,side+6)*5)],side<0?x0+20:x0+sw-20,by-LOT/2,.5,1,.8)}
+      const U2=(k,x,y)=>DEFER?defer(y,()=>uDraw(k,x,y,.5,1,.8)):uDraw(k,x,y,.5,1,.8);if(uh(li,side+3)<.55)U2(['lampA','lampG','lampB'][Math.floor(uh(li,side+4)*3)],side<0?x0+18:x0+sw-18,by-LOT/2);
+      else if(uh(li,side+3)<.75)U2(['bin','bench','hyd','mail','can'][Math.floor(uh(li,side+6)*5)],side<0?x0+20:x0+sw-20,by-LOT/2)}
   }else if(sh==='arena'){const hf=MAP.half,fr=URB.r.floor,fw=fr[2]*UPX,ax=-hf-cx,ay=-hf-cy;
     ctx.save();ctx.beginPath();ctx.rect(ax,ay,hf*2,hf*2);ctx.clip();
     for(let yy=Math.floor((cy+hf)/fw)*fw-hf;yy<cy+H+fw;yy+=fw)for(let xx=Math.floor((cx+hf)/fw)*fw-hf;xx<cx+W+fw;xx+=fw)uDraw('floor',xx-cx,yy-cy,0,0);
@@ -2093,7 +2094,7 @@ function groundU(cx,cy){const sh=MAP.shape;ctx.fillStyle=MAP.sand;ctx.fillRect(0
     const fw2=URB.r.fence[2]*UPX;for(let xx=-hf;xx<hf;xx+=fw2){uDraw('fence',xx-cx,-hf-cy+8,0,1);uDraw('fence',xx-cx,hf-cy+40,0,1)}
     const bh=URB.r.barrier[3]*UPX;for(let yy=-hf;yy<hf+bh;yy+=bh){uDraw('barrier',-hf-cx,yy-cy,.5,1);uDraw('barrier2',hf-cx,yy-cy,.5,1)}
     const props=['crate','crate2','crate3','crateF','crateF2','dump','gen','gen2','pallet','pallet2','bin','cone'];
-    for(let i=0;i<26;i++){const px=(uh(i,7)*2-1)*(hf-90),py=(uh(i,8)*2-1)*(hf-90);if(Math.hypot(px,py+200)<160||Math.hypot(px,py)<120)continue;uDraw(props[Math.floor(uh(i,9)*props.length)],px-cx,py-cy,.5,1)}
+    for(let i=0;i<26;i++){const px=(uh(i,7)*2-1)*(hf-90),py=(uh(i,8)*2-1)*(hf-90);if(Math.hypot(px,py+200)<160||Math.hypot(px,py)<120)continue;{const k=props[Math.floor(uh(i,9)*props.length)],X=px-cx,Y=py-cy;if(DEFER)defer(Y,()=>uDraw(k,X,Y,.5,1));else uDraw(k,X,Y,.5,1)}}
     for(const [qx,qy] of[[-1,-1],[1,-1],[-1,1],[1,1]])uDraw('b'+(qx>0?(qy>0?2:6):(qy>0?4:0)),qx*(hf+30)-cx,qy*(hf+30)-cy+(qy>0?260:0),qx>0?0:1,1)}
 }
 
@@ -2166,16 +2167,18 @@ let cacheMap=null;function cellAt(gx,gy){if(cacheMap!==MAP){cache.clear();bigCac
   const h=hash(gx,gy,1),x=gx*CELL+25+hash(gx,gy,2)*(CELL-50),y=gy*CELL+25+hash(gx,gy,3)*(CELL-50),s=hash(gx,gy,9);
   const near=Math.hypot(x,y)<240||Math.hypot(x-TW.x,y-TW.y)<TW.r+110;let t='none',acc=0;
   const TG=MAP.tg,mix=TG&&TG.zm?TG.zm(Math.floor(x/TG.ts),Math.floor(y/TG.ts)):MAP.mix;for(const [n,pr] of mix){acc+=pr;if(h<acc){t=n;break}}
-  const pd=MAP.pr&&MAP.pr[t];if(near&&(pd?(pd.r||pd.big):(t==='cactus'||t==='tent'||t==='pool')))t=pd?'none':'flowers';if(MAP.sea!==undefined&&y<MAP.sea+60)t='none';
+  const pd=MAP.pr&&MAP.pr[t];if(near&&(pd?(pd.r||pd.big):(t==='cactus'||t==='tent'||t==='pool'||t==='rock'||t==='palm')))t=pd?'none':'flowers';if(MAP.sea!==undefined&&y<MAP.sea+60)t='none';
   if(TG&&t!=='none'){if(MAP.shape==='arena'&&(Math.abs(x)>MAP.half-60||Math.abs(y)>MAP.half-60))t='none';else if(TG.big&&bigsNear(x,y).some(b=>Math.hypot(x-b.x,y-b.y)<b.rad+30))t='none'}
-  const pd2=MAP.pr&&MAP.pr[t];o={t,x,y,s,r:pd2?(pd2.r||0):t==='cactus'?14:t==='tent'?32:t==='pool'?36:0};if(TG&&TG.fix&&t!=='none')TG.fix(o);
+  const pd2=MAP.pr&&MAP.pr[t];o={t,x,y,s,r:pd2?(pd2.r||0):t==='cactus'?14:t==='tent'?32:t==='pool'?36:0};if(pd2&&pd2.fp)o.fp=pd2.fp;if(TG&&TG.fix&&t!=='none')TG.fix(o);
   if(cache.size>5000)cache.clear();cache.set(k,o);return o}
-function solidsNear(x,y){const gx=Math.floor(x/CELL),gy=Math.floor(y/CELL),out=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const o=cellAt(gx+i,gy+j);if(o.r)out.push(o)}if(MAP.tg&&MAP.tg.big)for(const b of bigsNear(x,y))if(b.r)out.push(b);return out}
+let ARPm=null,ARP=[];function arenaProps(){if(ARPm===MAP)return ARP;ARPm=MAP;ARP=[];if(MAP.shape!=='arena'||MAP.tg||!URB)return ARP;const hf=MAP.half,props=['crate','crate2','crate3','crateF','crateF2','dump','gen','gen2','pallet','pallet2','bin','cone'];
+  for(let i=0;i<26;i++){const px=(uh(i,7)*2-1)*(hf-90),py=(uh(i,8)*2-1)*(hf-90);if(Math.hypot(px,py+200)<160||Math.hypot(px,py)<120)continue;const k=props[Math.floor(uh(i,9)*props.length)],r=URB.r[k];if(!r)continue;const w=r[2]*UPX,h=r[3]*UPX;if(k==='cone'||k==='pallet'||k==='pallet2')continue;ARP.push({t:'aprop',x:px,y:py,r:Math.max(w,h)/2,fp:[w*.44,h*.38,3]})}return ARP}
+function solidsNear(x,y){const gx=Math.floor(x/CELL),gy=Math.floor(y/CELL),out=[];if(MAP.shape==='arena'&&!MAP.tg){for(const o of arenaProps())if(Math.abs(o.x-x)<160&&Math.abs(o.y-y)<160)out.push(o);return out}for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const o=cellAt(gx+i,gy+j);if(o.r)out.push(o)}if(MAP.tg&&MAP.tg.big)for(const b of bigsNear(x,y))if(b.r)out.push(b);return out}
 const inE=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<1;
 function shadeAt(x,y){if(inE(x,y,TW.x+20,TW.y+34,TW.r+16,TW.r*.95))return true;const gx=Math.floor(x/CELL),gy=Math.floor(y/CELL);
-  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const o=cellAt(gx+i,gy+j);if(o.t==='palm'&&inE(x,y,o.x+20,o.y+20,42,24))return true;{const pd=MAP.pr&&MAP.pr[o.t];if(pd&&pd.shade&&inE(x,y,o.x+12,o.y+8,pd.shade,pd.shade*.55))return true}if(o.t==='tent'&&inE(x,y,o.x+20,o.y+46,58,28))return true}return false}
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const o=cellAt(gx+i,gy+j);if(o.t==='palm'&&inE(x,y,o.x+20,o.y+20,42,24))return true;{const pd=MAP.pr&&MAP.pr[o.t];if(pd&&pd.shade){const k=pd.by?pd.sz:0;if(inE(x,y,o.x+12+k*.18,o.y+8+k*.08,pd.shade,pd.shade*.55))return true}}if(o.t==='tent'&&inE(x,y,o.x+20,o.y+46,58,28))return true}return false}
 function nearestShade(x,y){let b=null,bd=1e9;const c=(sx,sy)=>{const d=Math.hypot(sx-x,sy-y);if(d<bd){bd=d;b=[sx,sy]}};c(TW.x+20,TW.y+40);
-  const gx=Math.floor(x/CELL),gy=Math.floor(y/CELL);for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const o=cellAt(gx+i,gy+j);if(o.t==='palm')c(o.x+20,o.y+20);if(o.t==='tent')c(o.x+20,o.y+50);{const pd=MAP.pr&&MAP.pr[o.t];if(pd&&pd.shade)c(o.x+12,o.y+8)}}return b}
+  const gx=Math.floor(x/CELL),gy=Math.floor(y/CELL);for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const o=cellAt(gx+i,gy+j);if(o.t==='palm')c(o.x+20,o.y+20);if(o.t==='tent')c(o.x+20,o.y+50);{const pd=MAP.pr&&MAP.pr[o.t];if(pd&&pd.shade){const k=pd.by?pd.sz:0;c(o.x+12+k*.18,o.y+8+k*.08)}}}return b}
 
 const fresh=()=>({bombs:[],zones:[],torn:[],whips:[],mags:[],magT:0,mode:'title',demo:false,ch:CH.guardian,g:gearStats(),gv:gearVis(),wave:1,wk:0,time:0,p:{x:0,y:0,hp:100,max:100,inv:0,face:1,walk:0,fd:'down',cact:0},dir:Math.PI/2,
   w:{},pas:{rate:0,dmg:0,crit:0,speed:0,armor:0,magnet:0,heart:0},cdw:{},en:[],sh:[],eb:[],gems:[],items:[],boxes:[],fx:[],prints:[],tw:[],nums:[],arcs:[],booms:[],swings:[],bolts:[],
@@ -2188,8 +2191,11 @@ const spawnAt=(type,x,y)=>{if(MAP===MAPS.coast&&type==='scorp')type='crab';if(MA
 const spawn=type=>{if(type==='cobra'&&S.en.filter(e=>e.type==='cobra').length>=2+S.wave)type='scorp';const a=rnd()*TAU,R=Math.hypot(W,H)/2+50;spawnAt(type,S.p.x+Math.cos(a)*R,S.p.y+Math.sin(a)*R)};
 const spawnPack=(type,a)=>{if(type==='cobra'&&S.en.filter(e=>e.type==='cobra').length>=2+S.wave)type='scorp';const R=Math.hypot(W,H)/2+20+rnd()*40;spawnAt(type,S.p.x+Math.cos(a)*R+(rnd()-.5)*40,S.p.y+Math.sin(a)*R+(rnd()-.5)*40)};
 const ring=(type,n)=>{const R=Math.hypot(W,H)/2+40;for(let i=0;i<n;i++){const a=i*TAU/n;spawnAt(type,S.p.x+Math.cos(a)*R,S.p.y+Math.sin(a)*R)}};
-const pushOut=(o,r)=>{const dx=o.x-TW.x,dy=o.y-TW.y,d=Math.hypot(dx,dy)||1,m=TW.r+r;if(d<m){o.x=TW.x+dx/d*m;o.y=TW.y+dy/d*m}if(MAP.sea!==undefined&&o.y<MAP.sea+26)o.y=MAP.sea+26};
-function collide(o,r,isP){pushOut(o,r);for(const s of solidsNear(o.x,o.y)){const dx=o.x-s.x,dy=o.y-s.y,d=Math.hypot(dx,dy)||1,m=s.r+r;if(d<m){o.x=s.x+dx/d*m;o.y=s.y+dy/d*m;if(isP&&s.t==='cactus'&&S.p.cact<=0){S.p.cact=.8;if(damageP(7,'cactus'))return;hint('cactus','صبار! ابتعد عنه',4)}}}}
+/* Ground footprint, not the visible roof (from ChatGPT PR #7). Player sprite feet are below its origin. */
+function blockFoot(o,r,isP,x,y,hw,back,front){const off=isP?20:0,px=o.x,py=o.y+off,l=x-hw-r,rr=x+hw+r,t=y-back-r,b=y+front+r;if(px<=l||px>=rr||py<=t||py>=b)return;const ds=[px-l,rr-px,py-t,b-py],m=Math.min(...ds);if(m===ds[0])o.x=l;else if(m===ds[1])o.x=rr;else if(m===ds[2])o.y=t-off;else o.y=b-off}
+const legacyFort=()=>!MAP.urb&&!MAP.cen&&!MAP.tg&&!MAP.shape;
+const pushOut=(o,r,isP)=>{if(legacyFort())blockFoot(o,r,isP,TW.x,TW.y,120,45,48);else if(MAP.cen&&MAP.cen.fp){const f=MAP.cen.fp;blockFoot(o,r,isP,TW.x,TW.y+(f[3]||0),f[0],f[1],f[2])}else{const dx=o.x-TW.x,dy=o.y-TW.y,d=Math.hypot(dx,dy),m=(MAP.cen&&MAP.cen.flat&&MAP.cen.s.indexOf('pool')+MAP.cen.s.indexOf('pond')>-2?Math.max(TW.r,MAP.cen.sz*.42):TW.r)+r;if(d<m){o.x=TW.x+(d?dx/d:1)*m;o.y=TW.y+(d?dy/d:0)*m}}if(MAP.sea!==undefined&&o.y<MAP.sea+26)o.y=MAP.sea+26};
+function collide(o,r,isP){pushOut(o,r,isP);for(const s of solidsNear(o.x,o.y)){if(!MAP.tg&&!MAP.shape&&s.t==='tent'){blockFoot(o,r,isP,s.x,s.y,51,20,24);continue}if(s.fp){blockFoot(o,r,isP,s.x,s.y+(s.fp[3]||0),s.fp[0],s.fp[1],s.fp[2]);continue}if(!MAP.tg&&!MAP.shape&&s.t==='pool'){blockFoot(o,r,isP,s.x,s.y,46,20,24);continue}const dx=o.x-s.x,dy=o.y-s.y,d=Math.hypot(dx,dy),m=s.r+r;if(d<m){o.x=s.x+(d?dx/d:1)*m;o.y=s.y+(d?dy/d:0)*m;if(isP&&s.t==='cactus'&&S.p.cact<=0){S.p.cact=.8;if(damageP(7,'cactus'))return;hint('cactus','صبار! ابتعد عنه',4)}}}}
 const puff=(x,y,c,n,s,sp)=>{for(let i=0;i<n;i++){const a=rnd()*TAU,v=(40+rnd()*120)*s*(sp||1);S.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life:.35+rnd()*.3,c,r:(2+rnd()*3)*s})}};
 const CONF=['#a3172f','#1f7a4a','#e0b53c','#ffffff','#2f6fd0','#ff7a2f'];
 const confetti=(x,y,n)=>{for(let i=0;i<n;i++){const a=rnd()*TAU,v=120+rnd()*260;S.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,t:0,life:.7+rnd()*.5,c:CONF[i%6],r:2.5+rnd()*2.5,sq:1})}};
@@ -2475,6 +2481,7 @@ function update(dt){
   const n=S.en.length;
   for(let i=0;i<n;i++){const a=S.en[i];for(let j=i+1;j<n;j++){const b=S.en[j],dx=b.x-a.x,dy=b.y-a.y,rr=a.r+b.r;if(dx>rr||dx<-rr||dy>rr||dy<-rr)continue;const d=Math.hypot(dx,dy)||.01;if(d<rr){const o=(rr-d)/2/d,wa=ET[a.type].n?0:1,wb=ET[b.type].n?0:1;a.x-=dx*o*wa;a.y-=dy*o*wa;b.x+=dx*o*wb;b.y+=dy*o*wb}}}
   S.en=S.en.filter(e=>!e.dead);
+  S.fc=(S.fc|0)+1;for(let i=S.fc&1;i<S.en.length;i+=2){const e=S.en[i];if(ET[e.type].ab!=='fly')collide(e,e.r,false)}
 
   for(const b of S.eb){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy);
     if(d<14){b.life=0;if(pw==='shield')puff(b.x,b.y,'#e0b53c',4,.7);else{puff(b.x,b.y,b.k==='v'?'#7fd14a':'#3a1a10',6,.8);if(damageP(b.d,'shot'))return}}
@@ -3387,7 +3394,7 @@ function drawProp(o,x,y){const P2=propOf(o);if(!P2)return;const {d,n}=P2,q=NQ(n)
   if(d.fl){dSpr(q,x,y,sz,.5,.5,fl,d.by);return}
   const sw=d.sw||sz*.32;ctx.save();ctx.globalAlpha*=.3;ell(x+sw*.12,y-1,sw,sw*.3,0,'#1e1408');ctx.restore();
   if(d.cs)castShadow(q,x,y-2,sz,fl,d.by,.2);
-  if(d.top){dSpr(q,x,y,sz,.5,.5,fl,d.by)}else dSpr(q,x,y,sz,.5,d.ay||.94,fl,d.by)}
+  const dr=()=>{if(d.top){dSpr(q,x,y,sz,.5,.5,fl,d.by)}else dSpr(q,x,y,sz,.5,d.ay||.94,fl,d.by)};if(DEFER)defer(d.top?y+sz*.25:y,dr,d.by?[x-sz*.4,y-sz,x+sz*.4,y-sz*.2]:null);else dr()}
 /* arena wall: tiled ring outside the play square */
 function arenaWall(cx,cy){const T=MAP.tg,hf=MAP.half,th=T.wt||T.ts;ctx.fillStyle=T.out||'#15121c';
   const L=-hf-cx,R=hf-cx,Tp=-hf-cy,B=hf-cy;ctx.fillRect(0,0,W,Math.max(0,Tp-th));ctx.fillRect(0,Math.max(0,B+th),W,H);ctx.fillRect(0,0,Math.max(0,L-th),H);ctx.fillRect(Math.max(0,R+th),0,W,H);
@@ -3671,9 +3678,9 @@ function render(dt){
   if(MAP.shape)for(const e of S.en)shapeClamp(e,(e.r||10)*.6);
   ctx.save();if(S.shake>0)ctx.translate((rnd()-.5)*S.shake,(rnd()-.5)*S.shake);
   const cx=p.x-W/2,cy=p.y-H/2;
-  ground(cx,cy);
+  TALL.length=0;DEFER=1;ground(cx,cy);DEFER=0;
   for(const q of S.prints){ctx.globalAlpha=.5*(1-q.t/6);ctx.save();ctx.translate(q.x-cx,q.y-cy);ctx.rotate(q.a);ell(0,0,3.8,2.2,0,'#8a5026');ell(.4,-.4,2.6,1.3,0,'#b7743c');ctx.restore()}ctx.globalAlpha=1;
-  tower(TW.x-cx,TW.y-cy);
+  if((MAP.cen&&MAP.cen.flat)||(MAP.urb&&!MAP.cen))tower(TW.x-cx,TW.y-cy);else defer(TW.y-cy+(legacyFort()?34:TW.r*.5),()=>tower(TW.x-cx,TW.y-cy),MAP.cen?[TW.x-cx-MAP.cen.sz*.45,TW.y-cy-MAP.cen.sz*.6,TW.x-cx+MAP.cen.sz*.45,TW.y-cy]:[TW.x-cx-100,TW.y-cy-150,TW.x-cx+100,TW.y-cy+10]);
   for(const g of S.gems)date(g.x-cx,g.y-cy,g.big);
   for(const it of S.items)dallah(it.x-cx,it.y-cy);
   for(const m of S.mags)magPick(m,m.x-cx,m.y-cy);
@@ -3685,9 +3692,8 @@ function render(dt){
     if(sw.rar){ctx.strokeStyle=RCOL[sw.rar];ctx.globalAlpha=(1-k)*.55;ctx.lineWidth=[0,10,13,16][sw.rar];ctx.beginPath();ctx.arc(0,0,sw.R-4,a0,a1);ctx.stroke();ctx.globalAlpha=1-k}ctx.strokeStyle=sw.rar?RCOL[sw.rar]:'#ffd23f';ctx.lineWidth=sw.rar?4:3;ctx.beginPath();ctx.arc(0,0,sw.R,a0,a1);ctx.stroke();ctx.globalAlpha=1;blade(Math.cos(a1)*14,Math.sin(a1)*14,a1);ctx.restore()}
   if(pw==='swift'&&(p.mv||0)>.1){ctx.strokeStyle='rgba(140,200,255,.8)';ctx.lineWidth=2.5;ctx.beginPath();for(let i=-1;i<=1;i++){const ox=-Math.cos(S.dir)*24,oy=-Math.sin(S.dir)*24,nx=-Math.sin(S.dir)*i*9,ny=Math.cos(S.dir)*i*9;ctx.moveTo(W/2+nx+ox*.6,H/2+ny+oy*.6);ctx.lineTo(W/2+nx+ox*2.4,H/2+ny+oy*2.4)}ctx.stroke()}
   p.hold=S.w.rifle?'rifle':null;p.aimShow=p.aimT>0?p.aim:S.dir;
-  const list=S.en.slice().sort((a,b)=>a.y-b.y);let drawn=false;const drawP=()=>player(W/2,H/2,p,S.gv,1.4,S.time);
-  for(const e of list){if(!drawn&&e.y>p.y){drawP();drawn=true}enemy(e,e.x-cx,e.y-cy)}
-  if(!drawn)drawP();
+  const drawP=()=>player(W/2,H/2,p,S.gv,1.4,S.time),DL=[];for(const e of S.en){const T=ET[e.type];DL.push({y:(T.ab==='fly'||T.gho)?1e6+e.y:e.y-cy+e.r*.55,e})}DL.push({y:H/2+14,pl:1});for(const t of TALL)DL.push(t);
+  DL.sort((a,b)=>a.y-b.y);let pd=false;const PX0=W/2-14,PX1=W/2+14,PY0=H/2-34,PY1=H/2+12;for(const it of DL){if(it.e)enemy(it.e,it.e.x-cx,it.e.y-cy);else if(it.pl){drawP();pd=true}else{const b=it.bx;if(pd&&b&&b[0]<PX1&&b[2]>PX0&&b[1]<PY1&&b[3]>PY0){ctx.save();ctx.globalAlpha*=.45;it.f();ctx.restore()}else it.f()}}TALL.length=0;
   if(S.magT>0||S.magFx){ctx.save();ctx.translate(W/2,H/2);const tt=S.time;for(let i=0;i<3;i++){const k=((tt*1.6+i/3)%1),R=190*(1-k)+26;ctx.globalAlpha=k*.75*(S.magT>0?1:.5);ctx.strokeStyle=i%2?'#3a8cff':'#ff3a4a';ctx.lineWidth=4*k+1;ctx.setLineDash([16,10]);ctx.lineDashOffset=tt*60*(i%2?1:-1);ctx.beginPath();ctx.arc(0,4,R,0,TAU);ctx.stroke()}ctx.setLineDash([]);ctx.globalAlpha=1;if(S.magFx){const k=S.magFx/.7;ctx.globalAlpha=1-k;ctx.strokeStyle='#fff';ctx.lineWidth=10*(1-k)+2;ctx.beginPath();ctx.arc(0,4,30+k*Math.max(W,H)*.7,0,TAU);ctx.stroke();ctx.globalAlpha=1}ctx.restore()}
   if(S.muz&&!animChar()&&kfImg('muz','y')){const k=S.muz.t/.1,im=kfImg('muz','y'),w=26+30*k,h=18+16*k;ctx.save();ctx.translate(W/2+Math.cos(S.muz.a)*24,H/2+2+Math.sin(S.muz.a)*24);ctx.rotate(S.muz.a);ctx.globalAlpha=.75+.25*k;ctx.drawImage(im,-4,-h/2,w,h);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
   else if(S.muz&&!animChar()){const k=S.muz.t/.1;ctx.save();ctx.translate(W/2+Math.cos(S.muz.a)*27,H/2+2+Math.sin(S.muz.a)*27);ctx.rotate(S.muz.a);ell(4,0,12*k+4,7*k+2,0,'rgba(255,190,80,.55)');ctx.fillStyle='rgba(255,236,150,.97)';ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(10,-2);ctx.lineTo(22,0);ctx.lineTo(10,2);ctx.lineTo(0,5);ctx.closePath();ctx.fill();ell(2,0,4,3,0,'#fff');ctx.restore()}

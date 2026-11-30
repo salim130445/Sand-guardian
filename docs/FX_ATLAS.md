@@ -223,3 +223,12 @@ Radius r, then ability, then current drawing:
 
 Size on screen: about r × 3.3 to 3.4. Anchor at the centre, feet at y + r × 0.55, flipped horizontally toward the direction of movement.
 Animations needed per boss: move, windup, strike, recover, hurt, death (6 to 8 frames each), from the top-down oblique view.
+
+## Enemy hurt: a red tint at runtime (owner decision: dedicated hurt animations postponed until after launch)
+- When an enemy actually loses HP (e.fl, which is set only on real HP loss: hit, DoT, damage zone), its sprite is drawn on one shared offscreen canvas, reused and never created per frame. Then a red tint is applied with source-atop, at opacity 0.55, fading with e.fl over about 0.08 s.
+- The old white flash is off for an enemy while it is tinted.
+- **Limit:** 14 tinted enemies per frame (6 in LITE mode). Any others are drawn as before.
+- No sound, no full-screen flash, and no change to movement, attacks, damage or hit timing. It does not apply to corpses.
+- **Performance** (survival, about 175 enemies, headless): rendering went from 16.3 to 17.5 ms per frame.
+- Picture: docs/img/enemy_hurt_tint.png
+- **Revised boss animation requirements:** move, windup, strike, recover, death, plus idle if useful. Hurt is handled by the tint.

@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+<!doctype html><html><head><script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push((e.message||'error')+' @'+(e.lineno||'?')+':'+(e.colno||'?'))});window.addEventListener('unhandledrejection',function(e){window.__errs.push('promise: '+((e.reason&&e.reason.message)||e.reason))});setTimeout(function(){if(window.__booted)return;var d=document.createElement('div');d.id='bootErr';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3a0a0a;color:#ffe7b0;font:13px/1.45 sans-serif;padding:10px;border:2px solid #ff6a5a;border-radius:10px;white-space:pre-wrap';d.textContent='\u0627\u0644\u0644\u0639\u0628\u0629 \u0645\u0627 \u0627\u0634\u062a\u063a\u0644\u062a. \u0635\u0648\u0651\u0631 \u0647\u0630\u064a \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0648\u0627\u0631\u0633\u0644\u0647\u0627:\n'+(window.__errs.join('\n')||'no error captured')+'\n'+navigator.userAgent;document.body.appendChild(d)},9000)</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
 /* ===== v53 login gift ===== */
 .fbox.logm{position:relative;background:radial-gradient(ellipse at 50% -10%,#3b6fd0 0%,#1d2f78 45%,#120f3a 100%);border:4px solid #e8b83a;box-shadow:0 6px 0 #6a4206,0 0 34px rgba(255,200,70,.35),inset 0 0 50px rgba(0,0,0,.45);color:#ffe9b8}
 .fbox.logm::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:.55;background:var(--vs4) 8% 9%/22px no-repeat,var(--vtw) 90% 6%/26px no-repeat,var(--vs8) 94% 40%/16px no-repeat,var(--vs4) 4% 52%/14px no-repeat,radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1.6px) 0 0/34px 34px}
@@ -1443,7 +1443,7 @@ svg.spr{overflow:hidden}
 </div>
 
 <script>
-{
+(function(){
 const $=id=>document.getElementById(id);
 var LITE=(()=>{let v=null;try{v=localStorage.getItem('sg-lite')}catch(e){}if(v==='1')return true;if(v==='0')return false;return !!(navigator.deviceMemory&&navigator.deviceMemory<=4)})();
 const CX2=()=>LITE?{willReadFrequently:true}:{};if(LITE)$('root').classList.add('lite');
@@ -3793,7 +3793,8 @@ setTimeout(()=>setLang(LANG),0);
 window.claude?.hot?.snapshot?.(()=>({run:S&&!S.demo&&!S.surv&&(S.mode==='play'||S.mode==='pick'||S.mode==='pause')?{wave:S.wave,w:{...S.w},pas:{...S.pas},lvl:S.lvl,kills:S.kills,dates:S.dates,coins:S.coins,max:S.p.max}:null}));
 const boot=d=>{d=d||{};saved=d.run&&d.run.w?d.run:null;demo();requestAnimationFrame(frame)};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
-}
+})();
+window.__booted=1;
 </script>
 
 <script>

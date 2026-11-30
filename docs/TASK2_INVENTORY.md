@@ -109,3 +109,9 @@
 1. ملاحظاتك على الحركة والتوقيت والأصوات.
 2. الدفعة الثانية: أطلس المؤثرات (fx.webp) للبصق والانفجارات وطلقات الدبابة والروبوت وضربات الزعماء.
 3. الدفعة الثالثة: قدرات الزعماء المتعددة، ثم قدرات اللاعب السحرية بنظام بيانات مستقل.
+
+## Update: ChatGPT review fixes (commit d918734)
+The new timings, the remeasured DPS (without heat, with a stationary player, a moving player and a desynchronized crowd), the cause of glizard, the correction for bossZ, and the performance numbers are in the PR #8 comment:
+https://github.com/salim130445/Sand-guardian/pull/8#issuecomment-7277627599
+- The five-day event: recorded in scope and not implemented yet.
+- Scorpion, beetle and lizard: no windup or hurt sounds (the owner's request, because the bug_* clips sound like a voice). Their deaths are a short crunch.

@@ -86,3 +86,10 @@
   - Removed the slimy venom-spit clips. Cobra spit is now a short, soft synthesized hiss.
   - Replaced the vocal "ah-oh" death clips (cobra, lizard, armored, desert bosses/minis) with non-vocal impact sounds.
 - Owner feedback 3 (desert map, vocal "ah ah oh"): removed the vocal hurt clips for the cobra (hurt_03) and the lizard (hurt_01), plus the lizard's vocal windup (attack_03). The lizard now uses insect clicks (bug_07, bug_10), and the cobra makes no hurt sound.
+- Review fixes (ChatGPT, owner-approved):
+  - Heavy families are slower and heavier: armored 0.65/0.18/0.60, tank 0.70/0.18/0.70.
+  - Cobra and zombie recovery is 0.35.
+  - Attack cadence is decoupled from the player's invulnerability.
+  - Strike damage is compensated by min(1.5, cycle/0.62).
+  - Global voice cap of 9.
+  - Scorpion, beetle and lizard clips are non-vocal.

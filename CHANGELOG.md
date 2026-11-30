@@ -120,3 +120,7 @@
 - The real source of the repeating sound, found by logging every sound in the first 12 s after "Fight":
   - The throw whoosh repeated every 0.8 s from the start of the match, and the throttle did not stop it. It is now removed completely.
   - The player hurt sound repeated every 0.5 s from desert heat damage. Heat damage now plays no sound.
+
+## 2026-11-30: stop repeating background audio in matches
+- Removed the match music sequencer, which cycled through the same 64 steps indefinitely after the change from recorded tracks to synthesized music.
+- The menu track stops when a match starts and returns with the main menu. One-shot battle, pickup, and wave sounds still use the effects volume.

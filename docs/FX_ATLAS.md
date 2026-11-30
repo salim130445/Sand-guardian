@@ -267,3 +267,14 @@ Animations needed per boss: move, windup, strike, recover, hurt, death (6 to 8 f
   2. bossZ move: the frames go from walking to running instead of a repeating cycle. I used frames 6 to 15. A walking loop that starts and ends on the same pose is needed.
   3. bossT move: baked dust, accepted.
   4. Death frames: the projectiles and smoke are part of the frames, accepted for death only.
+
+### Walk v2 (bossZ, bossR): accepted, replaces v1
+- Both sheets: 3 × 5, all 15 frames found.
+- Edge alpha 0, so there is no clipping.
+- The light background was removed cleanly, with no sticker outline left.
+- bossZ: a real walk cycle with no acceleration and no idle pause.
+- bossR: the helmet, tubes and angle now match slam and death.
+- Same scale and the same ground pivot as before.
+- 20 maps plus survival run with no errors.
+- Picture: docs/img/boss_walk_v2.png
+- v1 is kept in assets/boss_src/.

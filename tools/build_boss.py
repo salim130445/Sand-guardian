@@ -48,9 +48,9 @@ def frames(path,rows,cols):
       out.append(dict(img=fr,bb=(xs.min(),ys.min(),xs.max()+1,ys.max()+1),edge=edge,foot=ys.max()+1))
   return out
 SPEC={
- 'bossZ':{'move':('bossZ-move-15f',3,5),'strike':('bossZ-claw-15f',3,5),'death':('bossZ-death-15f',3,5)},
+ 'bossZ':{'move':('bossZ-walk-v2-15f',3,5),'strike':('bossZ-claw-15f',3,5),'death':('bossZ-death-15f',3,5)},
  'bossT':{'move':('bossT-move-15f',3,5),'strike':('bossT-fire-15f',3,5),'death':('bossT-death-15f',3,5)},
- 'bossR':{'move':('bossR-walk-10f',2,5),'strike':('bossR-slam-15f',3,5),'death':('bossR-death-15f',3,5)},
+ 'bossR':{'move':('bossR-walk-v2-15f',3,5),'strike':('bossR-slam-15f',3,5),'death':('bossR-death-15f',3,5)},
  'bossG':{'move':('bossG-move-5f',1,5),'strike':('bossG-strike-5f',1,5),'death':('bossG-death-10f',2,5)},
 }
 PICK={'move':8,'strike':8,'death':8};CELL=160
@@ -63,7 +63,6 @@ for boss,anims in SPEC.items():
   rep[boss]={}
   for k,fl in F.items():
     good=[f for f in fl if f]
-    if k=='move' and boss=='bossZ':good=good[5:]
     h0=np.median([g['bb'][3]-g['bb'][1] for g in good[:2]]);sck=sc*(hb/h0 if k!='move' else 1)
     n=PICK[k];sel=[good[round(i*(len(good)-1)/(n-1))] for i in range(n)]
     strip=Image.new('RGBA',(CELL*n,CELL))

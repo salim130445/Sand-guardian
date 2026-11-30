@@ -100,3 +100,10 @@
   - crit: pheavy → hit10;
   - boss kill: pheavy → thud.
   - Armored and desert-boss deaths and the armored strike now use non-vocal Break_01 and BlastImpact.
+
+## 2026-11-30, merged to main (owner approval): task 2 batches 1 and 2
+- Monster states, family sounds, strike-frame damage, heavy-hit cap, hawk fix.
+- Effects atlas, boss slam families (v2), Canva ground crack.
+- Boss art for bossZ, bossT, bossR, bossG (move, strike, death).
+- Thin HP bar under the feet, player flash, enemy red hurt tint.
+- Removed the branch-only stress page.

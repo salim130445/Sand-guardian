@@ -199,3 +199,27 @@ These abilities and attacks are not built yet, so they are prepared for later, w
   - A blocked hit: no flash and no HP change.
   - 20 maps plus survival: no errors.
   - Picture: docs/img/hp_bar_flash.png (full health, 50%, 20%, and during the flash).
+
+### laser_muzzle (assets/fx/laser_muzzle_8f_96.png)
+- From the top row of the concept sheet only. The labels and the other rows are not used.
+- Removed the dark halo baked into the alpha: alpha × brightness. Hue shifted from violet to cyan, to match the beam.
+- 8 frames of 96 px, pivot at the centre (the emission point). It is symmetric, so rotation does not matter.
+- Edge alpha: frames 4 and 5 have a small spike touch (13 and 5). The rest are 0.
+- Suggested: 0.3 s at laser start, at the robot's muzzle.
+
+## Current bosses (for the redesign)
+Pictures: docs/img/bosses/*.png and all.png, from inside the game at the current size.
+Radius r, then ability, then current drawing:
+- boss: 46, melee, sprite (desert)
+- bossW: 46, charge, sprite
+- bossC: 48, armor, sprite
+- bossM: 44, venom, sprite
+- bossE: 52, melee, sprite (tornado)
+- bossN: 50, charge, sprite (the same scorpion as boss in the current set)
+- bossR: 48, armor, Kenney robot
+- bossT: 54, armor, Kenney tank
+- bossZ: 46, charge, procedural side-view zombie
+- bossG: 50, ghost, Kenney circle
+
+Size on screen: about r × 3.3 to 3.4. Anchor at the centre, feet at y + r × 0.55, flipped horizontally toward the direction of movement.
+Animations needed per boss: move, windup, strike, recover, hurt, death (6 to 8 frames each), from the top-down oblique view.

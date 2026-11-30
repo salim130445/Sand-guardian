@@ -115,3 +115,8 @@
   - No hit sound on a killing blow.
   - One death sound per kill: the family sound or the generic one, not both.
   - Hit sound throttle is 110 ms.
+
+## 2026-11-30: first-wave audio fix based on the original boss-abilities build
+- Menu music and its synthesized fallback stop at match start. Combat sounds and one-shot announcements remain audible.
+- The starter dagger's automatic throws no longer play a whoosh on every shot. Sun damage continues to tick with its existing visual warning and without the hit sample.
+- Kill-streak milestones are announced at most once per match, with at least 15 seconds between chimes.

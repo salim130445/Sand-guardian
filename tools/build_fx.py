@@ -22,16 +22,32 @@ def strip(fs,n,cell,start=0,end=None,trim=True):
 E={
  'fven':(frames(B+'x_explosion/explosion/greenexplosion/**/*.png'),8,64,0,None),
  'fboom':(frames(B+'x_anims/firespell2/*.png'),8,128,0,None),
- 'fzap':(frames(B+'x_FX/fx8_lighteningBall/**/*.png'),8,64,0,None),
  'fshell':(frames(B+'x_explosion/explosion/yellowexplosiojn/**/*.png'),8,96,0,None),
  'fslam':(frames(B+'x_explosion/explosion/Explosion_725/purpleexplosion/*.png'),8,128,0,None),
- 'fsmk':(frames(B+'x_FX/fx10_blackExplosion/**/*.png'),8,48,0,None),
 }
+KP='/tmp/kp/x/PNG (Transparent)/'
+def kseq(files,cell,tint,scales,alphas):
+  out=Image.new('RGBA',(cell*8,cell))
+  for i in range(8):
+    im=Image.open(KP+files[i%len(files)]).convert('RGBA');sc=scales[i];sz=max(2,int(cell*sc));im=im.resize((sz,sz),Image.LANCZOS)
+    r,g,b=tint;px=im.load()
+    L=Image.new('RGBA',im.size)
+    lp=L.load()
+    for y in range(sz):
+      for x in range(sz):
+        R,G,Bb,A=px[x,y];v=R/255;lp[x,y]=(int(r*.75+255*.25*v),int(g*.75+255*.25*v),int(b*.75+255*.25*v),int(min(255,A*2.2*alphas[i])))
+    out.paste(L,(i*cell+(cell-sz)//2,(cell-sz)//2),L)
+  return out
+EXTRA={'fzap':kseq(['spark_01.png','spark_02.png','spark_03.png','spark_04.png','spark_02.png','spark_01.png','spark_04.png','spark_03.png'],64,(120,220,255),[.55,.8,.95,1,.95,.9,.8,.7],[1,1,1,.95,.85,.65,.4,.2]),
+       'fsmk':kseq(['smoke_01.png','smoke_02.png','smoke_03.png','smoke_04.png','smoke_05.png','smoke_06.png','smoke_07.png','smoke_08.png'],48,(70,64,60),[.45,.6,.72,.82,.9,.96,1,1],[.8,.85,.8,.7,.55,.4,.25,.1])}
 out={};tot=0
 for k,(fs,n,cell,a,b) in E.items():
   im=strip(fs,n,cell,a,b);im.save(f'/home/claude/fx/{k}.png')
   bio=io.BytesIO();im.save(bio,'WEBP',quality=78,method=6);d=bio.getvalue();tot+=len(d)
   out[k]='data:image/webp;base64,'+base64.b64encode(d).decode();print(k,len(fs),'frames src',im.size,len(d))
+for k,im in EXTRA.items():
+  im.save(f'/home/claude/fx/{k}.png');bio=io.BytesIO();im.save(bio,'WEBP',quality=78,method=6);d=bio.getvalue();tot+=len(d);out[k]='data:image/webp;base64,'+base64.b64encode(d).decode();print(k,im.size,len(d))
+E.update({k:None for k in EXTRA})
 json.dump(out,open('/home/claude/fx/fx.json','w'));print('total',tot)
 # preview sheet
 P=Image.new('RGBA',(1024,sum(Image.open(f'/home/claude/fx/{k}.png').size[1] for k in E)+10*len(E)),(60,48,36,255));y=0

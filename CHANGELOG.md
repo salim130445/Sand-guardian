@@ -93,3 +93,10 @@
   - Strike damage is compensated by min(1.5, cycle/0.62).
   - Global voice cap of 9.
   - Scorpion, beetle and lizard clips are non-vocal.
+- Owner feedback 5 (the "oh" sound): the Kenney fighter-voice grunts were the cause. A periodicity check shows them as voiced (phit, pkill, pheavy at 0.5 to 0.7, while the Kenney hit sounds are at 0.22). Replaced:
+  - enemy hit: phit → hit15/12/11;
+  - kill: pkill → hit05;
+  - player hurt: pheavy → hit08;
+  - crit: pheavy → hit10;
+  - boss kill: pheavy → thud.
+  - Armored and desert-boss deaths and the armored strike now use non-vocal Break_01 and BlastImpact.

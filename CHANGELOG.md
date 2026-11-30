@@ -76,3 +76,9 @@
 - Per-family monster sounds (49 CC0 clips, MP3 mono): windup, strike, hurt, death. Max 6 at once, throttled, pitch ±8%, respects mute.
 - DPS check before/after for 33 enemy types: most within ±10%. Exceptions are listed in docs/TASK2_INVENTORY.md.
 - All 20 maps plus survival run with no errors.
+- Owner sound feedback:
+  - The level-up/upgrade jingle is now a short, calm music-box motif (E5 G5 B5 E6, sine with soft harmonics). It replaces the old electric jingle.
+  - The rifle now uses a real gunshot sample (150 Combat SFX: Shoot_04 and ShootShort, low-passed, gain .34) instead of the gritty "dirt burst".
+  - Cobra spit is quieter (.17 instead of .34/.30).
+  - Monster deaths are quieter (.14 instead of .28, throttle 170 ms).
+  - The generic kill sound is quieter (.3 instead of .5, throttle 70 ms).

@@ -82,3 +82,6 @@
   - Cobra spit is quieter (.17 instead of .34/.30).
   - Monster deaths are quieter (.14 instead of .28, throttle 170 ms).
   - The generic kill sound is quieter (.3 instead of .5, throttle 70 ms).
+- Owner feedback 2:
+  - Removed the slimy venom-spit clips. Cobra spit is now a short, soft synthesized hiss.
+  - Replaced the vocal "ah-oh" death clips (cobra, lizard, armored, desert bosses/minis) with non-vocal impact sounds.

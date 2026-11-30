@@ -68,3 +68,42 @@
 
 ## صيغة التحديث
 التاريخ، الميزة أو الإصلاح، الملفات المتأثرة، رابط commit، الاختبارات ونتيجتها، وأي مشكلات متبقية.
+
+## 2026-11-30, Task 2 batch 1 (branch task2-monster-states, not merged)
+- Enemy state machine: approach, windup, strike, recover, plus visible hurt and death. Close-range damage lands only on the strike frame.
+- Windup tells: cobra rear-up before spit, hawk hover before dive, fuse blink on exploding enemies, red ring on bosses during windup, robot signal light, tank recoil and muzzle flash, ghost float and fade.
+- Windup shortens with difficulty (x0.86 on hard, x0.72 on impossible).
+- Per-family monster sounds (49 CC0 clips, MP3 mono): windup, strike, hurt, death. Max 6 at once, throttled, pitch ±8%, respects mute.
+- DPS check before/after for 33 enemy types: most within ±10%. Exceptions are listed in docs/TASK2_INVENTORY.md.
+- All 20 maps plus survival run with no errors.
+- Owner sound feedback:
+  - The level-up/upgrade jingle is now a short, calm music-box motif (E5 G5 B5 E6, sine with soft harmonics). It replaces the old electric jingle.
+  - The rifle now uses a real gunshot sample (150 Combat SFX: Shoot_04 and ShootShort, low-passed, gain .34) instead of the gritty "dirt burst".
+  - Cobra spit is quieter (.17 instead of .34/.30).
+  - Monster deaths are quieter (.14 instead of .28, throttle 170 ms).
+  - The generic kill sound is quieter (.3 instead of .5, throttle 70 ms).
+- Owner feedback 2:
+  - Removed the slimy venom-spit clips. Cobra spit is now a short, soft synthesized hiss.
+  - Replaced the vocal "ah-oh" death clips (cobra, lizard, armored, desert bosses/minis) with non-vocal impact sounds.
+- Owner feedback 3 (desert map, vocal "ah ah oh"): removed the vocal hurt clips for the cobra (hurt_03) and the lizard (hurt_01), plus the lizard's vocal windup (attack_03). The lizard now uses insect clicks (bug_07, bug_10), and the cobra makes no hurt sound.
+- Review fixes (ChatGPT, owner-approved):
+  - Heavy families are slower and heavier: armored 0.65/0.18/0.60, tank 0.70/0.18/0.70.
+  - Cobra and zombie recovery is 0.35.
+  - Attack cadence is decoupled from the player's invulnerability.
+  - Strike damage is compensated by min(1.5, cycle/0.62).
+  - Global voice cap of 9.
+  - Scorpion, beetle and lizard clips are non-vocal.
+- Owner feedback 5 (the "oh" sound): the Kenney fighter-voice grunts were the cause. A periodicity check shows them as voiced (phit, pkill, pheavy at 0.5 to 0.7, while the Kenney hit sounds are at 0.22). Replaced:
+  - enemy hit: phit → hit15/12/11;
+  - kill: pkill → hit05;
+  - player hurt: pheavy → hit08;
+  - crit: pheavy → hit10;
+  - boss kill: pheavy → thud.
+  - Armored and desert-boss deaths and the armored strike now use non-vocal Break_01 and BlastImpact.
+
+## 2026-11-30, merged to main (owner approval): task 2 batches 1 and 2
+- Monster states, family sounds, strike-frame damage, heavy-hit cap, hawk fix.
+- Effects atlas, boss slam families (v2), Canva ground crack.
+- Boss art for bossZ, bossT, bossR, bossG (move, strike, death).
+- Thin HP bar under the feet, player flash, enemy red hurt tint.
+- Removed the branch-only stress page.

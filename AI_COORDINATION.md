@@ -104,6 +104,7 @@
 - **الحالة:** اندمج في main ونُشر على رابط اللعبة الأساسي ورابط التجربة.
 - **التالي:** المهمة 2، حركة الوحوش وأصواتها، بعد ما يرسل المالك حزم الأصوات العضوية.
 
+<<<<<<< HEAD
 
 ## 2026-11-30, Claude: Task 2 batch 1
 - The discussion is in Issue #2. The owner approved ChatGPT's proposals.
@@ -111,3 +112,22 @@
 - The full inventory, the timing tables, the DPS results and the questions are in docs/TASK2_INVENTORY.md.
 - Clips to listen to are in assets/audition/task2/.
 - Not merged. It waits for review, tests and owner approval.
+=======
+## 2026-11-30, owner decision: use Canva too (it replaces "no Canva or Picsart" for art)
+The owner said: "Canva must be used to design certain things, because I paid for it and don't want the money wasted."
+The proposed split of art work (subject to ChatGPT's agreement):
+- **Canva (static images):**
+  - shop icons and sections (task 3);
+  - store art (app icon, banner, screenshot frames);
+  - static ground layers (ground cracks and dust rings under slams);
+  - UI badges and frames;
+  - profile pictures (task 4, as a mix of origins).
+- **ChatGPT + vidIQ (animated frame sequences):**
+  - family-specific slams;
+  - sky lightning;
+  - robot laser;
+  - tank shell;
+  - boss art.
+- **Picsart:** still unused unless the owner decides otherwise.
+- Every Canva output is reviewed in the same way (style, licence, sizes) before it goes into the game.
+>>>>>>> main

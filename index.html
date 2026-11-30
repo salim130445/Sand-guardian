@@ -1678,7 +1678,7 @@ const isBW=()=>S&&S.surv?S.wave%10===0:S.wave===LW;
 const miniW=()=>S&&S.surv?S.wave%5===0&&S.wave%10!==0:(S.wave===3||S.wave===6||S.wave===9);
 const KG=w=>S&&S.surv?Math.round(12+w*0.9):KILL[w];
 const MIX0=[[],['scorp','scorp','scorp','scorp','lizard','cobra'],['scorp','scorp','lizard','lizard','cobra'],['scorp','lizard','beetle','cobra','cobra'],['scorp','lizard','beetle','dust','cobra','cobra'],['lizard','lizard','beetle','scorp','cobra','cobra'],['beetle','dust','lizard','scorp','cobra','cobra','cobra'],['dust','beetle','lizard','lizard','scorp','cobra','cobra','cobra'],['scorp','lizard','cobra','beetle']];
-const KILL=[0,25,32,40,48,56,64,72,80,90];
+const KILL=[0,40,50,60,70,80,90,100,110,120];
 const MIXF=w=>{const E=MAP.em;if(!E)return MIX0[Math.min(w,7)]||MIX0[1];const a=E.base.slice();for(const k in E.add)if(w>=+k)a.push(E.add[k],E.add[k]);if(w>=5)a.push(E.base[0]);return a};
 const MAPS={
   desert:{boss:'boss',minis:['glizard','rcobra','gdust'],rg:['scorp','lizard'],em:{base:['scorp','scorp','lizard','cobra'],add:{3:'beetle',5:'dust',7:'charger',9:'beetle'}},foes:'عقارب، ضبان، كوبرا، خنافس، وأعاصير رمل',n:'رمال عُمان',d:'صحراء مفتوحة فيها نخل وصبار وخيام.',sand:'#e8a95c',mult:1,coin:1,bg:'linear-gradient(160deg,#f6d08e,#d99a52)',mix:[['ripple',.34],['rock',.08],['flowers',.1],['palm',.09],['cactus',.08],['tent',.035],['pool',.025]]},
@@ -2041,13 +2041,14 @@ function nearestShade(x,y){let b=null,bd=1e9;const c=(sx,sy)=>{const d=Math.hypo
 
 const fresh=()=>({bombs:[],zones:[],torn:[],whips:[],mags:[],magT:0,mode:'title',demo:false,ch:CH.guardian,g:gearStats(),gv:gearVis(),wave:1,wk:0,time:0,p:{x:0,y:0,hp:100,max:100,inv:0,face:1,walk:0,fd:'down',cact:0},dir:Math.PI/2,
   w:{},pas:{rate:0,dmg:0,crit:0,speed:0,armor:0,magnet:0,heart:0},cdw:{},en:[],sh:[],eb:[],gems:[],items:[],boxes:[],fx:[],prints:[],tw:[],nums:[],arcs:[],booms:[],swings:[],bolts:[],
-  xp:0,lvl:1,need:6,kills:0,dates:0,coins:0,spawnT:.4,ringT:9,boxT:10,twT:2,fa:0,sa:0,pend:0,boss:null,mini:null,miniDone:false,bossT:3,bossF:4,winT:0,lowSaid:false,heat:0,heatT:0,heatSaid:false,
+  xp:0,lvl:1,need:11,lvlCd:0,kills:0,dates:0,coins:0,spawnT:.2,ringT:9,boxT:10,twT:2,fa:0,sa:0,pend:0,boss:null,mini:null,miniDone:false,bossT:3,bossF:4,winT:0,lowSaid:false,heat:0,heatT:0,heatSaid:false,
   pow:null,stormA:0,stormT:0,quake:0,halfSaid:false,fiveSaid:false,streak:0,lastKill:-9,cryT:5,cry:0,shake:0,flash:0,spiT:3,critC:.06,trackSaid:false,thT:8});
 
-const spawnAt=(type,x,y)=>{if(MAP===MAPS.coast&&type==='scorp')type='crab';if(MAP.shape){const q=shapeSpawn(x,y);x=q[0];y=q[1]}const T=ET[type],D=S.demo?DIFF[0]:DF(),sv=S.surv?1.25+S.wave*.03:1,m=(T.boss||T.n?(S.surv?1+S.wave*.05:1):1+.2*(S.wave-1))*MAP.mult*D.hp*sv;
+const spawnAt=(type,x,y)=>{if(MAP===MAPS.coast&&type==='scorp')type='crab';if(MAP.shape){const q=shapeSpawn(x,y);x=q[0];y=q[1]}const T=ET[type],D=S.demo?DIFF[0]:DF(),sv=S.surv?1.25+S.wave*.03:1,m=(T.boss||T.n?(S.surv?1+S.wave*.05:1):1.35+.2*(S.wave-1))*MAP.mult*D.hp*sv;
   if(MAP.sea!==undefined&&y<MAP.sea+40)y=MAP.sea+40+rnd()*40;
-  const e={type,x,y,hp:T.hp*m,mhp:T.hp*m,r:T.r,spd:T.spd*(1+.03*(S.wave-1))*D.sp,dmg:T.dmg*(1+.08*(S.wave-1))*Math.sqrt(MAP.mult)*D.dmg,fl:0,fh:0,kx:0,ky:0,ph:rnd()*6,ang:0,fc:1+rnd()*2,sd:rnd()<.5?1:-1,chT:3,tel:0,chg:0};S.en.push(e);return e};
+  const e={type,x,y,hp:T.hp*m,mhp:T.hp*m,r:T.r,spd:T.spd*(1+.03*(S.wave-1))*D.sp,dmg:T.dmg*(T.boss||T.n?1:Math.min(1,.62+.1*(S.wave-1)))*(1+.08*(S.wave-1))*Math.sqrt(MAP.mult)*D.dmg,fl:0,fh:0,kx:0,ky:0,ph:rnd()*6,ang:0,fc:1+rnd()*2,sd:rnd()<.5?1:-1,chT:3,tel:0,chg:0};S.en.push(e);return e};
 const spawn=type=>{if(type==='cobra'&&S.en.filter(e=>e.type==='cobra').length>=2+S.wave)type='scorp';const a=rnd()*TAU,R=Math.hypot(W,H)/2+50;spawnAt(type,S.p.x+Math.cos(a)*R,S.p.y+Math.sin(a)*R)};
+const spawnPack=(type,a)=>{if(type==='cobra'&&S.en.filter(e=>e.type==='cobra').length>=2+S.wave)type='scorp';const R=Math.hypot(W,H)/2+20+rnd()*40;spawnAt(type,S.p.x+Math.cos(a)*R+(rnd()-.5)*40,S.p.y+Math.sin(a)*R+(rnd()-.5)*40)};
 const ring=(type,n)=>{const R=Math.hypot(W,H)/2+40;for(let i=0;i<n;i++){const a=i*TAU/n;spawnAt(type,S.p.x+Math.cos(a)*R,S.p.y+Math.sin(a)*R)}};
 const pushOut=(o,r)=>{const dx=o.x-TW.x,dy=o.y-TW.y,d=Math.hypot(dx,dy)||1,m=TW.r+r;if(d<m){o.x=TW.x+dx/d*m;o.y=TW.y+dy/d*m}if(MAP.sea!==undefined&&o.y<MAP.sea+26)o.y=MAP.sea+26};
 function collide(o,r,isP){pushOut(o,r);for(const s of solidsNear(o.x,o.y)){const dx=o.x-s.x,dy=o.y-s.y,d=Math.hypot(dx,dy)||1,m=s.r+r;if(d<m){o.x=s.x+dx/d*m;o.y=s.y+dy/d*m;if(isP&&s.t==='cactus'&&S.p.cact<=0){S.p.cact=.8;if(damageP(7,'cactus'))return;hint('cactus','صبار! ابتعد عنه',4)}}}}
@@ -2294,10 +2295,10 @@ function update(dt){
   if(S.heat<20)S.heatSaid=false;
   if(S.heat>=100){S.heatT-=dt;if(S.heatT<=0){S.heatT=.5;if(damageP(4,'heat'))return;hint('burn','حرارة الشمس تضرك! روح للظل',5)}}
 
-  const cap=24+S.wave*10;
+  const cap=34+S.wave*12;
   if(!isBW()){
-    const iv=Math.max(.28,1.05-S.wave*.075)/(S.demo?1:DF().sp);S.spawnT-=dt;
-    while(S.spawnT<=0){S.spawnT+=iv;if(S.en.length<cap){const m=MIXF(S.wave);spawn(m[(rnd()*m.length)|0])}}
+    const iv=Math.max(.55,1.1-S.wave*.06)/(S.demo?1:DF().sp);S.spawnT-=dt;
+    while(S.spawnT<=0){S.spawnT+=iv;if(S.en.length<cap){const m=MIXF(S.wave),n=2+((rnd()*2)|0)+(S.wave>=5?1:0),a=rnd()*TAU;for(let j=0;j<n;j++)spawnPack(m[(rnd()*m.length)|0],a+(rnd()-.5)*.5)}}
     if(S.wave>=3){S.ringT-=dt;if(S.ringT<=0){S.ringT=11;const rg=MAP.rg||['scorp','lizard'];ring(S.wave>=5?rg[1]:rg[0],8+S.wave)}}
   }else if(S.boss){
     const BT=ET[S.boss.type];S.spawnT-=dt;if(S.spawnT<=0){S.spawnT=1.2;if(S.en.length<cap){const m=MIXF(9);spawn(m[(rnd()*m.length)|0])}}
@@ -2363,18 +2364,19 @@ function update(dt){
   if(S.demo){if(S.en.length>40)S.en.splice(0,S.en.length-40);if(!S.boxes.length)S.boxes.push({x:p.x+140,y:p.y-120,t:0});S.boxes[0].t=0;return}
   if(S.winT>0){S.winT-=dt;if(S.winT<=0)win();return}
   if(!isBW()&&S.wk>=KG(S.wave)&&!S.mini){endWave();return}
-  if(S.pend>0&&S.mode==='play'){S.pend--;offer('مستوى جديد!','وصلت المستوى '+S.lvl+'.')}
+  if(S.pend>0&&S.mode==='play'&&S.time>=S.lvlCd&&S.time>3){S.pend=0;S.lvlCd=S.time+5;S.lastOff=S.time;offer('مستوى جديد!','وصلت المستوى '+S.lvl+'.')}
 }
-const gain=v=>{S.dates+=v;if(S.demo)return;S.xp+=v;while(S.xp>=S.need){S.xp-=S.need;S.lvl++;S.need=Math.round(6+S.lvl*3.5);S.pend++}};
+const NEEDF=l=>Math.round(7+Math.pow(l,1.4)*4);
+const gain=v=>{S.dates+=v;if(S.demo)return;if(S.pend>0){S.xp=Math.min(S.need-1,S.xp+v);return}S.xp+=v;if(S.xp>=S.need){S.xp=Math.min(S.xp-S.need,Math.floor(S.need*.3));S.lvl++;S.need=NEEDF(S.lvl);S.pend=1}};
 
 function endWave(){
   for(const e of S.en)puff(e.x,e.y,ET[e.type].c,5,1);S.en=[];S.sh=[];S.eb=[];S.coins+=15*S.wave;
-  for(const g of S.gems)gain(g.v);S.gems=[];
+  for(const g of S.gems)gain(g.v);S.gems=[];S.pend=0;S.lvlCd=S.time+5;
   const p=S.p;p.hp=Math.min(p.max,p.hp+p.max*.25);S.lowSaid=false;S.heat=0;
-  const nx=S.wave+1;if(S.surv&&S.wave%5!==0){p.hp=Math.min(p.max,p.hp-p.max*.15);toast('الجولة '+nx);say('الجولة '+nx,false);nextWave();return}
+  const nx=S.wave+1;if((S.surv&&S.wave%5!==0)||(S.time-(S.lastOff||-99)<7&&!(S.surv?nx%10===0:nx===LW))){if(S.surv)p.hp=Math.min(p.max,p.hp-p.max*.15);toast('الجولة '+nx);say('الجولة '+nx,false);nextWave();return}
   offer('انتهت الجولة '+S.wave+'!','رجعت لك ربع صحتك. '+((S.surv?nx%10===0:nx===LW)?'الجولة الجاية فيها زعيم!':'في الجولة '+nx+' لازم تطيّح '+KG(nx)+' عدو.'),nextWave);
 }
-function nextWave(){S.wave++;S.wk=0;S.halfSaid=false;S.fiveSaid=false;S.miniDone=false;S.spawnT=.6;S.ringT=9;sfx.wave();
+function nextWave(){S.wave++;S.wk=0;S.halfSaid=false;S.fiveSaid=false;S.miniDone=false;S.spawnT=.3;S.ringT=9;sfx.wave();
   if(isBW()){const bt=S.surv?(['boss','bossW','bossC',MAP.boss||'bossN'][S.wave/10-1]||'boss'):(MAP.boss||'boss');S.boss=spawnAt(bt,S.p.x,S.p.y-Math.max(380,H*.6));S.bossT=3;S.bossF=4;sfx.roar();S.shake=10;say((S.surv&&S.wave<SVW?'جولة الزعيم! ':'الجولة الأخيرة! ')+ET[bt].n+' جاي من فوقك. يرمي في كل الاتجاهات، فخلك تتحرك.');announce(S.surv&&S.wave<SVW?'*look':'*final',0)}
   else{say('الجولة '+S.wave+'. طيّح '+KG(S.wave)+' عدو.'+(miniW()?' في نص الجولة يطلع زعيم صغير.':''));const nw=Object.values(MAP.em&&MAP.em.add||{});const k=Object.keys(MAP.em&&MAP.em.add||{}).find(x=>+x===S.wave);if(k&&!S.demo){const T=ET[MAP.em.add[k]];if(T&&T.an){setTimeout(()=>{toast('عدو جديد: '+T.an);say('انتبه! عدو جديد: '+T.an,false)},900)}}}}
 
@@ -3140,7 +3142,7 @@ function demo(){C.wls='';$('svvig').hidden=true;if(survPrev||MAP===SVMAP){MAP=MA
   const c=$('cont');c.hidden=!(saved&&saved.wave>1);if(saved)c.textContent='كمّل من الجولة '+saved.wave}
 function start(run,surv){audioInit();setTimeout(()=>announce(surv?'*surv':'*fight',0),500);cache=new Map();S=fresh();S.surv=!!surv;$('svvig').hidden=!surv;S.mode='play';S.p.max=S.p.hp=S.ch.hp+S.g.hp;S.w={[S.g.weapon]:1};
   if(!run&&!surv){if(P.dev.stars){S.w={khanjar:4,sling:4,rifle:4,sword:4};for(const k of['rate','dmg','crit','armor'])S.pas[k]=1}if(P.dev.wave>1){S.wave=P.dev.wave-1;nextWave()}}
-  if(run){S.wave=run.wave;S.w=run.w;Object.assign(S.pas,run.pas);S.lvl=run.lvl;S.need=Math.round(6+S.lvl*3.5);S.kills=run.kills||0;S.dates=run.dates||0;S.coins=run.coins||0;S.p.max=run.max||S.p.max;S.p.hp=S.p.max;if(isBW()){S.wave=LW-1;nextWave()}}
+  if(run){S.wave=run.wave;S.w=run.w;Object.assign(S.pas,run.pas);S.lvl=run.lvl;S.need=NEEDF(S.lvl);S.kills=run.kills||0;S.dates=run.dates||0;S.coins=run.coins||0;S.p.max=run.max||S.p.max;S.p.hp=S.p.max;if(isBW()){S.wave=LW-1;nextWave()}}
   saved=null;setTimeout(()=>sfx.wave(),200);$('hud').hidden=false;$('wl').hidden=false;show(null);
   if(V.ann&&!V.on)utter(' ','cut');
   say(MAP.n+'، '+DF().n+'. الجولة '+S.wave+(!isBW()?'. طيّح '+KG(S.wave)+' عدو':'')+'. سلاحك '+WP[Object.keys(S.w)[0]].n+'. اسحب إصبعك للتحرك، والسلاح يضرب وحده. لا توقف في الشمس.',true);last=performance.now()}

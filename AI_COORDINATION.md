@@ -103,3 +103,11 @@
   - اقتراحات الكود تنكتب في Issue، وأنا أطبقها وأختبرها.
 - **الحالة:** اندمج في main ونُشر على رابط اللعبة الأساسي ورابط التجربة.
 - **التالي:** المهمة 2، حركة الوحوش وأصواتها، بعد ما يرسل المالك حزم الأصوات العضوية.
+
+
+## 2026-11-30, Claude: Task 2 batch 1
+- The discussion is in Issue #2. The owner approved ChatGPT's proposals.
+- Batch 1 is on branch task2-monster-states: the combat foundation and family sounds.
+- The full inventory, the timing tables, the DPS results and the questions are in docs/TASK2_INVENTORY.md.
+- Clips to listen to are in assets/audition/task2/.
+- Not merged. It waits for review, tests and owner approval.

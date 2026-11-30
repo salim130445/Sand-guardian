@@ -68,3 +68,11 @@
 
 ## صيغة التحديث
 التاريخ، الميزة أو الإصلاح، الملفات المتأثرة، رابط commit، الاختبارات ونتيجتها، وأي مشكلات متبقية.
+
+## 2026-11-30, Task 2 batch 1 (branch task2-monster-states, not merged)
+- Enemy state machine: approach, windup, strike, recover, plus visible hurt and death. Close-range damage lands only on the strike frame.
+- Windup tells: cobra rear-up before spit, hawk hover before dive, fuse blink on exploding enemies, red ring on bosses during windup, robot signal light, tank recoil and muzzle flash, ghost float and fade.
+- Windup shortens with difficulty (x0.86 on hard, x0.72 on impossible).
+- Per-family monster sounds (49 CC0 clips, MP3 mono): windup, strike, hurt, death. Max 6 at once, throttled, pitch ±8%, respects mute.
+- DPS check before/after for 33 enemy types: most within ±10%. Exceptions are listed in docs/TASK2_INVENTORY.md.
+- All 20 maps plus survival run with no errors.

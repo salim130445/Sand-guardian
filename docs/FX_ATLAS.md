@@ -150,3 +150,14 @@ Source: 4 sheets from ChatGPT through the owner's Google Drive, each 1774 × 887
 - zombie frames 7 and 8 have a baked whitish/grey patch around the crack. It shows as a bright blotch on dark ground.
 - The ghost sheet has a high background haze (floor 82).
 - **Regeneration request:** each frame centred in its cell with at least 15% padding, a fully transparent background with no haze, no white patch, and a cell of 512 if possible.
+
+## v2 (vidIQ, received from the owner through chat). Replaces v1 in the game.
+- Source: 2048 × 1152 RGBA, true transparency, a 4 × 2 grid, cells 512 × 576. Saved as assets/fx_src/*_v2.png. v1 is kept as is.
+- **QA:** edge alpha = 0 for all frames in all families, so there is no bleed and no clipping.
+  - Haze: alpha floor 6 to 7, essentially none.
+  - No white patch.
+  - Lost to the mask: 0 to 1% (ghost frames 7 and 8: 10 to 15%, wide wisps at the edges).
+- The pivot is shared per sheet: the median of frames 2 to 5. Translation only.
+- Runtime: 128 px cells, about 28 to 39 KB per family. Size r × 2.8 (tested instead of 3.2), duration 0.55 s, at strike start.
+- **Note:** the texture is slightly grainy, like a mosaic, at large sizes. That is acceptable at 128.
+- Images: docs/img/slams_v2_light_dark.png, docs/img/slams_v2_ingame.png

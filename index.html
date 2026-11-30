@@ -3813,6 +3813,7 @@ let wakeT=0;function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
     if(menuOn){if(bgDirty){bgDirty=false;update(.016);render(.016)}menuAcc+=dt;if(menuAcc>=1/30){const a=menuAcc;menuAcc=0;if(tab==='home'){if(!LITE||homeDirty){if(drawMapArt($('hv'),a)!==false)homeDirty=false}}else if(tab==='eqt'){if(!LITE||homeDirty){drawPreview($('pv'),a,'eq');homeDirty=false}}}}
     else{if(S.mode==='play'){fpsE=fpsE*.95+dt*.05;if(fpsE>1/38){slowT+=dt;if(slowT>2&&GQL>1){GQL=Math.max(1,GQL-.25);slowT=0;resize()}}else slowT=0}
       if(S.mode==='play'||S.demo)update(dt);render(S.mode==='play'||S.demo?dt:0);if(!S.demo)hud()}}catch(err){console.error(err);if(!frame.el||frame.el<5){frame.el=(frame.el||0)+1;diagLog('frame: '+err.message)}}
+  try{frame.ms=(frame.ms||0)+1;if(frame.ms%15===0)syncMenuMusic()}catch(_){}
   requestAnimationFrame(frame)}
 
 

@@ -142,3 +142,15 @@ The proposed split of art work (subject to ChatGPT's agreement):
 - **Tournaments** use normalized or capped gear so money does not decide rankings.
 - All gear stays obtainable through play. Chest drop odds are shown.
 - No energy system. No forced ads. No purchase pop-ups.
+
+## 2026-12-01, owner decision on forced ads
+Approved: one or two forced (interstitial) ads only.
+- **Where:** after a run ends (win or loss), never mid-run or during upgrade choice. App-open: once per launch, or after the player has been away 15 minutes or more, only in menus.
+- **Limits:**
+  - none in the first 3 runs;
+  - at least 2 runs and 5 minutes between forced ads;
+  - skip after 5 s;
+  - VIP never sees them;
+  - a skip ticket can skip them.
+- **AdMob:** keep skippable and non-skippable video allowed (the default) with Google-optimised floors. Do not force a fixed length. Tune after launch using real data.
+- Rewarded ads stay optional.

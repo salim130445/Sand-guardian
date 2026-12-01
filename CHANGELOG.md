@@ -129,3 +129,29 @@
   - Zap: every 0.5 s. Explosion: every 0.4 s.
   - Player hurt sound: every 0.9 s, quieter.
 - The real cause (found by walking the player in the test, which earlier tests did not do): the footstep sound (Kenney pstep) played every 0.3 s while moving, from the first second of the match. Removed completely. The visual footprints stay.
+
+## 2026-12-01: SFX rebuilt from zero (owner's final decision)
+- Every old sound effect was removed from the code: the whole sfx object, the low-level effect paths (noise, crySeg, chest bell and pad, effect tones and plucks), monster sounds (mSnd), announcer voices, and footsteps. Also 121 unused sound samples (−795 KB).
+- **New system:** one table SFXT and one player sPlay.
+  - Every effect has a fixed sample, volume and minimum gap.
+  - At most 4 effects at the same time.
+  - A sound can never loop, and every sound has a forced stop.
+- **The sounds kept:**
+  - UI click;
+  - hit, 180 ms;
+  - crit;
+  - block;
+  - kill, 250 ms;
+  - boss kill;
+  - player hurt, 900 ms;
+  - coin and date pickup, 500 ms;
+  - powers and heal;
+  - thunder;
+  - chest;
+  - boss roar;
+  - win;
+  - lose;
+  - one short chime for level-up and evolve.
+- **Silent now:** weapons, footsteps, monster windup and death sounds, the match-start and wave jingles, the fight voice and the other announcer voices, kill streak.
+- Menu music is unchanged.
+- 20 maps plus survival run with no errors. Sound log while walking for 12 s: no regular repeat.

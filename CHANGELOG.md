@@ -128,3 +128,4 @@
   - Rifle, sling and sword now share one limit: at most one weapon sound every 0.65 s, at about half the volume.
   - Zap: every 0.5 s. Explosion: every 0.4 s.
   - Player hurt sound: every 0.9 s, quieter.
+- The real cause (found by walking the player in the test, which earlier tests did not do): the footstep sound (Kenney pstep) played every 0.3 s while moving, from the first second of the match. Removed completely. The visual footprints stay.

@@ -1622,7 +1622,7 @@ const sfx={
   hurt(){if(!ok('hu',900))return;const t=T0();if(kPlay('hit08',.32,.9+rnd()*.1))return;tone(A.fg,t,180,.22,'sawtooth',.22,55);noise(A.fg,t,.15,.25,'lowpass',600)},
   sword(){if(ok('wpn',650)&&!kv('slash',.22,.95,1.15))noise(A.fg,T0(),.25,.35,'bandpass',500,2,3500)},
   cry(){if(!ok('cy',2500))return;const t=T0();crySeg(t,.16);crySeg(t+.38,.07)},
-  step(){if(ok('st',110)&&!kv('pstep',.16,.9,1.1))noise(A.fg,T0(),.05,.06,'lowpass',800)},
+  step(){},
   spit(){if(!ok('sp',140))return;noise(A.fg,T0(),.16,.07,'bandpass',3600,1.2)},
   streak(){if(!ok('sk',300))return;if(kPlay('streak',.35))return;const t=T0();[0,4,7].forEach((d,i)=>tone(A.fg,t+i*.05,nf(d,2),.2,'square',.07))},
   fanfare(){if(!A.ctx||!A.on||!A.fx)return;if(kPlay('fanfare',.45))return;const t=T0();noise(A.fg,t,.15,.3,'lowpass',500);[0,4,7,11].forEach((d,i)=>tone(A.fg,t+.08+i*.06,nf(d,2),.35,'triangle',.14))},

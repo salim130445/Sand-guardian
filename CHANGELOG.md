@@ -169,3 +169,4 @@
 - In-match SFX limited to rare moments (boss fall, roar, powers, thunder, chest, level chime). Hit, crit, block, normal kill and date sounds removed permanently. Combat gate removed.
 - Pickup sound back, quieter (every pickup, 0.5 s gap). Hit sound plays only on the first hit after 3 s without hitting.
 - Weapon sounds back (sword, daggers/throw, sling, rifle, bomb, lightning) with varied samples and pitch, sharing a 0.7 s weapon gate. Monster hit sound back (3 variants, 0.5 s gap). Pickup volume halved.
+- Multi-dagger throws now add a light echo (one extra layer for 2 daggers, two for 3+). Rifle uses a new synthesized realistic gunshot (rifle0/1) instead of gun0/1.

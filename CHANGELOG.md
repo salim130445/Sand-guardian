@@ -155,3 +155,4 @@
 - **Silent now:** weapons, footsteps, monster windup and death sounds, the match-start and wave jingles, the fight voice and the other announcer voices, kill streak.
 - Menu music is unchanged.
 - 20 maps plus survival run with no errors. Sound log while walking for 12 s: no regular repeat.
+- Owner: win and lose sounds removed completely (and the hit14 sample).

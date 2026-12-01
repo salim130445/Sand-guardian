@@ -1592,7 +1592,7 @@ function mSnd(e,k){return false;if(!e||(S&&S.demo))return false;const T=ET[e.typ
     g.gain.value=(k==='s'&&f==='cobra'?.17:{w:.3,s:.34,h:.2,d:.14}[k]||.3)+(big?.1:0);s.connect(g);g.connect(A.fg);MV.n++;let done=0;const end=()=>{if(!done){done=1;MV.n=Math.max(0,MV.n-1)}};s.onended=end;setTimeout(end,(b.duration/s.playbackRate.value)*1000+80);s.start()}catch(_){return false}return true}
 function eStT(e){const T=ET[e.type],F=FAMT[famOf(e.type)];return F}
 /* SFX v2 (owner decision 2026-12-01): every old effect removed; one table, one player, global limits */
-const SFXT={click:['sel',.35,80],equip:['sel',.35,150],hurt:['hit08',.3,900],coin:['coin0',.14,500]}; /* SFX isolation step 2: click, equip, hurt, coin only (hit, crit, block, kill off) */
+const SFXT={click:['sel',.35,80],equip:['sel',.35,150],hit:['hit15',.2,180],crit:['hit10',.28,400],hurt:['hit08',.3,900],coin:['coin0',.14,500]}; /* SFX isolation step 3: + hit, crit (block, kill still off) */
 const SV={n:0,last:{}};
 function sPlay(ev,o){if(!A.ctx||!A.on||!A.fx||A.ctx.state!=='running')return false;const e=SFXT[ev];if(!e)return false;const n=performance.now();if(n-(SV.last[ev]||-1e9)<e[2])return false;if(SV.n>=4)return false;
   kLoad();const key=(o&&o.k)||e[0],b=KB[key];if(!b)return false;SV.last[ev]=n;

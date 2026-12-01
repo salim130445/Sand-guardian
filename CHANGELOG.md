@@ -173,3 +173,5 @@
 - Pickup sound now grouped by count: coins arriving together give one sound whose speed and density follow the number collected; magnet pulls play faster, never louder. No time-based gate.
 - Pickup sound volume lowered by about a third.
 - Damage numbers on every hit (Survivor.io style): small white bold number with dark outline above the enemy, rises and fades in 0.6 s. Crits keep the bigger yellow number. Capped at 60 on screen.
+- Coffee pots now spawn spread on the map (max 3, every 14-22 s, 300-650 px from player); kill drop chance lowered from 3.5% to 1.2%.
+- New field bomb pickup: max 1 on map, every 35-50 s. Walking near it (46 px) triggers a big blast (270 px) that kills all normal enemies and deals 20% max HP to bosses/elites. Screen-reader announcements included.

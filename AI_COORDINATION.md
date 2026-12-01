@@ -154,3 +154,4 @@ Approved: one or two forced (interstitial) ads only.
   - a skip ticket can skip them.
 - **AdMob:** keep skippable and non-skippable video allowed (the default) with Google-optimised floors. Do not force a fixed length. Tune after launch using real data.
 - Rewarded ads stay optional.
+- **Banner ads: not now.** The owner rejected them because of accidental taps. They are kept only as a fallback if revenue turns out very low. If ever used, show them in the equipment and settings screens only, away from the navigation, and hide them for VIP.

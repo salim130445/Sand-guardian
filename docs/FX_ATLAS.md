@@ -278,3 +278,8 @@ Animations needed per boss: move, windup, strike, recover, hurt, death (6 to 8 f
 - 20 maps plus survival run with no errors.
 - Picture: docs/img/boss_walk_v2.png
 - v1 is kept in assets/boss_src/.
+
+### fbomb: field bomb explosion (2026-12-01)
+- Source: ChatGPT tank-shell-source.png (Drive), frames 4 to 8 (impact flash, fireball, smoke). Already transparent.
+- Strip: 5 frames, 192 px cells, WebP. Ground pivot (gnd:1).
+- Size in game: main blast 570 px (R x 1.5), four satellite blasts at R x 0.75 around it. Life 1 s.

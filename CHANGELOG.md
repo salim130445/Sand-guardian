@@ -175,3 +175,4 @@
 - Damage numbers on every hit (Survivor.io style): small white bold number with dark outline above the enemy, rises and fades in 0.6 s. Crits keep the bigger yellow number. Capped at 60 on screen.
 - Coffee pots now spawn spread on the map (max 3, every 14-22 s, 300-650 px from player); kill drop chance lowered from 3.5% to 1.2%.
 - New field bomb pickup: max 1 on map, every 35-50 s. Walking near it (46 px) triggers a big blast (270 px) that kills all normal enemies and deals 20% max HP to bosses/elites. Screen-reader announcements included.
+- Field bomb blast upgraded (owner-approved after test build): ChatGPT tank-shell flame explosion art (fbomb, 5 frames) at 1.5x radius plus 4 satellite blasts, scorch, stronger shake; kill radius 380; new layered explosion sound (bigboom0/1).

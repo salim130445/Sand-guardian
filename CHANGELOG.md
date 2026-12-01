@@ -166,3 +166,4 @@
 - Restored SFX v2 (hit, crit, block, kill, date, heal/powers, thunder, chest, roar, chime) except the player hurt sound, which stays removed.
 - Combat SFX (hit, crit, block, normal kill) now share one 1.5 s gate: they never repeat fast or overlap. Boss kill is exempt.
 - Audio context now uses a larger output buffer (latencyHint playback) so sounds do not stutter or stick when the phone is busy during a match.
+- In-match SFX limited to rare moments (boss fall, roar, powers, thunder, chest, level chime). Hit, crit, block, normal kill and date sounds removed permanently. Combat gate removed.

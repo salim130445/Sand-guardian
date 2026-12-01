@@ -157,3 +157,6 @@
 - 20 maps plus survival run with no errors. Sound log while walking for 12 s: no regular repeat.
 - Owner: win and lose sounds removed completely (and the hit14 sample).
 - Owner: opening map boxes in a match has no sound and no effects now: no confetti, puff, flash, shake, announcer or power sound. The power itself still activates normally.
+
+## 2026-12-01
+- Removed all sound effects completely (SFXT empty, sPlay/sChime disabled, SFX samples deleted). Menu music and visual effects kept. Do not add any sound effects until the owner asks.

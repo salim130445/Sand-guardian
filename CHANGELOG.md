@@ -168,3 +168,4 @@
 - Audio context now uses a larger output buffer (latencyHint playback) so sounds do not stutter or stick when the phone is busy during a match.
 - In-match SFX limited to rare moments (boss fall, roar, powers, thunder, chest, level chime). Hit, crit, block, normal kill and date sounds removed permanently. Combat gate removed.
 - Pickup sound back, quieter (every pickup, 0.5 s gap). Hit sound plays only on the first hit after 3 s without hitting.
+- Weapon sounds back (sword, daggers/throw, sling, rifle, bomb, lightning) with varied samples and pitch, sharing a 0.7 s weapon gate. Monster hit sound back (3 variants, 0.5 s gap). Pickup volume halved.

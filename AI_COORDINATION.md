@@ -128,3 +128,17 @@ The proposed split of art work (subject to ChatGPT's agreement):
   - boss art.
 - **Picsart:** still unused unless the owner decides otherwise.
 - Every Canva output is reviewed in the same way (style, licence, sizes) before it goes into the game.
+
+## 2026-12-01, owner decisions on task #15 (research)
+- The whole unified plan in docs/RESEARCH_UNIFIED.md is approved: batches 1 to 4, in order.
+- **Monetization:** earning money is the main goal. Approved model:
+  - cosmetics;
+  - a season pass with a free track;
+  - VIP;
+  - optional rewarded ads;
+  - starter and seasonal bundles;
+  - time-savers.
+- **Paid characters with special abilities are allowed.** They give a *light* advantage that never guarantees a win. Guardrail proposed by Claude: about 5 to 10% effective power over a free character of the same level, as a sidegrade-style perk, not raw stats.
+- **Tournaments** use normalized or capped gear so money does not decide rankings.
+- All gear stays obtainable through play. Chest drop odds are shown.
+- No energy system. No forced ads. No purchase pop-ups.

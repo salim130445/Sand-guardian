@@ -172,3 +172,4 @@
 - Multi-dagger throws now add a light echo (one extra layer for 2 daggers, two for 3+). Rifle uses a new synthesized realistic gunshot (rifle0/1) instead of gun0/1.
 - Pickup sound now grouped by count: coins arriving together give one sound whose speed and density follow the number collected; magnet pulls play faster, never louder. No time-based gate.
 - Pickup sound volume lowered by about a third.
+- Damage numbers on every hit (Survivor.io style): small white bold number with dark outline above the enemy, rises and fades in 0.6 s. Crits keep the bigger yellow number. Capped at 60 on screen.

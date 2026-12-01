@@ -162,3 +162,4 @@
 - Removed all sound effects completely (SFXT empty, sPlay/sChime disabled, SFX samples deleted). Menu music and visual effects kept. Do not add any sound effects until the owner asks.
 - SFX re-enable batch 1/2 for isolating the repeating sound: click, equip, hit, crit, block, kill (thud for bosses), hurt, coin.
 - Crit sound effect (hit10) removed permanently: owner-confirmed cause of the repeating sound. hit, block, kill still off.
+- Confirmed cause of the repeating sound: player hurt SFX (hit08). Removed permanently. The earlier crit removal was a misdiagnosis.

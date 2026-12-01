@@ -2199,10 +2199,9 @@ const shoot=(k,a,sp,d,pierce,o)=>S.sh.push(Object.assign({k,x:S.p.x,y:S.p.y-6,vx
 function spawnBox(){const p=S.p;for(let k=0;k<8;k++){const a=rnd()*TAU,R=240+rnd()*150,[x,y]=shapeIn(p.x+Math.cos(a)*R,p.y+Math.sin(a)*R,60);
   if(Math.hypot(x-TW.x,y-TW.y)<TW.r+30)continue;if(MAP.sea!==undefined&&y<MAP.sea+60)continue;if(solidsNear(x,y).some(s=>Math.hypot(x-s.x,y-s.y)<s.r+30))continue;
   S.boxes.push({x,y,t:0});if(!S.demo)say('صندوق قوة ظهر على '+dirW(x-p.x,y-p.y)+'، '+distW(R));return}}
-function magnetOn(x,y,quiet){S.magT=POW.magnet.t;for(const g of S.gems)g.pull=true;sfx.p_magnet();S.magFx=.01;if(!quiet){ach(POW.magnet.n,POW.magnet.d,POW.magnet.col,'magnet');announce('مغناطيس!',0);if(V.on)say('مغناطيس! يسحب لك كل التمر',true)}}
-function openBox(b){const ids=Object.keys(POW),id=ids[(rnd()*ids.length)|0],Pw=POW[id];if(id==='magnet'){confetti(b.x,b.y,40);puff(b.x,b.y,'#ffe27a',20,1.6,1.4);S.flash=.3;magnetOn(b.x,b.y);return}S.pow={id,t:Pw.t,max:Pw.t};
-  sfx['p_'+id]();confetti(b.x,b.y,40);puff(b.x,b.y,'#ffe27a',20,1.6,1.4);S.flash=.3;S.shake=Math.max(S.shake,id==='quake'?18:6);
-  ach(Pw.n,Pw.d,Pw.col,Pw.ic);announce('*pow',0);if(V.on)say(Pw.n+'! '+Pw.d,true);else $('live').textContent=Pw.n+'. '+Pw.d;
+function magnetOn(x,y,quiet){S.magT=POW.magnet.t;for(const g of S.gems)g.pull=true;S.magFx=.01;if(!quiet){ach(POW.magnet.n,POW.magnet.d,POW.magnet.col,'magnet');announce('مغناطيس!',0);if(V.on)say('مغناطيس! يسحب لك كل التمر',true)}}
+function openBox(b){const ids=Object.keys(POW),id=ids[(rnd()*ids.length)|0],Pw=POW[id];if(id==='magnet'){magnetOn(b.x,b.y);return}S.pow={id,t:Pw.t,max:Pw.t};
+  ach(Pw.n,Pw.d,Pw.col,Pw.ic);if(V.on)say(Pw.n+'! '+Pw.d,true);else $('live').textContent=Pw.n+'. '+Pw.d;
   if(id==='quake'){S.quake=.01;const m=1+.15*S.pas.dmg;for(const e of S.en){const dx=e.x-S.p.x,dy=e.y-S.p.y,d=Math.hypot(dx,dy)||1;if(d<650)hurt(e,80*m,dx/d*300,dy/d*300)}for(const g of S.gems)g.pull=true;S.eb=[]}
   if(id==='flock')S.cry=.8}
 

@@ -1601,7 +1601,7 @@ function sPlay(ev,o){if(!A.ctx||!A.on||!A.fx||A.ctx.state!=='running')return fal
 function pickAdd(mag){SV.pc=(SV.pc||0)+1;if(mag)SV.pm=1;if(!SV.pt)SV.pt=setTimeout(pickFlush,110)}
 function pickFlush(){const c=SV.pc||0,mag=!!SV.pm;SV.pc=0;SV.pm=0;SV.pt=0;if(!c)return;
   if(!A.ctx||!A.on||!A.fx||A.ctx.state!=='running')return;kLoad();const b=KB.pick;if(!b)return;
-  const L=Math.min(c,5),base=.025/Math.sqrt(L),rate=(mag?1.3:1)*(1+Math.min(c-1,9)*.035),gap=mag?.028:.04,t0=A.ctx.currentTime+.005;
+  const L=Math.min(c,5),base=.0167/Math.sqrt(L),rate=(mag?1.3:1)*(1+Math.min(c-1,9)*.035),gap=mag?.028:.04,t0=A.ctx.currentTime+.005;
   try{for(let i=0;i<L;i++){const s=A.ctx.createBufferSource(),g=A.ctx.createGain();s.buffer=b;s.playbackRate.value=rate*(1+i*.03);g.gain.value=base;s.connect(g);g.connect(A.fg);const t=t0+i*gap;s.start(t);s.stop(t+b.duration/rate+.02)}}catch(_){}}
 function sChime(){if(!A.ctx||!A.on||!A.fx||A.ctx.state!=='running')return;const n=performance.now();if(n-(SV.last.chime||-1e9)<1500)return;SV.last.chime=n;const c=A.ctx,t=c.currentTime+.01;
   [[659.3,0],[784,.1],[987.8,.2],[1318.5,.34]].forEach(([f,o])=>{const os=c.createOscillator(),g=c.createGain();os.type='sine';os.frequency.value=f;g.gain.setValueAtTime(.0001,t+o);g.gain.exponentialRampToValueAtTime(.12,t+o+.012);g.gain.exponentialRampToValueAtTime(.0001,t+o+.5);os.connect(g);g.connect(A.fg);os.start(t+o);os.stop(t+o+.55)})}

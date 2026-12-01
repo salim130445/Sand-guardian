@@ -1639,6 +1639,7 @@ const sfx={
   p_magnet(){if(!ok('ps',300))return;if(kPlay('magnet',.45))return;const t=T0();tone(A.fg,t,260,.55,'sine',.28,1500);tone(A.fg,t+.06,520,.45,'triangle',.12,2600);for(let i=0;i<8;i++)noise(A.fg,t+.25+i*.05,.04,.22,'highpass',5000+i*400)},
   p_quake(){if(!ok('ps',300))return;if(kPlay('quake',.8))return;const t=T0();tone(A.fg,t,70,1.2,'sawtooth',.4,28);noise(A.fg,t,1.1,.55,'lowpass',260)},
   powEnd(){if(ok('pe',300)&&!kPlay('powend',.35))tone(A.fg,T0(),700,.3,'sine',.12,300)},
+  matchStart(){if(A.ctx&&A.on&&A.fx)tone(A.fg,T0(),440,.14,'sine',.12,330)},
   wave(){if(!ok('wa',300))return;if(jPlay('wave'))return;const t=T0();noise(A.fg,t,.09,.12,'bandpass',1500,1);tone(A.fg,t,120,.18,'sine',.2,60)},
   roar(){if(!ok('ro',500))return;if(kPlay('roar',.75,.85)){kPlay('thunder',.35,1.3);return}const t=T0();tone(A.fg,t,95,1.4,'sawtooth',.3,38);noise(A.fg,t,1.2,.35,'lowpass',350)},
   win(){if(!ok('wi',500))return;if(jPlay('win'))return;const t=T0();[0,2,4,7,9,11].forEach((d,i)=>pluck(A.fg,t+i*.12,nf(d,1),.4,.6))},
@@ -3329,10 +3330,20 @@ function demo(){C.wls='';$('svvig').hidden=true;if(survPrev||MAP===SVMAP){MAP=MA
   S.items.push({x:S.p.x+120,y:S.p.y+90});
   $('hud').hidden=true;$('wl').hidden=true;show('title');menuUI();
   const c=$('cont');c.hidden=!(saved&&saved.wave>1);if(saved)c.textContent='كمّل من الجولة '+saved.wave}
-function start(run,surv){audioInit();setTimeout(()=>announce(surv?'*surv':'*fight',0),500);cache=new Map();S=fresh();S.surv=!!surv;$('svvig').hidden=!surv;S.mode='play';syncMenuMusic();S.p.max=S.p.hp=S.ch.hp+S.g.hp;S.w={[S.g.weapon]:1};
+function start(run,surv){audioInit();cache=new Map();S=fresh();S.surv=!!surv;$('svvig').hidden=!surv;S.mode='play';syncMenuMusic();S.p.max=S.p.hp=S.ch.hp+S.g.hp;S.w={[S.g.weapon]:1};
   if(!run&&!surv){if(P.dev.stars){S.w={khanjar:4,sling:4,rifle:4,sword:4};for(const k of['rate','dmg','crit','armor'])S.pas[k]=1}if(P.dev.wave>1){S.wave=P.dev.wave-1;nextWave(false)}}
   if(run){S.wave=run.wave;S.w=run.w;Object.assign(S.pas,run.pas);S.lvl=run.lvl;S.need=NEEDF(S.lvl);S.kills=run.kills||0;S.dates=run.dates||0;S.coins=run.coins||0;S.p.max=run.max||S.p.max;S.p.hp=S.p.max;if(isBW()){S.wave=LW-1;nextWave(false)}}
-  saved=null;const match=S;setTimeout(()=>{if(S===match&&S.mode==='play')sfx.wave()},200);$('hud').hidden=false;$('wl').hidden=false;show(null);
+  saved=null;const match=S;
+  const desertStart=!surv&&mapId()==='desert';
+  setTimeout(()=>{
+    if(S!==match||S.mode!=='play')return;
+    if(desertStart)sfx.matchStart();
+    else sfx.wave();
+  },200);
+  if(!desertStart)setTimeout(()=>{
+    if(S===match&&S.mode==='play')announce(surv?'*surv':'*fight',0);
+  },500);
+  $('hud').hidden=false;$('wl').hidden=false;show(null);
   if(V.ann&&!V.on)utter(' ','cut');
   say(MAP.n+'، '+DF().n+'. الجولة '+S.wave+(!isBW()?'. طيّح '+KG(S.wave)+' عدو':'')+'. سلاحك '+WP[Object.keys(S.w)[0]].n+'. اسحب إصبعك للتحرك، والسلاح يضرب وحده. لا توقف في الشمس.',true);last=performance.now()}
 function pause(){if(S.mode!=='play')return;S.mode='pause';joy=null;$('pS').textContent='الجولة '+S.wave+' من '+LWr()+'، صحتك '+Math.ceil(S.p.hp)+' من '+S.p.max+(!isBW()?'، باقي '+Math.max(0,KG(S.wave)-S.wk)+' عدو.':'.');$('pW').textContent='أسلحتك: '+loadout()+'.';pauseUI();show('pause');say('اللعبة متوقفة. '+$('pS').textContent+' '+$('pW').textContent,true);$('res').focus({preventScroll:true})}

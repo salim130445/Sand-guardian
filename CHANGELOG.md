@@ -129,3 +129,7 @@
   - Zap: every 0.5 s. Explosion: every 0.4 s.
   - Player hurt sound: every 0.9 s, quieter.
 - The real cause (found by walking the player in the test, which earlier tests did not do): the footstep sound (Kenney pstep) played every 0.3 s while moving, from the first second of the match. Removed completely. The visual footprints stay.
+
+## 2026-12-01: Desert match opening sound
+- Replaced the Desert match-start jingle and recorded fight cue with one short tone. Later wave cues and spoken accessibility instructions retain their existing behavior.
+- Pending opening cues are discarded if the match is replaced or leaves play before they fire.

@@ -163,3 +163,4 @@
 - SFX re-enable batch 1/2 for isolating the repeating sound: click, equip, hit, crit, block, kill (thud for bosses), hurt, coin.
 - Crit sound effect (hit10) removed permanently: owner-confirmed cause of the repeating sound. hit, block, kill still off.
 - Confirmed cause of the repeating sound: player hurt SFX (hit08). Removed permanently. The earlier crit removal was a misdiagnosis.
+- Restored SFX v2 (hit, crit, block, kill, date, heal/powers, thunder, chest, roar, chime) except the player hurt sound, which stays removed.

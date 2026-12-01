@@ -1492,7 +1492,7 @@ function sndUI(){const o=A.on;$('snd').setAttribute('aria-pressed',String(!o));$
   for(const b of document.querySelectorAll('.mt')){b.textContent='الموسيقى: '+(A.mus?'تعمل':'مطفأة');b.setAttribute('aria-pressed',String(A.mus))}for(const b of document.querySelectorAll('.ft')){b.textContent='المؤثرات: '+(A.fx?'تعمل':'مطفأة');b.setAttribute('aria-pressed',String(A.fx))}
   if(A.ctx){A.master.gain.value=o?.9:0;A.fg.gain.value=A.fx?.7:0;syncMenuMusic()}}
 function audioInit(){
-  if(!A.ctx){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=new AC();A.ctx=c;
+  if(!A.ctx){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;let c;try{c=new AC({latencyHint:'playback'})}catch(_){c=new AC()}A.ctx=c;
     A.master=c.createGain();A.master.connect(c.destination);const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(A.master);
     A.mg=c.createGain();A.mg.connect(comp);A.fg=c.createGain();A.fg.connect(comp);
     const nb=c.createBuffer(1,c.sampleRate,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd()*2-1;A.nb=nb;

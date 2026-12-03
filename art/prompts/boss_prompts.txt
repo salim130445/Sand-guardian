@@ -1,0 +1,1827 @@
+أوامر الزعماء الستة — 24 أمر
+كل أمر يرسل في رسالة لحاله مع صورة الزعيم نفسه.
+
+
+===== الزعيم 1: ملك العقارب — المشي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Scorpion King",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "giant scorpion, NOT humanoid, made of cracked sandstone bricks with golden armor plates",
+  "exact_counts": {
+   "tails": 3,
+   "stingers": 3,
+   "walking_legs": 8,
+   "walking_legs_per_side": 4,
+   "pincers": 2,
+   "eyes_visible": 2,
+   "castles_on_back": 1
+  },
+  "count_rule": "It has EXACTLY 3 tails. Not 1, not 2, not 4. Count them before finishing: left tail, middle tail, right tail. All 3 tails must be visible in EVERY frame.",
+  "tails": "3 separate segmented sandstone tails rising from the rear and curving forward over the back; each segment has a golden ring; each tail ends in a golden hooked stinger dripping green venom; a small red banner with a gold scorpion emblem and gold tassels hangs from each tail",
+  "back": "one small sandstone castle with several towers and small red flags sits on top of the back, on a red cloth with gold patterns and gold tassels",
+  "head": "armored head with 2 glowing green eyes, a golden star ornament with a green gem on the forehead, short golden mandibles dripping green venom",
+  "pincers": "2 huge pincers at the front, each wrapped in red cloth with gold patterns and a golden star medallion with a green gem; the inner edges of the pincers are serrated and glow green",
+  "legs": "8 walking legs, 4 on each side, golden plated, ending in sharp points",
+  "colors": "sandstone tan and brown, gold, deep red, venom green"
+ },
+ "ACTION": "WALK",
+ "ACTION_DETAIL": "the 8 legs move in an alternating walking pattern in place; the body stays at the same height; the 3 tails sway a little",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "tails": 3,
+  "stingers": 3,
+  "walking_legs": 8,
+  "walking_legs_per_side": 4,
+  "pincers": 2,
+  "eyes_visible": 2,
+  "castles_on_back": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 1: ملك العقارب — الهجوم العادي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Scorpion King",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "giant scorpion, NOT humanoid, made of cracked sandstone bricks with golden armor plates",
+  "exact_counts": {
+   "tails": 3,
+   "stingers": 3,
+   "walking_legs": 8,
+   "walking_legs_per_side": 4,
+   "pincers": 2,
+   "eyes_visible": 2,
+   "castles_on_back": 1
+  },
+  "count_rule": "It has EXACTLY 3 tails. Not 1, not 2, not 4. Count them before finishing: left tail, middle tail, right tail. All 3 tails must be visible in EVERY frame.",
+  "tails": "3 separate segmented sandstone tails rising from the rear and curving forward over the back; each segment has a golden ring; each tail ends in a golden hooked stinger dripping green venom; a small red banner with a gold scorpion emblem and gold tassels hangs from each tail",
+  "back": "one small sandstone castle with several towers and small red flags sits on top of the back, on a red cloth with gold patterns and gold tassels",
+  "head": "armored head with 2 glowing green eyes, a golden star ornament with a green gem on the forehead, short golden mandibles dripping green venom",
+  "pincers": "2 huge pincers at the front, each wrapped in red cloth with gold patterns and a golden star medallion with a green gem; the inner edges of the pincers are serrated and glow green",
+  "legs": "8 walking legs, 4 on each side, golden plated, ending in sharp points",
+  "colors": "sandstone tan and brown, gold, deep red, venom green"
+ },
+ "ACTION": "ATTACK",
+ "ACTION_DETAIL": "the 2 pincers snap forward and close (frames 1-10), then return (11-15); the 3 tails stay up",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "tails": 3,
+  "stingers": 3,
+  "walking_legs": 8,
+  "walking_legs_per_side": 4,
+  "pincers": 2,
+  "eyes_visible": 2,
+  "castles_on_back": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 1: ملك العقارب — القدرة الخاصة =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Scorpion King",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "giant scorpion, NOT humanoid, made of cracked sandstone bricks with golden armor plates",
+  "exact_counts": {
+   "tails": 3,
+   "stingers": 3,
+   "walking_legs": 8,
+   "walking_legs_per_side": 4,
+   "pincers": 2,
+   "eyes_visible": 2,
+   "castles_on_back": 1
+  },
+  "count_rule": "It has EXACTLY 3 tails. Not 1, not 2, not 4. Count them before finishing: left tail, middle tail, right tail. All 3 tails must be visible in EVERY frame.",
+  "tails": "3 separate segmented sandstone tails rising from the rear and curving forward over the back; each segment has a golden ring; each tail ends in a golden hooked stinger dripping green venom; a small red banner with a gold scorpion emblem and gold tassels hangs from each tail",
+  "back": "one small sandstone castle with several towers and small red flags sits on top of the back, on a red cloth with gold patterns and gold tassels",
+  "head": "armored head with 2 glowing green eyes, a golden star ornament with a green gem on the forehead, short golden mandibles dripping green venom",
+  "pincers": "2 huge pincers at the front, each wrapped in red cloth with gold patterns and a golden star medallion with a green gem; the inner edges of the pincers are serrated and glow green",
+  "legs": "8 walking legs, 4 on each side, golden plated, ending in sharp points",
+  "colors": "sandstone tan and brown, gold, deep red, venom green"
+ },
+ "ACTION": "SPECIAL",
+ "ACTION_DETAIL": "all 3 tails pull back (1-5), then all 3 strike down forward together (6-10), then rise back up (11-15); small green venom drops only near the stingers",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "tails": 3,
+  "stingers": 3,
+  "walking_legs": 8,
+  "walking_legs_per_side": 4,
+  "pincers": 2,
+  "eyes_visible": 2,
+  "castles_on_back": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 1: ملك العقارب — الإصابة والموت =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Scorpion King",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "giant scorpion, NOT humanoid, made of cracked sandstone bricks with golden armor plates",
+  "exact_counts": {
+   "tails": 3,
+   "stingers": 3,
+   "walking_legs": 8,
+   "walking_legs_per_side": 4,
+   "pincers": 2,
+   "eyes_visible": 2,
+   "castles_on_back": 1
+  },
+  "count_rule": "It has EXACTLY 3 tails. Not 1, not 2, not 4. Count them before finishing: left tail, middle tail, right tail. All 3 tails must be visible in EVERY frame.",
+  "tails": "3 separate segmented sandstone tails rising from the rear and curving forward over the back; each segment has a golden ring; each tail ends in a golden hooked stinger dripping green venom; a small red banner with a gold scorpion emblem and gold tassels hangs from each tail",
+  "back": "one small sandstone castle with several towers and small red flags sits on top of the back, on a red cloth with gold patterns and gold tassels",
+  "head": "armored head with 2 glowing green eyes, a golden star ornament with a green gem on the forehead, short golden mandibles dripping green venom",
+  "pincers": "2 huge pincers at the front, each wrapped in red cloth with gold patterns and a golden star medallion with a green gem; the inner edges of the pincers are serrated and glow green",
+  "legs": "8 walking legs, 4 on each side, golden plated, ending in sharp points",
+  "colors": "sandstone tan and brown, gold, deep red, venom green"
+ },
+ "ACTION": "HIT_DEATH",
+ "ACTION_DETAIL": "gets hit and leans back (1-4), staggers (5-8), falls down (9-12), lies still and fades out (13-15)",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "tails": 3,
+  "stingers": 3,
+  "walking_legs": 8,
+  "walking_legs_per_side": 4,
+  "pincers": 2,
+  "eyes_visible": 2,
+  "castles_on_back": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 2: عملاق القلعة — المشي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Castle Golem",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "giant humanoid golem made of sandstone blocks, a living castle",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "fists": 2,
+   "legs": 2,
+   "shoulder_towers": 2
+  },
+  "count_rule": "EXACTLY 2 castle towers, one on each shoulder. EXACTLY 2 arms and 2 legs.",
+  "head": "stone face with a stone beard, 2 glowing yellow eyes, a crown made of castle battlements",
+  "shoulders": "one round castle tower on each shoulder with glowing arched windows and a small red flag on top",
+  "chest": "a golden sun-star medallion with a glowing yellow core in the middle of the chest; glowing golden cracks run along the body",
+  "arms": "huge blocky stone fists with golden bands and glowing golden runes",
+  "clothes": "red cape on the shoulders, a long red tabard hanging from a golden belt with a castle emblem, gold tassels",
+  "legs": "legs shaped like castle tower segments with arched glowing windows and golden rings at the ankles",
+  "colors": "sandstone tan, gold, deep red, glowing yellow"
+ },
+ "ACTION": "WALK",
+ "ACTION_DETAIL": "heavy slow walk in place, legs alternate, arms swing a little opposite to the legs",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "fists": 2,
+  "legs": 2,
+  "shoulder_towers": 2
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 2: عملاق القلعة — الهجوم العادي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Castle Golem",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "giant humanoid golem made of sandstone blocks, a living castle",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "fists": 2,
+   "legs": 2,
+   "shoulder_towers": 2
+  },
+  "count_rule": "EXACTLY 2 castle towers, one on each shoulder. EXACTLY 2 arms and 2 legs.",
+  "head": "stone face with a stone beard, 2 glowing yellow eyes, a crown made of castle battlements",
+  "shoulders": "one round castle tower on each shoulder with glowing arched windows and a small red flag on top",
+  "chest": "a golden sun-star medallion with a glowing yellow core in the middle of the chest; glowing golden cracks run along the body",
+  "arms": "huge blocky stone fists with golden bands and glowing golden runes",
+  "clothes": "red cape on the shoulders, a long red tabard hanging from a golden belt with a castle emblem, gold tassels",
+  "legs": "legs shaped like castle tower segments with arched glowing windows and golden rings at the ankles",
+  "colors": "sandstone tan, gold, deep red, glowing yellow"
+ },
+ "ACTION": "ATTACK",
+ "ACTION_DETAIL": "one fist pulls back (1-5), punches forward (6-10), returns (11-15)",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "fists": 2,
+  "legs": 2,
+  "shoulder_towers": 2
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 2: عملاق القلعة — القدرة الخاصة =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Castle Golem",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "giant humanoid golem made of sandstone blocks, a living castle",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "fists": 2,
+   "legs": 2,
+   "shoulder_towers": 2
+  },
+  "count_rule": "EXACTLY 2 castle towers, one on each shoulder. EXACTLY 2 arms and 2 legs.",
+  "head": "stone face with a stone beard, 2 glowing yellow eyes, a crown made of castle battlements",
+  "shoulders": "one round castle tower on each shoulder with glowing arched windows and a small red flag on top",
+  "chest": "a golden sun-star medallion with a glowing yellow core in the middle of the chest; glowing golden cracks run along the body",
+  "arms": "huge blocky stone fists with golden bands and glowing golden runes",
+  "clothes": "red cape on the shoulders, a long red tabard hanging from a golden belt with a castle emblem, gold tassels",
+  "legs": "legs shaped like castle tower segments with arched glowing windows and golden rings at the ankles",
+  "colors": "sandstone tan, gold, deep red, glowing yellow"
+ },
+ "ACTION": "SPECIAL",
+ "ACTION_DETAIL": "both fists rise above the head (1-5), slam down to the ground together (6-10), stand back up (11-15); only a small dust ring at the ground",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "fists": 2,
+  "legs": 2,
+  "shoulder_towers": 2
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 2: عملاق القلعة — الإصابة والموت =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Castle Golem",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "giant humanoid golem made of sandstone blocks, a living castle",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "fists": 2,
+   "legs": 2,
+   "shoulder_towers": 2
+  },
+  "count_rule": "EXACTLY 2 castle towers, one on each shoulder. EXACTLY 2 arms and 2 legs.",
+  "head": "stone face with a stone beard, 2 glowing yellow eyes, a crown made of castle battlements",
+  "shoulders": "one round castle tower on each shoulder with glowing arched windows and a small red flag on top",
+  "chest": "a golden sun-star medallion with a glowing yellow core in the middle of the chest; glowing golden cracks run along the body",
+  "arms": "huge blocky stone fists with golden bands and glowing golden runes",
+  "clothes": "red cape on the shoulders, a long red tabard hanging from a golden belt with a castle emblem, gold tassels",
+  "legs": "legs shaped like castle tower segments with arched glowing windows and golden rings at the ankles",
+  "colors": "sandstone tan, gold, deep red, glowing yellow"
+ },
+ "ACTION": "HIT_DEATH",
+ "ACTION_DETAIL": "gets hit and leans back (1-4), staggers (5-8), falls down (9-12), lies still and fades out (13-15)",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "fists": 2,
+  "legs": 2,
+  "shoulder_towers": 2
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 3: فارس الصقر — المشي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Falcon Knight",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "human man warrior with mechanical falcon wings",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 2,
+   "wings": 2,
+   "blades": 1,
+   "spears": 1
+  },
+  "count_rule": "EXACTLY 2 wings, 1 curved blade in one hand, 1 long spear in the other hand. Both weapons visible in every frame.",
+  "head": "brown skin, short black beard, long black hair, golden falcon-head helmet with white feathers, glowing blue eyes, small smile",
+  "wings": "2 large mechanical wings behind the shoulders: golden frame, glowing blue feathers, a glowing blue orb at each wing joint",
+  "clothes": "white and navy blue layered robe with gold patterns, white scarf, gold tassels, silver armored shin guards, sandals with golden claws",
+  "weapons": "the hand on the viewer's LEFT holds a curved blade glowing blue; the hand on the viewer's RIGHT holds a tall golden spear with a crescent blade at the top",
+  "colors": "white, navy blue, gold, silver, glowing blue"
+ },
+ "ACTION": "WALK",
+ "ACTION_DETAIL": "walk in place, legs alternate, robe moves a little, the wings stay half open",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 2,
+  "wings": 2,
+  "blades": 1,
+  "spears": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 3: فارس الصقر — الهجوم العادي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Falcon Knight",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "human man warrior with mechanical falcon wings",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 2,
+   "wings": 2,
+   "blades": 1,
+   "spears": 1
+  },
+  "count_rule": "EXACTLY 2 wings, 1 curved blade in one hand, 1 long spear in the other hand. Both weapons visible in every frame.",
+  "head": "brown skin, short black beard, long black hair, golden falcon-head helmet with white feathers, glowing blue eyes, small smile",
+  "wings": "2 large mechanical wings behind the shoulders: golden frame, glowing blue feathers, a glowing blue orb at each wing joint",
+  "clothes": "white and navy blue layered robe with gold patterns, white scarf, gold tassels, silver armored shin guards, sandals with golden claws",
+  "weapons": "the hand on the viewer's LEFT holds a curved blade glowing blue; the hand on the viewer's RIGHT holds a tall golden spear with a crescent blade at the top",
+  "colors": "white, navy blue, gold, silver, glowing blue"
+ },
+ "ACTION": "ATTACK",
+ "ACTION_DETAIL": "the curved blade swings in a slash (1-10) and returns (11-15)",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 2,
+  "wings": 2,
+  "blades": 1,
+  "spears": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 3: فارس الصقر — القدرة الخاصة =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Falcon Knight",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "human man warrior with mechanical falcon wings",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 2,
+   "wings": 2,
+   "blades": 1,
+   "spears": 1
+  },
+  "count_rule": "EXACTLY 2 wings, 1 curved blade in one hand, 1 long spear in the other hand. Both weapons visible in every frame.",
+  "head": "brown skin, short black beard, long black hair, golden falcon-head helmet with white feathers, glowing blue eyes, small smile",
+  "wings": "2 large mechanical wings behind the shoulders: golden frame, glowing blue feathers, a glowing blue orb at each wing joint",
+  "clothes": "white and navy blue layered robe with gold patterns, white scarf, gold tassels, silver armored shin guards, sandals with golden claws",
+  "weapons": "the hand on the viewer's LEFT holds a curved blade glowing blue; the hand on the viewer's RIGHT holds a tall golden spear with a crescent blade at the top",
+  "colors": "white, navy blue, gold, silver, glowing blue"
+ },
+ "ACTION": "SPECIAL",
+ "ACTION_DETAIL": "the 2 wings open wide (1-5), the spear thrusts forward (6-10), the wings fold back (11-15); only small blue sparks near the spear tip",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 2,
+  "wings": 2,
+  "blades": 1,
+  "spears": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 3: فارس الصقر — الإصابة والموت =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Falcon Knight",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "human man warrior with mechanical falcon wings",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 2,
+   "wings": 2,
+   "blades": 1,
+   "spears": 1
+  },
+  "count_rule": "EXACTLY 2 wings, 1 curved blade in one hand, 1 long spear in the other hand. Both weapons visible in every frame.",
+  "head": "brown skin, short black beard, long black hair, golden falcon-head helmet with white feathers, glowing blue eyes, small smile",
+  "wings": "2 large mechanical wings behind the shoulders: golden frame, glowing blue feathers, a glowing blue orb at each wing joint",
+  "clothes": "white and navy blue layered robe with gold patterns, white scarf, gold tassels, silver armored shin guards, sandals with golden claws",
+  "weapons": "the hand on the viewer's LEFT holds a curved blade glowing blue; the hand on the viewer's RIGHT holds a tall golden spear with a crescent blade at the top",
+  "colors": "white, navy blue, gold, silver, glowing blue"
+ },
+ "ACTION": "HIT_DEATH",
+ "ACTION_DETAIL": "gets hit and leans back (1-4), staggers (5-8), falls down (9-12), lies still and fades out (13-15)",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 2,
+  "wings": 2,
+  "blades": 1,
+  "spears": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 4: جني البحر — المشي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Sea Genie",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "blue-skinned genie, upper body human, lower body is a swirling water tail. He has NO legs.",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 0,
+   "tridents": 1,
+   "pearls_in_hand": 1
+  },
+  "count_rule": "He has NO legs: the body ends in a swirling turquoise water tail. EXACTLY 1 trident and 1 floating pearl.",
+  "head": "blue skin, black beard, long wavy black hair, glowing turquoise eyes, teal turban with pearl strings, red coral branches and one big pearl on the turban",
+  "clothes": "cream, teal and maroon robes with gold patterns, pearl necklaces, a seashell on one shoulder, golden belt with a turquoise medallion, transparent turquoise water scarves",
+  "hands": "the hand on the viewer's LEFT holds a golden trident with turquoise prongs; the hand on the viewer's RIGHT is open with one iridescent pearl floating above the palm",
+  "lower_body": "swirling turquoise water tail instead of legs, floating just above a small base of red coral and a seashell",
+  "colors": "blue skin, turquoise, teal, cream, maroon, gold, pearl white, coral red"
+ },
+ "ACTION": "WALK",
+ "ACTION_DETAIL": "no walking: he floats and glides, bobbing gently up and down; the water tail swirls",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 0,
+  "tridents": 1,
+  "pearls_in_hand": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 4: جني البحر — الهجوم العادي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Sea Genie",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "blue-skinned genie, upper body human, lower body is a swirling water tail. He has NO legs.",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 0,
+   "tridents": 1,
+   "pearls_in_hand": 1
+  },
+  "count_rule": "He has NO legs: the body ends in a swirling turquoise water tail. EXACTLY 1 trident and 1 floating pearl.",
+  "head": "blue skin, black beard, long wavy black hair, glowing turquoise eyes, teal turban with pearl strings, red coral branches and one big pearl on the turban",
+  "clothes": "cream, teal and maroon robes with gold patterns, pearl necklaces, a seashell on one shoulder, golden belt with a turquoise medallion, transparent turquoise water scarves",
+  "hands": "the hand on the viewer's LEFT holds a golden trident with turquoise prongs; the hand on the viewer's RIGHT is open with one iridescent pearl floating above the palm",
+  "lower_body": "swirling turquoise water tail instead of legs, floating just above a small base of red coral and a seashell",
+  "colors": "blue skin, turquoise, teal, cream, maroon, gold, pearl white, coral red"
+ },
+ "ACTION": "ATTACK",
+ "ACTION_DETAIL": "the trident thrusts forward (1-10) and returns (11-15)",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 0,
+  "tridents": 1,
+  "pearls_in_hand": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 4: جني البحر — القدرة الخاصة =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Sea Genie",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "blue-skinned genie, upper body human, lower body is a swirling water tail. He has NO legs.",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 0,
+   "tridents": 1,
+   "pearls_in_hand": 1
+  },
+  "count_rule": "He has NO legs: the body ends in a swirling turquoise water tail. EXACTLY 1 trident and 1 floating pearl.",
+  "head": "blue skin, black beard, long wavy black hair, glowing turquoise eyes, teal turban with pearl strings, red coral branches and one big pearl on the turban",
+  "clothes": "cream, teal and maroon robes with gold patterns, pearl necklaces, a seashell on one shoulder, golden belt with a turquoise medallion, transparent turquoise water scarves",
+  "hands": "the hand on the viewer's LEFT holds a golden trident with turquoise prongs; the hand on the viewer's RIGHT is open with one iridescent pearl floating above the palm",
+  "lower_body": "swirling turquoise water tail instead of legs, floating just above a small base of red coral and a seashell",
+  "colors": "blue skin, turquoise, teal, cream, maroon, gold, pearl white, coral red"
+ },
+ "ACTION": "SPECIAL",
+ "ACTION_DETAIL": "the open hand raises the pearl (1-5), the pearl pulses bigger (6-10), back to normal (11-15); only small water drops around the pearl",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 0,
+  "tridents": 1,
+  "pearls_in_hand": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 4: جني البحر — الإصابة والموت =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Sea Genie",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "blue-skinned genie, upper body human, lower body is a swirling water tail. He has NO legs.",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 0,
+   "tridents": 1,
+   "pearls_in_hand": 1
+  },
+  "count_rule": "He has NO legs: the body ends in a swirling turquoise water tail. EXACTLY 1 trident and 1 floating pearl.",
+  "head": "blue skin, black beard, long wavy black hair, glowing turquoise eyes, teal turban with pearl strings, red coral branches and one big pearl on the turban",
+  "clothes": "cream, teal and maroon robes with gold patterns, pearl necklaces, a seashell on one shoulder, golden belt with a turquoise medallion, transparent turquoise water scarves",
+  "hands": "the hand on the viewer's LEFT holds a golden trident with turquoise prongs; the hand on the viewer's RIGHT is open with one iridescent pearl floating above the palm",
+  "lower_body": "swirling turquoise water tail instead of legs, floating just above a small base of red coral and a seashell",
+  "colors": "blue skin, turquoise, teal, cream, maroon, gold, pearl white, coral red"
+ },
+ "ACTION": "HIT_DEATH",
+ "ACTION_DETAIL": "gets hit and leans back (1-4), staggers (5-8), falls down (9-12), lies still and fades out (13-15)",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 0,
+  "tridents": 1,
+  "pearls_in_hand": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 5: عفريت النار — المشي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Fire Demon",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "big muscular humanoid demon with lava skin",
+  "exact_counts": {
+   "heads": 1,
+   "horns": 2,
+   "arms": 2,
+   "legs": 2,
+   "hammers": 1
+  },
+  "count_rule": "EXACTLY 2 horns and EXACTLY 1 hammer.",
+  "head": "dark red skin with glowing orange lava cracks, 2 big curved dark horns, hair made of flames, pointed ears, black beard, wide grin, glowing yellow eyes",
+  "armor": "silver and gold shoulder armor, chest armor shaped like a furnace arch with fire inside, golden belt with a glowing sun medallion and glowing vials",
+  "clothes": "maroon cape, white and red layered skirt with gold patterns, gold tassels, metal sandals",
+  "weapon": "the hand on the viewer's LEFT holds one giant hammer: square furnace head with a glowing fire grate, golden ornate handle; the hand on the viewer's RIGHT is open with glowing clawed fingers",
+  "colors": "dark red, glowing orange, maroon, white, gold, silver"
+ },
+ "ACTION": "WALK",
+ "ACTION_DETAIL": "heavy walk in place, legs alternate, the hammer drags low beside him",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "horns": 2,
+  "arms": 2,
+  "legs": 2,
+  "hammers": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 5: عفريت النار — الهجوم العادي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Fire Demon",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "big muscular humanoid demon with lava skin",
+  "exact_counts": {
+   "heads": 1,
+   "horns": 2,
+   "arms": 2,
+   "legs": 2,
+   "hammers": 1
+  },
+  "count_rule": "EXACTLY 2 horns and EXACTLY 1 hammer.",
+  "head": "dark red skin with glowing orange lava cracks, 2 big curved dark horns, hair made of flames, pointed ears, black beard, wide grin, glowing yellow eyes",
+  "armor": "silver and gold shoulder armor, chest armor shaped like a furnace arch with fire inside, golden belt with a glowing sun medallion and glowing vials",
+  "clothes": "maroon cape, white and red layered skirt with gold patterns, gold tassels, metal sandals",
+  "weapon": "the hand on the viewer's LEFT holds one giant hammer: square furnace head with a glowing fire grate, golden ornate handle; the hand on the viewer's RIGHT is open with glowing clawed fingers",
+  "colors": "dark red, glowing orange, maroon, white, gold, silver"
+ },
+ "ACTION": "ATTACK",
+ "ACTION_DETAIL": "the hammer swings sideways (1-10) and returns (11-15)",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "horns": 2,
+  "arms": 2,
+  "legs": 2,
+  "hammers": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 5: عفريت النار — القدرة الخاصة =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Fire Demon",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "big muscular humanoid demon with lava skin",
+  "exact_counts": {
+   "heads": 1,
+   "horns": 2,
+   "arms": 2,
+   "legs": 2,
+   "hammers": 1
+  },
+  "count_rule": "EXACTLY 2 horns and EXACTLY 1 hammer.",
+  "head": "dark red skin with glowing orange lava cracks, 2 big curved dark horns, hair made of flames, pointed ears, black beard, wide grin, glowing yellow eyes",
+  "armor": "silver and gold shoulder armor, chest armor shaped like a furnace arch with fire inside, golden belt with a glowing sun medallion and glowing vials",
+  "clothes": "maroon cape, white and red layered skirt with gold patterns, gold tassels, metal sandals",
+  "weapon": "the hand on the viewer's LEFT holds one giant hammer: square furnace head with a glowing fire grate, golden ornate handle; the hand on the viewer's RIGHT is open with glowing clawed fingers",
+  "colors": "dark red, glowing orange, maroon, white, gold, silver"
+ },
+ "ACTION": "SPECIAL",
+ "ACTION_DETAIL": "the hammer rises over the head (1-5), slams down (6-10), lifts back (11-15); only small flames at the hammer head",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "horns": 2,
+  "arms": 2,
+  "legs": 2,
+  "hammers": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 5: عفريت النار — الإصابة والموت =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Fire Demon",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "big muscular humanoid demon with lava skin",
+  "exact_counts": {
+   "heads": 1,
+   "horns": 2,
+   "arms": 2,
+   "legs": 2,
+   "hammers": 1
+  },
+  "count_rule": "EXACTLY 2 horns and EXACTLY 1 hammer.",
+  "head": "dark red skin with glowing orange lava cracks, 2 big curved dark horns, hair made of flames, pointed ears, black beard, wide grin, glowing yellow eyes",
+  "armor": "silver and gold shoulder armor, chest armor shaped like a furnace arch with fire inside, golden belt with a glowing sun medallion and glowing vials",
+  "clothes": "maroon cape, white and red layered skirt with gold patterns, gold tassels, metal sandals",
+  "weapon": "the hand on the viewer's LEFT holds one giant hammer: square furnace head with a glowing fire grate, golden ornate handle; the hand on the viewer's RIGHT is open with glowing clawed fingers",
+  "colors": "dark red, glowing orange, maroon, white, gold, silver"
+ },
+ "ACTION": "HIT_DEATH",
+ "ACTION_DETAIL": "gets hit and leans back (1-4), staggers (5-8), falls down (9-12), lies still and fades out (13-15)",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "horns": 2,
+  "arms": 2,
+  "legs": 2,
+  "hammers": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 6: سلطان الرمال — المشي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Sand Sultan",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "human man, a sultan sorcerer of the sand",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 2,
+   "swords": 1
+  },
+  "count_rule": "EXACTLY 1 curved sword in one hand; the other hand is empty and open.",
+  "head": "brown skin, black beard and curled mustache, confident smile, glowing yellow eyes, white and red turban with a golden crown ornament and a glowing gem in front",
+  "clothes": "long maroon cloak with gold patterns and a palace pattern on the side, white inner robe with gold borders, silver shoulder armor with glowing orange gems, golden belt with a glowing medallion and 2 glowing vials, sandals",
+  "hands": "the hand on the viewer's LEFT holds one curved golden-silver sword with a glowing blade; the hand on the viewer's RIGHT is open",
+  "colors": "maroon, white, gold, silver, glowing yellow"
+ },
+ "ACTION": "WALK",
+ "ACTION_DETAIL": "walk in place, legs alternate, the cloak moves a little",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 2,
+  "swords": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 6: سلطان الرمال — الهجوم العادي =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Sand Sultan",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "human man, a sultan sorcerer of the sand",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 2,
+   "swords": 1
+  },
+  "count_rule": "EXACTLY 1 curved sword in one hand; the other hand is empty and open.",
+  "head": "brown skin, black beard and curled mustache, confident smile, glowing yellow eyes, white and red turban with a golden crown ornament and a glowing gem in front",
+  "clothes": "long maroon cloak with gold patterns and a palace pattern on the side, white inner robe with gold borders, silver shoulder armor with glowing orange gems, golden belt with a glowing medallion and 2 glowing vials, sandals",
+  "hands": "the hand on the viewer's LEFT holds one curved golden-silver sword with a glowing blade; the hand on the viewer's RIGHT is open",
+  "colors": "maroon, white, gold, silver, glowing yellow"
+ },
+ "ACTION": "ATTACK",
+ "ACTION_DETAIL": "the curved sword slashes forward (1-10) and returns (11-15)",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 2,
+  "swords": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 6: سلطان الرمال — القدرة الخاصة =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Sand Sultan",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "human man, a sultan sorcerer of the sand",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 2,
+   "swords": 1
+  },
+  "count_rule": "EXACTLY 1 curved sword in one hand; the other hand is empty and open.",
+  "head": "brown skin, black beard and curled mustache, confident smile, glowing yellow eyes, white and red turban with a golden crown ornament and a glowing gem in front",
+  "clothes": "long maroon cloak with gold patterns and a palace pattern on the side, white inner robe with gold borders, silver shoulder armor with glowing orange gems, golden belt with a glowing medallion and 2 glowing vials, sandals",
+  "hands": "the hand on the viewer's LEFT holds one curved golden-silver sword with a glowing blade; the hand on the viewer's RIGHT is open",
+  "colors": "maroon, white, gold, silver, glowing yellow"
+ },
+ "ACTION": "SPECIAL",
+ "ACTION_DETAIL": "the open hand rises (1-5), a small swirl of sand spins around that hand (6-10), the hand lowers (11-15); the sand stays small and never covers the body",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 2,
+  "swords": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+
+
+===== الزعيم 6: سلطان الرمال — الإصابة والموت =====
+{
+ "STRICT_MODE": "Follow every line of this specification literally. Do not add, remove, improve or reinterpret anything. If any rule cannot be followed, reply with text explaining which rule, and do NOT generate an image.",
+ "OUTPUT": {
+  "images_to_generate": 1,
+  "rule": "Generate EXACTLY ONE single image. No variations. No second image. No extra versions."
+ },
+ "TASK": "2D game animation sprite sheet of ONE character doing ONE action",
+ "CHARACTER_NAME": "Sand Sultan",
+ "REFERENCE_IMAGE": "The attached image is the ONLY source of the design. Copy shape, proportions, colors, clothes, armor, weapons and every detail exactly. Do not redesign.",
+ "CHARACTER_DESCRIPTION": {
+  "body_type": "human man, a sultan sorcerer of the sand",
+  "exact_counts": {
+   "heads": 1,
+   "arms": 2,
+   "legs": 2,
+   "swords": 1
+  },
+  "count_rule": "EXACTLY 1 curved sword in one hand; the other hand is empty and open.",
+  "head": "brown skin, black beard and curled mustache, confident smile, glowing yellow eyes, white and red turban with a golden crown ornament and a glowing gem in front",
+  "clothes": "long maroon cloak with gold patterns and a palace pattern on the side, white inner robe with gold borders, silver shoulder armor with glowing orange gems, golden belt with a glowing medallion and 2 glowing vials, sandals",
+  "hands": "the hand on the viewer's LEFT holds one curved golden-silver sword with a glowing blade; the hand on the viewer's RIGHT is open",
+  "colors": "maroon, white, gold, silver, glowing yellow"
+ },
+ "ACTION": "HIT_DEATH",
+ "ACTION_DETAIL": "gets hit and leans back (1-4), staggers (5-8), falls down (9-12), lies still and fades out (13-15)",
+ "ANIMATION_RULES": [
+  "15 frames, each frame is the next moment of the same motion",
+  "only small pose changes between neighboring frames",
+  "frame 1 and frame 15 are close to the same neutral pose"
+ ],
+ "CANVAS": {
+  "size": "1536x1024",
+  "orientation": "landscape",
+  "background": "solid flat pure white #FFFFFF everywhere: no gradient, no scenery, no floor, no ground shadow"
+ },
+ "GRID": {
+  "columns": 5,
+  "rows": 3,
+  "total_frames": 15,
+  "order": "left to right, then next row",
+  "cell_size": "all 15 cells exactly equal",
+  "cell_borders": "none, no lines, no boxes",
+  "gap": "equal white gap between cells"
+ },
+ "CONSISTENCY": [
+  "the exact same character in all 15 frames",
+  "same size in every cell: the character fills about 80 percent of the cell height",
+  "same camera angle in every cell, the same facing direction as the reference image",
+  "feet or lowest point on the same baseline in every cell",
+  "character centered in its cell",
+  "no zoom, no camera movement, no rotation of the view"
+ ],
+ "COUNT_CHECK_BEFORE_OUTPUT": {
+  "heads": 1,
+  "arms": 2,
+  "legs": 2,
+  "swords": 1
+ },
+ "FORBIDDEN": [
+  "any text, letters, numbers, labels, captions, titles or watermarks",
+  "different backgrounds between frames",
+  "big glows, light bursts, explosions, smoke or dust that hide any part of the body",
+  "cutting the character at the cell edge",
+  "extra or missing body parts, extra weapons",
+  "more or fewer than 15 frames",
+  "a second character"
+ ],
+ "STYLE": "same art style as the reference image, clean sharp edges, game sprite sheet"
+}
+

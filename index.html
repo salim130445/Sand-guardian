@@ -2630,7 +2630,7 @@ function update(dt){
     else{if(e.type==='lizard')sp*=Math.sin(e.ph*3)>-.3?1.1:.25;
       if(ET[e.type].top){const ZT=ET[e.type];if(e.zs===undefined){e.zs=rnd()*6;e.gT=1.5+rnd()*6}const fast=ZT.spd>80&&!ZT.n&&!ZT.boss,st=Math.sin(e.ph*(fast?8:4.6)+e.zs),w=Math.sin(e.ph*(fast?2.6:1.5)+e.zs*2)*(fast?.22:.42),cw=Math.cos(w),sw=Math.sin(w),nx=vx*cw-vy*sw,ny=vx*sw+vy*cw;vx=nx;vy=ny;sp*=(fast?.6+.6*Math.max(0,st):.32+.95*Math.max(0,st))*(fast?1.15:1.5);e.lu=st;
         if(!S.demo&&d<460){e.gT-=dt;if(e.gT<=0){e.gT=(ZT.boss?3:5)+rnd()*7;sfx.groan(ZT)}}}
-      if(e.type==='cobra'||e.type==='rcobra'||e.type==='bossM'){const keep=e.type==='cobra'?220:260;if(d<keep-50){vx=-vx;vy=-vy}else if(d<keep+50){const tx=-vy*e.sd,ty=vx*e.sd;vx=tx;vy=ty;sp*=.6}
+      if(e.type==='cobra'||e.type==='rcobra'||e.type==='bossM'){const rush=e===S.mini&&!isBW()&&S.wk>=KG(S.wave),keep=rush?0:Math.min(e.type==='cobra'?220:260,Math.max(100,Math.min(W,H)/2-75));if(rush){}else if(d<keep-50){vx=-vx;vy=-vy}else if(d<keep+50){const tx=-vy*e.sd,ty=vx*e.sd;vx=tx;vy=ty;sp*=.6}
         e.fc-=dt;if(!(e.spw>0)&&e.fc<=0&&d<520&&!S.demo){e.spw=.40*WUK();e.fc=9;mSnd(e,'w')}
         if(e.spw>0){e.spw-=dt;sp*=.2;if(e.spw<=0){const big=e.type!=='cobra';e.fc=big?1.6:Math.max(1.2,2.8-.17*S.wave)*(.8+rnd()*.4);const bs=150+18*S.wave,a0=Math.atan2(dy,dx);
           for(const o of big?[-.25,0,.25]:[0])S.eb.push({x:e.x,y:e.y,vx:Math.cos(a0+o)*bs,vy:Math.sin(a0+o)*bs,life:3.5,d:(6+S.wave*1.2)*(big?1.4:1),k:'v'});e.spk=.25;if(!mSnd(e,'s'))sfx.spit()}}}
@@ -2695,6 +2695,9 @@ function update(dt){
 
   if(S.demo){if(S.en.length>40)S.en.splice(0,S.en.length-40);if(!S.boxes.length)S.boxes.push({x:p.x+140,y:p.y-120,t:0});S.boxes[0].t=0;return}
   if(S.winT>0){S.winT-=dt;if(S.winT<=0)win();return}
+  if(!isBW()&&S.wk>=KG(S.wave)&&S.mini&&(S.mini.dead||!S.en.includes(S.mini)))S.mini=null;
+  {const B=!isBW()&&S.wk>=KG(S.wave)?S.mini:(isBW()?S.boss:null);if(B&&!B.dead){const ox=B.x-p.x,oy=B.y-p.y;if(Math.abs(ox)>W/2-10||Math.abs(oy)>H/2-10){S.offT=(S.offT||0)+dt;if(S.offT>(B===S.mini?5:9)){S.offT=0;const a=Math.atan2(oy,ox),R=Math.max(120,Math.min(W,H)/2-50);B.x=p.x+Math.cos(a)*R;B.y=p.y+Math.sin(a)*R;if(MAP.shape)shapeClamp(B,B.r+10);puff(B.x,B.y,'#d9b27a',18,1.6)}}else S.offT=0;
+    if(B===S.mini&&!S.miniSaid){S.miniSaid=true;say('خلّصت الأعداء! باقي '+ET[B.type].n+'، طيّحه عشان تخلص الجولة',true);toast('طيّح '+ET[B.type].n+' عشان تخلص الجولة')}}}
   if(!isBW()&&S.wk>=KG(S.wave)&&!S.mini){endWave();return}
   if(S.pend>0&&S.mode==='play'&&S.time>=S.lvlCd&&S.time>3){S.pend=0;S.lvlCd=S.time+5;S.lastOff=S.time;offer('مستوى جديد!','وصلت المستوى '+S.lvl+'.')}
 }
@@ -2708,7 +2711,7 @@ function endWave(){
   const nx=S.wave+1;if((S.surv&&S.wave%5!==0)||(S.time-(S.lastOff||-99)<7&&!(S.surv?nx%10===0:nx===LW))){if(S.surv)p.hp=Math.min(p.max,p.hp-p.max*.15);toast('الجولة '+nx);say('الجولة '+nx,false);nextWave();return}
   offer('انتهت الجولة '+S.wave+'!','رجعت لك ربع صحتك. '+((S.surv?nx%10===0:nx===LW)?'الجولة الجاية فيها زعيم!':'في الجولة '+nx+' لازم تطيّح '+KG(nx)+' عدو.'),nextWave);
 }
-function nextWave(playSound=true){S.wave++;S.wk=0;S.halfSaid=false;S.fiveSaid=false;S.miniDone=false;S.spawnT=.3;S.ringT=9;if(playSound)sfx.wave();
+function nextWave(playSound=true){S.wave++;S.wk=0;S.miniSaid=false;S.offT=0;S.halfSaid=false;S.fiveSaid=false;S.miniDone=false;S.spawnT=.3;S.ringT=9;if(playSound)sfx.wave();
   if(isBW()){const bt=S.surv?(['boss','bossW','bossC',MAP.boss||'bossN'][S.wave/10-1]||'boss'):(MAP.boss||'boss');S.boss=spawnAt(bt,S.p.x,S.p.y-Math.max(380,H*.6));S.bossT=3;S.bossF=4;sfx.roar();S.shake=10;say((S.surv&&S.wave<SVW?'جولة الزعيم! ':'الجولة الأخيرة! ')+ET[bt].n+' جاي من فوقك. يرمي في كل الاتجاهات، فخلك تتحرك.');announce(S.surv&&S.wave<SVW?'*look':'*final',0)}
   else{say('الجولة '+S.wave+'. طيّح '+KG(S.wave)+' عدو.'+(miniW()?' في نص الجولة يطلع زعيم صغير.':''));const nw=Object.values(MAP.em&&MAP.em.add||{});const k=Object.keys(MAP.em&&MAP.em.add||{}).find(x=>+x===S.wave);if(k&&!S.demo){const T=ET[MAP.em.add[k]];if(T&&T.an){setTimeout(()=>{toast('عدو جديد: '+T.an);say('انتبه! عدو جديد: '+T.an,false)},900)}}}}
 

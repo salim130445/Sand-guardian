@@ -1,0 +1,41 @@
+{
+  "task": "generate_sprite_sheet",
+  "output_count": 1,
+  "rule_output_count": "Generate EXACTLY ONE image. Do not generate variations. Do not generate extra images.",
+  "reference": "Use the attached image as the ONLY character design. Copy its shape, colors, armor, weapon and details exactly.",
+  "action": "WALK",
+  "action_options": {
+    "WALK": "walking cycle in place, looping: frame 15 must connect smoothly back to frame 1",
+    "ATTACK": "normal attack: wind-up (frames 1-5), strike (frames 6-10), return to idle (frames 11-15)",
+    "SPECIAL": "special ability: charge up (1-5), release the power (6-10), recover to idle (11-15)",
+    "HIT_DEATH": "gets hit (1-4), staggers (5-8), collapses and fades (9-15)"
+  },
+  "canvas": {
+    "size": "1536x1024",
+    "background": "solid flat pure white #FFFFFF, no gradient, no scenery, no floor, no shadow"
+  },
+  "grid": {
+    "columns": 5,
+    "rows": 3,
+    "total_frames": 15,
+    "order": "left to right, top to bottom",
+    "cell_borders": "none",
+    "spacing": "equal empty space between cells"
+  },
+  "consistency_rules": [
+    "Same character in all 15 frames, identical design",
+    "Same size in every frame: the character fills about 80% of its cell height",
+    "Same camera angle in every frame: three-quarter front view facing right",
+    "Same position: the feet touch the same baseline in every cell, character centered in its cell",
+    "Only the pose changes, and only slightly between neighboring frames, like real animation frames",
+    "No zoom in, no zoom out, no camera movement"
+  ],
+  "forbidden": [
+    "any text, letters, numbers, labels, captions or titles",
+    "different backgrounds per frame",
+    "glow, light bursts, sparks, dust or effects that hide the body",
+    "cropping the character at the cell edge",
+    "adding or removing parts of the character"
+  ],
+  "style": "match the reference art style exactly, clean edges, game sprite sheet"
+}

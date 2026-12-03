@@ -1,3 +1,11 @@
+## 2026-12-03 — Cartoon heroes, pistol & shotgun, heroes screen
+
+- Four cartoon heroes (الحارس، غطّاس اللؤلؤ، ساقي الفلج، رحّالة اللبان) with idle bob/sway; 32 hero-with-weapon images (8 weapons × 4 heroes).
+- Rifle replaced by a pistol (المسدس); new shotgun (الشوتقن) with spread, range cone and its own rarity perks; new pistol/shotgun sounds; aim line for both.
+- Heroes screen: hero tiles, live preview, stats with next-level gain, special ability, resistances (heat, poison, projectiles, thorns) unlocked by stars/levels, level-up with coins + badges (long-press), level milestones every 10 levels, star upgrades with hero shards raising the level cap, sticky upgrade bar, info bubbles on everything.
+- Equipment screen: hexagon tiles for Heroes and Companion (companions coming soon).
+- Starting test amounts: 300 badges and 60 shards per hero until earning sources are decided.
+
 # سجل التعديلات | Changelog
 ## 2026-11-30 — تأسيس وثائق المشروع
 - إضافة AI_COORDINATION.md وGAME_DESIGN.md وROADMAP.md وART_GUIDE.md وCHANGELOG.md.

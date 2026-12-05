@@ -1,0 +1,14 @@
+{
+  "name": "03_robot_main.png",
+  "size": 2861039,
+  "parts": [
+    {
+      "path": "parts/03_robot_main.png.part000",
+      "sha": "af233fa3006488e2fac9a4e38d7f2cdd54bf6dde"
+    },
+    {
+      "path": "parts/03_robot_main.png.part001",
+      "sha": "e9723b53730fd148769cca1b8eec5550e0928009"
+    }
+  ]
+}

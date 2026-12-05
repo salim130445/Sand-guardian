@@ -1524,7 +1524,7 @@ function kv(g,v,r1,r2){const a=KSG[g];if(!a)return false;return kPlay(a[(Math.ra
 /* Kenney: Foley, Sci-Fi, Digital, Retro, Casino, UI Audio, Fighter voice, Music Loops (CC0) */
 Object.assign(KSND,{});Object.assign(KSG,{woosh:['woosh0','woosh1','woosh2'],gun:['gun0','gun1'],boom:['boom0','boom1','boom2'],zap:['zap0','zap1']});
 /* Music (owner 2026-12-05): tavern lute in menus, synth track in fights, war horns in survival mode */
-const MUS={menu:'audio/music_menu.mp3',fight:'audio/music_fight.mp3',surv:'audio/music_surv.mp3'},MUSV={menu:.42,fight:.3,surv:.32};const MUSL={"menu":[0.5768,112.9505],"fight":[1.4591,80.3623],"surv":[0.3894,128.3313]};
+const MUS={menu:'audio/music_menu.mp3',fight:'audio/music_fight.mp3',surv:'audio/music_surv.mp3'},MUSV={menu:.42,fight:.3,surv:.32};const MUSL={"menu":[17.8998,171.4851],"fight":[1.4591,80.3623],"surv":[0.3894,128.3313]};
 const MB={},MBL={};let musSrc=null,musKey='',musG=null;
 function musLoad(k){if(MB[k]||MBL[k]||!A.ctx)return;MBL[k]=1;fetch(MUS[k]).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=A.ctx.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(x=>{MB[k]=x;syncMenuMusic()}).catch(()=>{MBL[k]=0})}
 function musStop(fade){if(!musSrc)return;const s=musSrc,g=musG,t=A.ctx.currentTime;musSrc=null;musG=null;musKey='';try{g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+(fade||.4));s.stop(t+(fade||.4)+.05)}catch(_){try{s.stop()}catch(e){}}}

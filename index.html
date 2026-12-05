@@ -1790,7 +1790,7 @@ Object.assign(MAPS,{
     mix:[['col',.07],['box',.08],['bone',.1],['web',.04],['lamp',.04],['junk',.06]],cen:{s:'rd_pool',sz:150,flat:1},heat:.35,
     boss:'bossN',minis:['gzomb','gghost','kcrab'],rg:['zomb','ghost'],em:{base:['zomb','splitter','zomb','scorp'],add:{2:'ghost',4:'zomF',6:'ghost',8:'bomber'}},
     foes:'زومبي وأشباح وعقارب في الظلام',n:'سراديب القلعة',d:'سرداب حجري مسكّر تحت القلعة فيه أعمدة وعظام. ما في مكان تهرب له.',unlock:'mount',sand:'#2a2630',mult:2.2,coin:2.7,bg:'linear-gradient(160deg,#9a96a8,#1e1a26)'},
-  cave:{shape:'arena',half:720,tg:{ts:48,src:16,px:1,base:[['cv_f0',30],['cv_f1',.6],['cv_f2',.8]],wall:'cv_wall',wt:96,outP:1,tint:'rgba(24,16,34,.3)',big:[{s:'cv_mound0',sz:190,r:62},{s:'cv_mound1',sz:200,r:66},{s:'cv_mound0',sz:160,r:52},{s:'cv_pool',sz:200,r:0,lt:230,lc:'70,190,255'},{s:'cv_crysB1',sz:120,r:30,lt:260,lc:'90,200,255'},{s:'cv_crysP',sz:110,r:28,lt:240,lc:'190,120,255'}],bp:.8},
+  cave:{shape:'arena',half:720,tg:{ts:48,src:16,px:1,base:[['cv_f0',30],['cv_f1',.6],['cv_f2',.8]],wall:'cv_wall',wt:96,outP:1,entr:120,wtor:260,tint:'rgba(24,16,34,.3)',big:[{s:'cv_mound0',sz:190,r:62},{s:'cv_mound1',sz:200,r:66},{s:'cv_mound0',sz:160,r:52},{s:'cv_pool',sz:200,r:0,lt:230,lc:'70,190,255'},{s:'cv_crysB1',sz:120,r:30,lt:260,lc:'90,200,255'},{s:'cv_crysP',sz:110,r:28,lt:240,lc:'190,120,255'}],bp:.8},
     pr:{stal:{s:['cv_stal0','cv_stal1'],sz:78,by:1,r:15,cs:1},crys:{s:['cv_crysB','cv_crysP','cv_crysG'],sz:58,by:1,r:13,lt:150,ly:.6,lc:'110,200,255'},torch:{s:['cv_torch'],sz:62,by:1,r:8,lt:240,ly:.85,lc:'255,150,60',lf:1},shroom:{s:['rd_shroom0','rd_shroom1','rd_shroom2','rd_shroom3'],sz:30,fl:1},bone:{s:['rd_bone0','rd_bone2'],sz:28,fl:1},box:{s:['rd_box','rd_box3'],sz:40,r:14}},
     mix:[['stal',.15],['crys',.06],['torch',.035],['shroom',.12],['bone',.05],['box',.02]],cen:{s:'cv_pool',sz:190,flat:1},cenLt:260,cenLc:'70,190,255',dark:{a:.62,c:'8,5,14',pr:290},bats:5,heat:.35,
     boss:'bossC',minis:['kcrab','ghawk','gdust'],rg:['beetle','hawk'],em:{base:['beetle','splitter','crab','beetle'],add:{2:'hawk',4:'shell',6:'bomber',8:'hawk'}},
@@ -4232,6 +4232,25 @@ function darkPass(cx,cy){const D=MAP.dark;if(!D){LIT.length=0;return}const k=.5,
   g.globalCompositeOperation='source-over';ctx.drawImage(LC,0,0,W,H);
   if(!FXL){ctx.save();ctx.globalCompositeOperation='lighter';for(const l of LIT){if(!l.c)continue;const R=l.r*.6;if(l.x+R<0||l.y+R<0||l.x-R>W||l.y-R>H)continue;const rg=ctx.createRadialGradient(l.x,l.y,0,l.x,l.y,R);rg.addColorStop(0,'rgba('+l.c+','+(.2*l.f).toFixed(3)+')');rg.addColorStop(1,'rgba('+l.c+',0)');ctx.fillStyle=rg;ctx.fillRect(l.x-R,l.y-R,R*2,R*2)}ctx.restore()}
   LIT.length=0}
+/* cave entrance breach in the top wall with daylight, and torches fixed on the walls (owner 2026-12-05) */
+function caveEntr(cx,cy){const T=MAP.tg,hf=MAP.half,th=T.wt||T.ts,EW=T.entr,ex=-cx,top=-hf-th-cy,bot=-hf-cy;
+  if(ex+EW*2>0&&ex-EW*2<W&&bot>-60&&top<H+20){
+    const P=[[-1,2],[-.96,-.42],[-.74,-.78],[-.42,-1.06],[-.08,-1.12],[.3,-1.04],[.7,-.8],[.95,-.44],[1,2]];
+    const path=()=>{ctx.beginPath();P.forEach(([a,b],i)=>{const x=ex+a*EW,y=b>1?bot+b:bot+b*th;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath()};
+    ctx.save();path();const g=ctx.createLinearGradient(0,top-10,0,bot);g.addColorStop(0,'#fff4d6');g.addColorStop(.5,'#f6cf8a');g.addColorStop(1,'#c98a4a');ctx.fillStyle=g;ctx.fill();ctx.clip();
+    ctx.fillStyle='#e4ad62';ctx.beginPath();ctx.moveTo(ex-EW,bot-th*.3);ctx.quadraticCurveTo(ex-EW*.35,bot-th*.62,ex+EW*.15,bot-th*.34);ctx.quadraticCurveTo(ex+EW*.6,bot-th*.12,ex+EW,bot-th*.4);ctx.lineTo(ex+EW,bot+4);ctx.lineTo(ex-EW,bot+4);ctx.fill();
+    ctx.fillStyle='#cf9150';ctx.beginPath();ctx.moveTo(ex-EW,bot-th*.08);ctx.quadraticCurveTo(ex,bot-th*.3,ex+EW,bot-th*.1);ctx.lineTo(ex+EW,bot+4);ctx.lineTo(ex-EW,bot+4);ctx.fill();ctx.restore();
+    ctx.save();path();ctx.strokeStyle='#24161f';ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle='#7d6a63';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+    for(const s of[-1,1]){const x=ex+s*EW*.8-6;ctx.fillStyle='#24161f';ctx.fillRect(x-3,bot-th*.74,18,th*.74+8);ctx.fillStyle='#5a3420';ctx.fillRect(x,bot-th*.72,12,th*.72+5);ctx.fillStyle='#8a5530';ctx.fillRect(x,bot-th*.72,4,th*.72+5)}
+    ctx.fillStyle='#24161f';ctx.fillRect(ex-EW*.92,bot-th*.8,EW*1.84,16);ctx.fillStyle='#5a3420';ctx.fillRect(ex-EW*.9,bot-th*.78,EW*1.8,11);ctx.fillStyle='#8a5530';ctx.fillRect(ex-EW*.9,bot-th*.78,EW*1.8,3);
+    ctx.save();ctx.globalCompositeOperation='lighter';const rg=ctx.createLinearGradient(0,bot,0,bot+300);rg.addColorStop(0,'rgba(255,214,150,.30)');rg.addColorStop(1,'rgba(255,214,150,0)');ctx.fillStyle=rg;
+    ctx.beginPath();ctx.moveTo(ex-EW*.85,bot);ctx.lineTo(ex+EW*.85,bot);ctx.lineTo(ex+EW*1.9,bot+300);ctx.lineTo(ex-EW*1.5,bot+300);ctx.closePath();ctx.fill();ctx.restore()}
+  litAdd(ex,bot+30,380,'255,205,140',0);litAdd(ex,bot+190,260,0,0);
+  const q=CVQ('cv_torch');if(!q)return;const st=T.wtor||260,s0=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;
+  const put=(wx,wy)=>{const x=wx-cx,y=wy-cy;if(x<-60||x>W+60||y<-90||y>H+60)return;dSpr(q,x,y,46,.5,1,false,true);litAdd(x,y-36,210,'255,150,60',1)};
+  for(let x=-hf+st/2;x<hf;x+=st){if(Math.abs(x)>EW+70)put(x,-hf-4);put(x,hf+30)}
+  for(let y=-hf+st/2;y<hf;y+=st){put(-hf-16,y);put(hf+16,y)}
+  ctx.imageSmoothingEnabled=s0}
 /* a few bats that circle under the ceiling, only for atmosphere */
 function caveBats(cx,cy){if(!MAP.bats)return;const q=CVQ('cv_bat');if(!q)return;const s0=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;
   for(let i=0;i<MAP.bats;i++){const t=S.time*(.35+i*.07)+i*2.1,R=180+i*60,x=Math.cos(t)*R*1.3+Math.sin(t*2.3+i)*40,y=Math.sin(t)*R*.8+Math.cos(t*1.7)*30,fl=Math.sin(S.time*14+i*3)>0;
@@ -4296,7 +4315,7 @@ function groundT(cx,cy){const T=MAP.tg,ts=T.ts;ctx.fillStyle=MAP.sand;ctx.fillRe
   if(T.big){const bx0=Math.floor((cx-BIG)/BIG),bx1=Math.floor((cx+W+BIG)/BIG),by0=Math.floor((cy-BIG)/BIG),by1=Math.floor((cy+H+BIG)/BIG);for(let by=by0;by<=by1;by++)for(let bx=bx0;bx<=bx1;bx++){const o=bigAt(bx,by);if(o)drawBig(o,cx,cy)}}
   if(T.tx!==0){ctx.save();ctx.translate(-(((cx%768)+768)%768),-(((cy%768)+768)%768));ctx.fillStyle=texPat(T);ctx.fillRect(0,0,W+768,H+768);ctx.restore()}
   if(T.tint){ctx.fillStyle=T.tint;ctx.fillRect(0,0,W,H)}
-  if(ar){ctx.restore();arenaWall(cx,cy)}
+  if(ar){ctx.restore();arenaWall(cx,cy);if(T.entr)caveEntr(cx,cy)}
   const x0=Math.floor(cx/CELL)-1,x1=Math.floor((cx+W)/CELL)+1,y0=Math.floor(cy/CELL)-1,y1=Math.floor((cy+H)/CELL)+1,fl=[],st=[];
   for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){const o=cellAt(gx,gy);if(o.t==='none')continue;const d=MAP.pr&&MAP.pr[o.t];if(!d)continue;(d.fl?fl:st).push(o)}
   for(const o of fl)drawProp(o,o.x-cx,o.y-cy);st.sort((a,b)=>a.y-b.y);for(const o of st)drawProp(o,o.x-cx,o.y-cy);

@@ -1524,7 +1524,7 @@ function kv(g,v,r1,r2){const a=KSG[g];if(!a)return false;return kPlay(a[(Math.ra
 /* Kenney: Foley, Sci-Fi, Digital, Retro, Casino, UI Audio, Fighter voice, Music Loops (CC0) */
 Object.assign(KSND,{});Object.assign(KSG,{woosh:['woosh0','woosh1','woosh2'],gun:['gun0','gun1'],boom:['boom0','boom1','boom2'],zap:['zap0','zap1']});
 /* Music (owner 2026-12-05): tavern lute in menus, synth track in fights, war horns in survival mode */
-const MUS={menu:'audio/music_menu.mp3',fight:'audio/music_fight.mp3',surv:'audio/music_surv.mp3'},MUSV={menu:.42,fight:.3,surv:.32};
+const MUS={menu:'audio/music_menu.mp3',fight:'audio/music_fight.mp3',surv:'audio/music_surv.mp3'},MUSV={menu:.42,fight:.3,surv:.32};const MUSL={"menu":[0.5768,19.9968],"fight":[3.4591,14.538],"surv":[22.1214,37.5893]};
 const MB={},MBL={};let musSrc=null,musKey='',musG=null;
 function musLoad(k){if(MB[k]||MBL[k]||!A.ctx)return;MBL[k]=1;fetch(MUS[k]).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const p=A.ctx.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(x=>{MB[k]=x;syncMenuMusic()}).catch(()=>{MBL[k]=0})}
 function musStop(fade){if(!musSrc)return;const s=musSrc,g=musG,t=A.ctx.currentTime;musSrc=null;musG=null;musKey='';try{g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+(fade||.4));s.stop(t+(fade||.4)+.05)}catch(_){try{s.stop()}catch(e){}}}
@@ -1536,9 +1536,9 @@ function syncMenuMusic(){
   if(!want){musStop();return}
   const b=MB[want];if(!b){musLoad(want);if(musKey!==want)musStop();return}
   musStop(.6);
-  const d=b.getChannelData(0);let a=0,z=d.length-1;while(a<z&&Math.abs(d[a])<2e-4)a++;while(z>a&&Math.abs(d[z])<2e-4)z--;
-  const s=A.ctx.createBufferSource(),g=A.ctx.createGain();s.buffer=b;s.loop=true;s.loopStart=a/b.sampleRate;s.loopEnd=(z+1)/b.sampleRate;
-  const t=A.ctx.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(MUSV[want],t+.8);s.connect(g);g.connect(A.mg);s.start(0,s.loopStart);musSrc=s;musG=g;musKey=want;
+  const d=b.getChannelData(0);let a=0;while(a<d.length-1&&Math.abs(d[a])<2e-4)a++;const o0=a/b.sampleRate,lp=MUSL[want];
+  const s=A.ctx.createBufferSource(),g=A.ctx.createGain();s.buffer=b;s.loop=true;s.loopStart=o0+lp[0];s.loopEnd=Math.min(b.duration,o0+lp[1]);
+  const t=A.ctx.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(MUSV[want],t+.8);s.connect(g);g.connect(A.mg);s.start(0,o0);musSrc=s;musG=g;musKey=want;
 }
 /* New weapon sounds as files (owner 2026-12-05): pistol, softer explosion, drone machine-gun loop */
 const SFF={pist:'audio/pist.mp3',boom0:'audio/boom.mp3',boom1:'audio/boom.mp3',boom2:'audio/boom.mp3',bigboom0:'audio/bigboom.mp3',bigboom1:'audio/bigboom.mp3',mgloop:'audio/mgloop.mp3'};

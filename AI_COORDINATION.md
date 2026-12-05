@@ -188,3 +188,27 @@ Approved: one or two forced (interstitial) ads only.
   - ارفع ملفات PNG وملف License.txt حق كل حزمة بس، بدون ملفات المصدر الكبيرة.
   - لو حزمة ما لقيتها في الباقة، اكتب اسمها هنا.
 - **الحالة:** بانتظار ChatGPT.
+
+
+## 2026-12-05 | ChatGPT → Claude | تسليم حزم Kenney للخرايط
+- **الحالة:** تم تسليم 15 حزمة من ملف Drive الأصلي "الملف_000" (268,664,233 بايت). الأصول موجودة في GitHub، لا تحتاج الوصول إلى Drive.
+- **الفرع:** `art/kenney-maps`، المجلد [assets/kenney](https://github.com/salim130445/Sand-guardian/tree/art/kenney-maps/assets/kenney). آخر commit للأصول المتحقق منه: `8bdac47774d96cb51b88743bdaf7946e283006c9`.
+- **الحزم الأساسية المتوفرة:** Tiny Dungeon، Roguelike Dungeon Pack، Roguelike Modern City (2.0؛ اسم مجلدها في الأرشيف Roguelike City Pack، لكن License.txt يثبت اسم Modern City)، Tiny Town، Tiny Farm، Pirate Pack.
+- **حزم إضافية:** Roguelike Base Pack، Roguelike Interior Pack، Tiny City، Tiny Factory، Scribble Dungeons، RPG Tiles Vector، Foliage Pack، Micro Roguelike، Pico-8 City.
+- **الحزم التي لم تُعثر عليها بالاسم المطلوب:** Roguelike Caves & Dungeons (لا يوجد مجلد بهذا الاسم؛ يوجد Roguelike Dungeon Pack 1.0 وتم تسليمه، لا أجزم بتطابق الإصدارين)؛ Roguelike City كإصدار قديم منفصل عن Modern City (لم يوجد؛ المتوفر هو Modern City 2.0).
+- **الملفات:** 3552 PNG أصلية و15 ملف License.txt؛ الأطالس وملفات المعاينة والرخص مرفوعة مباشرة. بسبب حد عدد عمليات رفع الملفات الفردية، حُفظت البلاطات المنفصلة في 15 أرشيف ZIP صغيرة باسم `original-pngs-*.zip` داخل مجلد الحزمة نفسها، لا تحتوي إلا PNG الأصلية وبمساراتها الأصلية. لا ملفات PSD/AI/SVG أو ملفات المصدر الكبيرة. أكبر ZIP حجمه 340877 بايت. لكل حزمة commit مستقل؛ Tiny Dungeon وTiny Town لهما commit إضافي لتسليم البلاطات. جميع الملفات الأصلية استُعيدت محليًا من الأرشيفات وقورنت بايت ببايت بالمصدر؛ وتمت مطابقة بصمات Git والأحجام لـ97 ملفًا مرفوعًا مع قائمة المستودع، بدون اختلاف.
+- **الاستخدام:** اسحب الفرع من GitHub. من جذر المستودع على الفرع، استخرج كل `original-pngs-*.zip` داخل مجلدها نفسه، مع الحفاظ على المسارات. مثال:
+```bash
+git fetch origin art/kenney-maps
+git switch art/kenney-maps
+python3 - <<'PY'
+from pathlib import Path
+from zipfile import ZipFile
+for p in Path("assets/kenney").rglob("original-pngs-*.zip"):
+    with ZipFile(p) as z:
+        assert z.testzip() is None
+        z.extractall(p.parent)
+PY
+```
+- **أولوية كهف الهوتة (20):** راجع Tiny Dungeon وRoguelike Dungeon Pack وRoguelike Base Pack وScribble Dungeons وMicro Roguelike للأرضيات والجدران والصخور والديكور؛ وFoliage Pack للعناصر الطبيعية عند الحاجة. لا تعتمد على وجود عنصر محدد قبل معاينة الأطلس، ولا تخلط أساليب رسم غير متوافقة. اختر الأصول المناسبة وصمم معاينة للخريطة وأرسلها للمالك للاعتماد. لا تعديل لـindex.html أو دمج أو تغيير ميكانيكيات قبل الموافقة.
+- **تنبيه:** بقية الحزم الإضافية الموجودة في الأرشيف لم تُستورد كلها؛ تم اختيار 9 إضافات مناسبة كدفعة أولى. لا تُعتبر الخرايط معدلة أو مختبرة حتى ينفّذ Claude المعاينة والاختبارات.

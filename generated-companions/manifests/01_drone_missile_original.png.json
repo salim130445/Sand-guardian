@@ -1,0 +1,18 @@
+{
+  "name": "01_drone_missile_original.png",
+  "size": 3607008,
+  "parts": [
+    {
+      "path": "parts/01_drone_missile_original.png.part000",
+      "sha": "f22b77cf0484eef1755e83c5dcfb6e81fb37d46d"
+    },
+    {
+      "path": "parts/01_drone_missile_original.png.part001",
+      "sha": "d53f326c289e709ece420f37e867112bef03724c"
+    },
+    {
+      "path": "parts/01_drone_missile_original.png.part002",
+      "sha": "31ca294e646569375d7c69a050c0c9838aa3feca"
+    }
+  ]
+}

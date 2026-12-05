@@ -1,0 +1,145 @@
+INSTRUCTIONS FOR CHATGPT — Sand Guardian companion animations
+==============================================================
+
+You are making animation sprite sheets for 14 companions in a 2D mobile survival game.
+The folder "images" has the current design of each companion (01_drone.png ... 14_oryx.png).
+For each companion: use its image as the exact reference, and make ONE sprite sheet following the GENERAL RULES plus that companion's own rows below.
+Make them one at a time, in order, and wait for my "next" before starting the following one.
+Follow every instruction literally. Do not change the designs.
+
+
+GENERAL RULES
+-------------
+Use the attached image as the exact character reference: keep the same design, colors, proportions and art style. Create a game animation sprite sheet for a bright, polished 2D mobile game, top-down three-quarter view (camera looking down at about 45 degrees), clean outlines, soft shading. Layout: a strict grid of square cells, 6 columns, each cell 256x256 pixels, the character centered in every cell at the same size, evenly spaced, no overlap between cells, no text, no labels, no frame numbers, fully transparent background (PNG). Frames must loop smoothly. Rows as described below. Use only the rows listed for each companion (4 or 5 rows).
+
+MANDATORY ANIMATION RULES (apply to every companion, follow them literally):
+1. Movement must look smooth and natural, never stiff, squared or jerky. Flying companions (drone, phoenix, owl, red falcon, bees, genie lamp, cloud) must show a clear hovering motion: gentle up-and-down bob, wings or propellers clearly moving, and a soft shadow on the ground below that stays under them. They will orbit the player in a perfect smooth circle in the game, so draw them banking slightly as if turning along a curve, with no sharp angles.
+2. Every shot must be clearly visible: a bright muzzle flash on the frame it fires, and the projectile drawn large enough to see at small mobile size.
+3. Every hit must show an impact: impact sparks when a bullet hits an enemy, and a small dust puff plus a bullet mark when it hits the ground.
+4. Missiles and bombs must be visible in flight (with a smoke trail) and must end in a clear explosion with a shockwave ring and smoke.
+5. Lasers must leave a burn mark: draw a glowing scorch line on the ground that fades out over 3 frames.
+6. Electricity and any area attack must be telegraphed first: before it fires, draw a clear warning ring showing its exact range on the ground (thin glowing circle that fills up), then the attack itself.
+7. Fire attacks (phoenix) follow the same rules: visible fire projectile or tornado, a clear impact explosion, and a scorched mark left on the ground.
+8. Keep effects bright and readable but not covering the character.
+
+
+1. Drone — reference image 01_drone.png
+-----------------
+Row 1: hovering idle loop, 6 frames, propellers spinning, slight up and down bob, small glowing lights blinking.
+Row 2: machine gun attack, 6 frames, the under-mounted gun firing rapidly with bright orange muzzle flashes and small recoil shakes.
+Row 3: guided missile launch, 6 frames, a small launcher opens and fires a guided missile with a flash and smoke.
+Row 4: effects only, without the drone: 2 frames of a glowing orange bullet tracer, 2 frames of bullet impact sparks with a dust puff and a bullet mark on the ground, 2 frames of the guided missile flying with a smoke trail.
+Row 5: effects only: 6 frames of the missile explosion growing from small to big, with a shockwave ring and smoke, ending in a scorch mark.
+
+
+2. Phoenix — reference image 02_phoenix.png
+---------------------------
+Row 1: flying loop around the player, 6 frames, wings flapping fully up and down, flaming tail feathers trailing.
+Row 2: fire tornado cast, 6 frames, wings spread wide, head thrown back, flames gathering in front of her chest.
+Row 3: fire form dive, 6 frames, her whole body turns into living flame, wings folded back, diving downward like a fireball.
+Row 4: effects only: 6 frames of a swirling fire tornado (tall, spinning, orange and yellow).
+Row 5: effects only: 3 frames of a fiery impact explosion with a shockwave ring, then 3 frames of a scorched burning mark on the ground fading out.
+
+
+3. Robot — reference image 03_robot.png
+-----------------
+Row 1: walking or hovering loop, 6 frames, heavy menacing movement, eye visor glowing red.
+Row 2: laser attack, 6 frames, the chest or eye cannon charging with red light, then firing a thick red laser beam that sweeps diagonally.
+Row 3: electric attack, 6 frames, arms raised, blue electric arcs crackling around the body.
+Row 4: effects only: 3 frames of a straight red laser beam segment (horizontal, seamless so it can be stretched), then 3 frames of the glowing scorch line it leaves on the ground, fading out.
+Row 5: effects only: 3 frames of a blue warning ring on the ground filling up to show the electric range, then 3 frames of a jagged blue electric bolt with sparks.
+
+
+4. Cloud — reference image 04_cloud.png
+-----------------
+Row 1: floating idle loop, 6 frames, gentle puffing and squishing, slightly cute face blinking.
+Row 2: healing, 6 frames, the cloud glows soft green and sprinkles sparkling green drops downward.
+Row 3: lightning strike, 6 frames, the cloud darkens, frowns, and shoots a bolt downward.
+Row 4: effects only: 3 frames of a soft round damage aura ring pulsing (light blue, semi-transparent), then 3 frames of a small lightning bolt hitting the ground with a flash.
+
+
+5. Turtle — reference image 05_turtle.png
+-------------------
+Row 1: walking loop, 6 frames, legs stepping, head bobbing.
+Row 2: shield up, 6 frames, she pulls into her shell and a glowing blue hexagon shield bubble forms around her.
+Row 3: shield break push, 6 frames, the shield bubble cracks and bursts outward in a shockwave.
+Row 4: effects only: 3 frames of the blue shield bubble shimmering, then 3 frames of the bubble shattering into glowing fragments.
+
+
+6. Masked Bees — reference image 06_bees.png
+----------------------------
+Row 1: swarm flying loop, 6 frames, a small group of 3 to 5 bees wearing little face masks, wings buzzing fast, buzzing around in a loose cluster.
+Row 2: sting attack, 6 frames, one bee breaks out of the swarm, aims its stinger forward and dashes.
+Row 3: return and heal, 6 frames, bees fly back carrying tiny glowing green hearts.
+Row 4: effects only: 3 frames of a small yellow sting impact star, then 3 frames of a small green heart floating up and fading.
+
+
+7. Gazelle — reference image 07_gazelle.png
+------------------
+Row 1: running loop, 6 frames, fast elegant gallop, legs fully extended then gathered.
+Row 2: leap, 6 frames, jumps high over the ground in an arc.
+Row 3: pick up and carry, 6 frames, lowers its head to grab a gold coin and runs off with it in its mouth.
+Row 4: effects only: 6 frames of a small sand dust trail puff behind running feet.
+
+
+8. Night Owl — reference image 08_owl.png
+---------------------------
+Row 1: flying loop, 6 frames, silent wing flaps, big glowing eyes.
+Row 2: freeze screech, 6 frames, she stops in the air, opens her beak wide and screeches, eyes glowing icy blue.
+Row 3: perched idle, 6 frames, sitting, head turning left and right, blinking.
+Row 4: effects only: 6 frames of an icy blue sound wave ring expanding outward and fading, with small frost sparkles.
+
+
+9. Sand Whirl — reference image 09_whirl.png
+----------------------
+Row 1: spinning loop, 6 frames, a small sand whirlwind turning, sand grains swirling, a cute fierce face with glowing yellow eyes.
+Row 2: pull attack, 6 frames, it grows bigger and spins faster, sucking sand and debris inward.
+Row 3: shrink back, 6 frames, returns to its small size.
+Row 4: effects only: 6 frames of a wide swirling sand vortex ring on the ground, spiraling inward.
+
+
+10. Scorpion — reference image 10_scorp.png
+--------------------
+Row 1: walking loop, 6 frames, legs scuttling, tail swaying.
+Row 2: planting a mine, 6 frames, tail curls down and plants a glowing green poison egg in the ground.
+Row 3: sting attack, 6 frames, tail strikes forward fast.
+Row 4: effects only: 2 frames of a small glowing green poison mine pulsing, then 4 frames of a green poison explosion leaving a bubbling toxic puddle.
+
+
+11. Red Falcon — reference image 11_rfalcon.png
+---------------------------
+Row 1: gliding loop, 6 frames, wings spread, feathers rippling, sharp eyes.
+Row 2: marking, 6 frames, it screeches and points with its gaze, eyes glowing red.
+Row 3: dive attack, 6 frames, wings fold back and it dives with talons forward.
+Row 4: effects only: 3 frames of a red target mark (a rotating red crosshair circle), then 3 frames of a claw slash impact.
+
+
+12. Genie Lamp — reference image 12_genie.png
+----------------------------------
+Row 1: floating idle loop, 6 frames, a golden magic lamp hovering, soft smoke curling from the spout.
+Row 2: wish summon, 6 frames, the lamp shakes, a big swirl of purple and blue magic smoke bursts out of the spout and forms a glowing star.
+Row 3: the three wishes, 6 frames, frames 1-2: a glowing green heart, frames 3-4: a pile of gold coins, frames 5-6: a glowing purple orb ready to explode.
+Row 4: effects only: 6 frames of a big purple magic explosion ring with sparkles.
+
+
+13. Camel — reference image 13_camel.png
+------------------------
+Row 1: walking loop, 6 frames, calm proud stride, decorated with a colorful Omani saddle and bags.
+Row 2: collecting, 6 frames, coins fly into his saddle bags and the bags bulge and sparkle.
+Row 3: happy idle, 6 frames, chewing, blinking, tail flicking.
+Row 4: effects only: 6 frames of a shower of gold coins bursting upward and falling.
+
+
+14. Arabian Oryx — reference image 14_oryx.png
+-------------------------------
+Row 1: walking loop, 6 frames, graceful white oryx with long straight horns.
+Row 2: charge, 6 frames, lowers her head, horns forward, and dashes fast with dust behind.
+Row 3: knockback hit, 6 frames, horns strike and toss forward, then she recovers.
+Row 4: effects only: 3 frames of a speed dash streak, then 3 frames of an impact burst with small stars for dizziness.
+
+
+
+IF SOMETHING IS WRONG
+---------------------
+- If frames have different sizes or overlap: redo it, every frame the same size, centered in its own 256x256 cell, strict 6-column grid, transparent background.
+- If the design changed: keep the exact same design as the reference image.

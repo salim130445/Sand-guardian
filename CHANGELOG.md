@@ -234,3 +234,9 @@
 - Field bomb blast upgraded (owner-approved after test build): ChatGPT tank-shell flame explosion art (fbomb, 5 frames) at 1.5x radius plus 4 satellite blasts, scorch, stronger shake; kill radius 380; new layered explosion sound (bigboom0/1).
 - Shop artwork from PR #13 wired into the game: 4 chests, 3 keys, ticket, coin, gem, 3 section icons, and the offer background behind the VIP carousel. Chest opening animation unchanged.
 - Batch 1 (task #15): reduced-effects option; enemy shots drawn above player effects with a dark ring; loss reason on the end screen and in the voice; evolution partner shown under each weapon card with an arrow (and read by the screen reader); progress backup code in settings; ads and purchases are player-initiated only (VIP text fixed).
+
+
+## 2026-12-05 — تسليم أصول Kenney للخرايط (فرع art/kenney-maps)
+- استيراد 15 حزمة CC0 من أرشيف المالك: 3552 صورة PNG أصلية و15 رخصة، دون ملفات المصدر الكبيرة. الأطالس والمعاينات والرخص مباشرة، والبلاطات الفردية داخل 15 ZIP صغيرة في مجلداتها.
+- تحقق من تطابق بصمات Git والأحجام لـ97 ملفًا مرفوعًا، ومطابقة محتوى ZIP مع PNG الأصلية بايت ببايت. راجع AI_COORDINATION.md على main لخطوات الاستخراج والحزم غير الموجودة.
+- لم يتغير index.html أو أي نظام للعبة؛ معاينة كهف الهوتة واختبارها واعتماد المالك من مسؤولية Claude قبل الدمج.

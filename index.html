@@ -4715,13 +4715,17 @@ const PZB=18;
 function plazaZ(tx,ty){const a=((tx%PZB)+PZB)%PZB,b=((ty%PZB)+PZB)%PZB,rv=a<4,rh=b<4;if(rv||rh)return rv&&rh?'X':rv?'V':'H';if(a===4||a===PZB-1||b===4||b===PZB-1)return 'S';if(a>=7&&a<=14&&b>=7&&b<=14)return(a===7||a===14||b===7||b===14)?'E':'G';return 'P'}
 const PZT={X:'rc_asph',V:'rc_asph',H:'rc_asph',S:'rc_walk',P:'rc_walkT',E:'rc_walkL',G:'rc_grass'};
 function plazaOver(cx,cy,tx0,tx1,ty0,ty1){const ts=MAP.tg.ts,B=PZB*ts;ctx.fillStyle='#f4f1e6';
+  /* centre dashes: phase fixed to the world, so they stay put when you walk */
   for(let bx=Math.floor(cx/B)-1;bx<=Math.floor((cx+W)/B)+1;bx++){const x=bx*B-cx;
-    for(let y=Math.floor(cy/24)*24;y<cy+H;y+=48){const yy=((y%B)+B)%B;if(yy<4*ts+6||yy>B-18)continue;ctx.fillRect(Math.round(x+2*ts-3),Math.round(y-cy),6,24)}}
+    for(let y=Math.floor(cy/48)*48-48;y<cy+H+48;y+=48){const yy=((y%B)+B)%B;if(yy<4*ts+44||yy>B-60)continue;ctx.fillRect(Math.round(x+2*ts-3),Math.round(y-cy),6,24)}}
   for(let by=Math.floor(cy/B)-1;by<=Math.floor((cy+H)/B)+1;by++){const y=by*B-cy;
-    for(let x=Math.floor(cx/24)*24;x<cx+W;x+=48){const xx=((x%B)+B)%B;if(xx<4*ts+6||xx>B-18)continue;ctx.fillRect(Math.round(x-cx),Math.round(y+2*ts-3),24,6)}}
-  /* zebra crossings next to each junction */
-  ctx.fillStyle='rgba(244,241,230,.92)';for(let bx=Math.floor(cx/B)-1;bx<=Math.floor((cx+W)/B)+1;bx++)for(let by=Math.floor(cy/B)-1;by<=Math.floor((cy+H)/B)+1;by++){const x=bx*B-cx,y=by*B-cy;
-    for(let i=0;i<6;i++){ctx.fillRect(Math.round(x+8+i*30),Math.round(y+4*ts+6),16,30);ctx.fillRect(Math.round(x+4*ts+6),Math.round(y+8+i*30),30,16)}}}
+    for(let x=Math.floor(cx/48)*48-48;x<cx+W+48;x+=48){const xx=((x%B)+B)%B;if(xx<4*ts+44||xx>B-60)continue;ctx.fillRect(Math.round(x-cx),Math.round(y+2*ts-3),24,6)}}
+  /* zebra crossings on all four sides of every junction */
+  ctx.fillStyle='rgba(244,241,230,.92)';const rw=4*ts,n=6,sw=rw/n;
+  for(let bx=Math.floor(cx/B)-1;bx<=Math.floor((cx+W)/B)+1;bx++)for(let by=Math.floor(cy/B)-1;by<=Math.floor((cy+H)/B)+1;by++){const x=bx*B-cx,y=by*B-cy;
+    for(let i=0;i<n;i++){const o=Math.round(i*sw+sw*.22),w=Math.round(sw*.56);
+      ctx.fillRect(x+o,Math.round(y+rw+6),w,30);ctx.fillRect(x+o,Math.round(y-36),w,30);
+      ctx.fillRect(Math.round(x+rw+6),y+o,30,w);ctx.fillRect(Math.round(x-36),y+o,30,w)}}}
 function plazaFix(o){const ts=MAP.tg.ts,B=PZB*ts,z=plazaZ(Math.floor(o.x/ts),Math.floor(o.y/ts));
   if(z==='V'){const bx=Math.floor(o.x/B)*B,lane=hash(o.x,o.y,61)<.5?0:1;o.x=bx+(lane?3.3:.7)*ts;o.lane=lane}
   else if(z==='H'){const by=Math.floor(o.y/B)*B,lane=hash(o.x,o.y,62)<.5?0:1;o.y=by+(lane?3.6:1.4)*ts;o.lane=lane}}

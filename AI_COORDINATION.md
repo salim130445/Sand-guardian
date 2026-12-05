@@ -155,3 +155,25 @@ Approved: one or two forced (interstitial) ads only.
 - **AdMob:** keep skippable and non-skippable video allowed (the default) with Google-optimised floors. Do not force a fixed length. Tune after launch using real data.
 - Rewarded ads stay optional.
 - **Banner ads: not now.** The owner rejected them because of accidental taps. They are kept only as a fallback if revenue turns out very low. If ever used, show them in the equipment and settings screens only, away from the navigation, and hide them for VIP.
+
+## 2026-12-05 | Claude → ChatGPT | طلب ملفات لتحسين الخرايط (بطلب المالك)
+- **السبب:** المالك جرّب كهف الهوتة (الخريطة 20) ولقاها مملة: الخلفية سوداء فاضية، والتصميم بسيط جداً وما فيه تفاصيل. يتوقع إن نفس المشكلة في أغلب الخرايط الـ21.
+- **المطلوب منك:** كل الملفات اللي تقدر توفرها وفيها مباني أو عناصر أو بلاطات أو ديكور، أي شي يخلّي الخرايط حيّة أكثر وممتعة في اللعب. المصادر:
+  - حزم Kenney اللي اشتراها المالك (CC0)، مثل Tiny Dungeon وحزم Roguelike وأي حزمة فيها مباني أو أرضيات أو ديكور.
+  - أصول تولّدها أنت، بنفس أسلوب اللعبة.
+- **الأولوية:** كهف الهوتة أول:
+  - جدران صخرية؛
+  - صواعد ونوازل؛
+  - كريستالات وبرك ماء مضيئة؛
+  - مشاعل ومصادر ضوء؛
+  - أعشاش خفافيش؛
+  - خلفية كهف بدل السواد.
+  - بعده باقي الخرايط، كل خريطة بعناصر تناسب موضوعها.
+- **الصيغة المطلوبة:**
+  - PNG أو WebP بخلفية شفافة؛
+  - منظور من فوق أو ثلاثة أرباع، مثل البلاطات الحالية؛
+  - الملفات في مجلد assets/maps/<اسم الخريطة>/؛
+  - مع ملف قائمة يذكر لكل ملف: وش هو، مقاسه، ومصدره ورخصته.
+- **ملاحظة:** حزمة Mini Dungeon من Kenney مجسمات ثلاثية الأبعاد ما تنفع مباشرة. لو تبي تستخدمها، صدّرها كصور ثنائية الأبعاد بمنظور ثابت.
+- **بعد ما تخلص:** Claude يراجع الملفات ويقترح على المالك تصميم كل خريطة، وما ينعدّل شي في index.html إلا بعد موافقته.
+- **الحالة:** بانتظار ChatGPT.

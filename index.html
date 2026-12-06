@@ -4269,14 +4269,23 @@ function islandArt(k,lock){const id=k+skSet('world')+(lock?'L':'');if(ISL[id])re
 function bird(x,y,s,ph,col){const f=Math.sin(ph);ctx.save();ctx.translate(x,y);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=2.2*s;
   ctx.beginPath();ctx.moveTo(-14*s,-f*9*s);ctx.quadraticCurveTo(-7*s,-3*s-f*5*s,0,0);ctx.quadraticCurveTo(7*s,-3*s-f*5*s,14*s,-f*9*s);ctx.stroke();ctx.beginPath();ctx.ellipse(0,1*s,3.2*s,1.8*s,0,0,TAU);ctx.fill();ctx.restore()}
 let mapT=0;const HMOTES=Array.from({length:18},(_,i)=>({x:Math.random(),y:Math.random(),s:.4+Math.random(),p:Math.random()*6}));
+/* Menu covers: the map's own monsters walk on the island; painted maps show their picture as a framed card. */
+const COVI={};function covImg(k){let im=COVI[k];if(!im){im=COVI[k]=new Image();im.decoding='async';im.src='img/'+MAPS[k].wimg+'.webp'}return im.complete&&im.naturalWidth?im:null}
+function covMon(k,ox,oy,sc,pts){const M=MAPS[k],ts=[...new Set(M.em?M.em.base.concat(Object.values(M.em.add||{})):['scorp','lizard','cobra'])].slice(0,pts.length),m0=MAP;MAP=M;try{ts.forEach((t,i)=>{if(!ET[t])return;const key=monSkin({type:t});if(!key||!MONN.CFG[key])return;const G=MONN.CFG[key],fr=MONN.bake(key),B=G.b,fi=Math.floor((((mapT+i*.37)*.55/G.per)%1+1)%1*MONN.NW)%MONN.NW,p=pts[i],z=p[2]*sc*(G.img?G.sc:ET[t].top?.69:G.sc||1),x=ox+p[0]*sc,y=oy+p[1]*sc;
+    ctx.fillStyle='rgba(30,16,8,.26)';ctx.beginPath();ctx.ellipse(x,y,15*p[2]*sc,4.5*p[2]*sc,0,0,TAU);ctx.fill();ctx.save();ctx.translate(x,y);if(i%2)ctx.scale(-1,1);ctx.drawImage(fr.w[fi],B[0]*z,B[1]*z,B[2]*z,B[3]*z);ctx.restore()})}finally{MAP=m0}}
 function drawMapArt(cvs,dt){try{return drawMapArt0(cvs,dt)}catch(e){diagLog('mapArt: '+e.message);ctx=mctx;return false}}
 function drawMapArt0(cvs,dt){mapT+=dt;const w=cvs.clientWidth,h=cvs.clientHeight;if(!w||!h)return;const HD=LITE?1:Math.min(DPR,w*h>250000?1.25:1.6);if(cvs.width!==Math.round(w*HD)||cvs.height!==Math.round(h*HD)){cvs.width=Math.round(w*HD);cvs.height=Math.round(h*HD)}
   let c=PCX.get(cvs);if(!c){c=cvs.getContext('2d',CX2());PCX.set(cvs,c)}ctx=c;ctx.setTransform(HD,0,0,HD,0,0);ctx.clearRect(0,0,w,h);
   const k=homeView||mapId(),u=!!P.unl[k],cx=w/2,cy=h*.5,D=ISLP[k]||{props:[]};
   {const R=Math.min(w,h)*.62,rg=ctx.createRadialGradient(cx,cy,10,cx,cy,R);rg.addColorStop(0,'rgba(255,255,235,'+(u?.32:.12)+')');rg.addColorStop(1,'rgba(255,255,235,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,w,h)}
+  if(MAPS[k]&&MAPS[k].wimg){const im=covImg(k);if(!im){ctx=mctx;return false}if(LITE)mapT=0;const sc=Math.min(w/640,h/540),bob=Math.sin(mapT*1.1)*4*sc,W2=540,H2=360,rp=(x,y,ww,hh,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+ww,y,x+ww,y+hh,r);ctx.arcTo(x+ww,y+hh,x,y+hh,r);ctx.arcTo(x,y+hh,x,y,r);ctx.arcTo(x,y,x+ww,y,r);ctx.closePath()};
+    ctx.save();ctx.translate(cx,cy+bob-10*sc);ctx.scale(sc,sc);ctx.rotate(-.035);ctx.fillStyle='rgba(40,20,10,.32)';rp(-W2/2+6,-H2/2+18,W2+8,H2+8,26);ctx.fill();ctx.fillStyle='#2b160c';rp(-W2/2-12,-H2/2-12,W2+24,H2+24,28);ctx.fill();ctx.fillStyle='#ffe9b8';rp(-W2/2-6,-H2/2-6,W2+12,H2+12,23);ctx.fill();
+    ctx.save();rp(-W2/2,-H2/2,W2,H2,18);ctx.clip();ctx.drawImage(im,-W2/2,-H2/2,W2,H2);if(!u){ctx.fillStyle='rgba(28,22,40,.74)';ctx.fillRect(-W2/2,-H2/2,W2,H2)}ctx.restore();ctx.restore();
+    if(u)covMon(k,cx,cy+bob,sc,[[-120,170,2.5],[0,196,2.8],[122,172,2.5]]);ctx=mctx;return}
   const art=islandArt(k,!u);if(!art){ctx=mctx;return false}if(LITE){mapT=0}
   const sc=Math.min(w/640,h/540),bob=Math.sin(mapT*1.1)*4*sc,ox=cx-320*sc,oy=cy-268*sc+bob;
   ctx.drawImage(art,ox,oy,640*sc,560*sc);
+  if(u){try{covMon(k,ox,oy,sc,[[236,302,2.3],[330,326,2.6],[424,300,2.3]])}catch(_){}}
   if(u){ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);
     if(k==='coast'&&ISP.coast){ctx.save();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(640,0);for(const [x,y] of ISP.coast)ctx.lineTo(x,y);ctx.closePath();ctx.clip();
       for(let i=0;i<26;i++){const x=(i*61+mapT*(8+i%3*4))%640,y=100+((i*37)%110),a=.25+.35*Math.sin(mapT*2.4+i);ctx.strokeStyle='rgba(255,255,255,'+a+')';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-8,y);ctx.quadraticCurveTo(x,y-3,x+8,y);ctx.stroke()}

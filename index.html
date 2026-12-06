@@ -214,6 +214,27 @@
 </style>
 <style>.sban h2 .sbic{width:1.35em;height:1.35em;vertical-align:-.3em;margin-inline-end:.3em;object-fit:contain}.sban.vban{background-size:100% 100%!important}</style><style>.pc .ppair{top:66px!important;bottom:auto;inset-inline-start:auto!important;inset-inline-end:6px;width:34px!important;height:34px!important;overflow:visible;clip-path:none!important;border-radius:50%}.pc .ppair>svg:first-child{width:20px!important;height:20px!important}.pc .ppair .parr{position:absolute;width:20px;height:20px;top:-20px;inset-inline-end:7px;transform:rotate(-20deg)}</style><style>
 /* SG Profile Studio: scoped, responsive portrait art and cosmetic ownership */
+
+.sg-premium .sg-fx,.sg-premium .sg-subject{transform-box:fill-box;transform-origin:center}
+.sg-theme-sun .sg-fx{animation:sgSolar 2.4s ease-in-out infinite}
+.sg-theme-storm .sg-fx{animation:sgThunder 2.8s linear infinite}
+.sg-theme-pearl .sg-fx{animation:sgTide 3.6s ease-in-out infinite}
+.sg-theme-dragon .sg-fx{animation:sgDragon 2.6s ease-in-out infinite}
+.sg-theme-royal .sg-fx{animation:sgSolar 3.3s ease-in-out infinite}
+.sg-theme-galaxy .sg-fx{animation:sgNebula 9s linear infinite}
+.sg-theme-galaxy .sg-orbit{animation-direction:reverse}
+.sg-theme-pearl .sg-orbit{animation-duration:12s}
+.sg-theme-storm .sg-orbit{animation-duration:4s}
+.sg-theme-dragon .sg-orbit{animation-duration:5s;animation-direction:reverse}
+.sg-premium .sg-subject{animation:sgFloat 4s ease-in-out infinite}
+@keyframes sgSolar{0%,100%{opacity:.55;transform:scale(.93)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes sgThunder{0%,17%,24%,66%,100%{opacity:.35}19%,23%,70%,74%{opacity:1}71%,73%{opacity:.45}}
+@keyframes sgTide{0%,100%{transform:translateY(8px);opacity:.45}50%{transform:translateY(-9px);opacity:1}}
+@keyframes sgDragon{0%,100%{transform:scaleX(.84);opacity:.55}50%{transform:scaleX(1.06);opacity:1}}
+@keyframes sgNebula{to{transform:rotate(360deg)}}
+@keyframes sgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.sg-premium .sg-fx,.sg-premium .sg-subject{animation:none!important}}
+
 #featM .fbox.sg-profile-box{background:#101b29;color:#f4f0e8;border:1px solid #607086;box-shadow:0 18px 60px #030913a6;border-radius:24px;width:min(560px,100%);padding:18px 14px;box-sizing:border-box}
 #featM .sg-profile-box #ftT{color:#f6eddd;text-shadow:none;text-align:start;margin:0 0 14px;padding-inline-end:44px}
 .sg-profile{font-family:Tajawal,system-ui,sans-serif;display:grid;gap:13px;text-align:start;color:#f4f0e8;min-width:0}
@@ -4004,7 +4025,7 @@ let lastXP=null;
 function xpCard(){if(!lastXP)return'';const L=accLv();return rtileX('<span class="xpt">XP</span>','+'+lastXP.g,lastXP.up?'مستوى '+L.l+'!':'خبرة','مستوى حسابك '+L.l+'، '+L.x+' من '+L.need+' XP للمستوى الجاي'+(lastXP.gm?'. أخذت '+lastXP.gm+' جوهرة على المستوى الجديد':''),'rxp',.4)+(lastXP.gm?rtileX(svg('gem'),'+'+lastXP.gm,'جواهر','مكافأة المستوى الجديد','rg',.5):'')}
 function accXP(v){const a=accLv().l;P.ax+=Math.max(0,Math.round(v));const b=accLv().l;const gm=20*Math.max(0,b-Math.max(a,9));lastXP={g:Math.round(v),up:b-a,gm};if(b>a){P.gems+=gm;for(let l=a+1;l<=b;l++){if(l%10===0)P.keys.g++;else if(l%5===0)P.keys.s++}setTimeout(()=>{toast('مستوى الحساب '+b+'!'+(gm?' +'+gm+' جوهرة':''));say('ارتفع مستوى حسابك إلى '+b+(gm?' وأخذت '+gm+' جوهرة':'. الجواهر تبدأ من المستوى العاشر'),true)},1200)}saveP()}
 const PROFILE_CATALOG=[["om01","oman","حارس مسقط","Muscat Guardian","kumma","#176e69","#d99b6d","#f5f0da","#d8b66e",0],["om02","oman","شيخ الجبل","Mountain Elder","mussar","#6d5149","#b97d55","#f4eee0","#c58e49",0],["om03","oman","بنت عُمان","Daughter of Oman","omani","#71334c","#cb8f68","#792448","#f1b95c",0],["om04","oman","صقر عُمان","Omani Falcon","falcon","#31574b","#d9b27b","#d8c29d","#e9b857",0],["gf01","gulf","فارس الخليج","Gulf Knight","ghutra","#253c59","#c58b59","#faf0dc","#d3a35b",0],["gf02","gulf","أمير الصحراء","Desert Prince","shemagh","#773d40","#aa724f","#f6e9d2","#d66b67",0],["gf03","gulf","لؤلؤة الخليج","Gulf Pearl","hijab","#224f6d","#b97955","#203643","#8bc9cc",0],["gf04","gulf","نوخذة البحر","Sea Captain","captain","#155a73","#a66b4c","#d7e8e2","#eeb65b",0],["gf05","gulf","المها العربية","Arabian Oryx","oryx","#766049","#e9e0c6","#e8dfc6","#d4b67c",0],["wo01","world","رحّالة الأطلس","Atlas Explorer","traveler","#566a38","#985f40","#e5c797","#b4d26e",0],["wo02","world","فارس الشرق","Eastern Knight","samurai","#7a414b","#d8a582","#36445b","#e6a866",0],["wo03","world","مستكشفة النجوم","Star Explorer","space","#364c82","#b57e62","#dee7ef","#78d4ef",0],["wo04","world","حارسة الغابة","Forest Guardian","braids","#296052","#6c4032","#629174","#e3b76b",0],["wo05","world","فارس الشمال","Northern Knight","knight","#456783","#edc3a1","#a6bbce","#d6e8f1",0],["wo06","world","رحّالة الأندلس","Andalusian Traveler","hood","#6c485a","#d7a17b","#7c2d52","#e0aa67",0],["wo07","world","مبتكرة المستقبل","Future Inventor","tech","#254d72","#a96c50","#39435c","#57d5cf",0],["pr01","premium","صقر الشمس","Solar Falcon","sun","#45221d","#f5d18c","#b56d25","#ffce60",450],["pr02","premium","ملك العواصف","Storm Sovereign","storm","#202b50","#b3ddff","#5264b1","#8fcbff",650],["pr03","premium","لؤلؤة الأعماق","Abyssal Pearl","pearl","#123b48","#c0f5e6","#296b80","#73f4e5",550],["pr04","premium","تنين الكسوف","Eclipse Dragon","dragon","#38203f","#cba2fd","#6a3a9c","#f4a0ff",900],["pr05","premium","حارس الرمال الملكي","Royal Sand Guardian","royal","#3e2b25","#f4c881","#a76b38","#ffd77b",750],["pr06","premium","شبح المجرّة","Galaxy Phantom","galaxy","#201b40","#c4dcff","#5d408f","#c6b0ff",850]];
-const PROFILE_BY_ID=Object.fromEntries(PROFILE_CATALOG.map(a=>[a[0],a]));
+const PROFILE_BY_ID=Object.assign(Object.create(null),Object.fromEntries(PROFILE_CATALOG.map(a=>[a[0],a])));
 const PROFILE_LEGACY=Array.from({length:18},(_,i)=>'av'+String(i+1).padStart(2,'0'));
 P.pf.owned=Array.isArray(P.pf.owned)?[...new Set(P.pf.owned.filter(id=>PROFILE_BY_ID[id]&&PROFILE_BY_ID[id][9]))]:[];
 if(!PROFILE_LEGACY.includes(P.pf.av)&&!profileOwn(PROFILE_BY_ID[P.pf.av]))P.pf.av='om01';
@@ -4078,7 +4099,7 @@ function profilePortrait(a){
  extra=Array.from({length:8},(_,i)=>circle(10+i*15,15+(i%4)*12,1.5+i%2,accent)).join('');break;
  }
  const orbit=cost?`<g class="sg-orbit" fill="none" stroke="${accent}"><circle cx="64" cy="64" r="59" stroke-width="2" stroke-dasharray="26 14 5 14"/><circle cx="64" cy="64" r="54" stroke-width=".8" stroke-dasharray="4 9"/><circle cx="64" cy="5" r="3.5" fill="${accent}"/><circle cx="64" cy="123" r="2.8" fill="${accent}"/></g><g class="sg-sparks" fill="#fff4cf">${[[-1,15,28],[1,106,22],[2,15,96],[3,110,102]].map(([i,x,y])=>`<path d="M${x} ${y-5}l1.7 3.3 3.3 1.7-3.3 1.7-1.7 3.3-1.7-3.3-3.3-1.7 3.3-1.7Z" style="animation-delay:${i*.4}s"/>`).join('')}</g>`:'';
- return `<span class="sg-portrait${cost?' sg-premium':''}" style="--sg-a:${accent};--sg-b:${bg}"><svg viewBox="0 0 128 128" aria-hidden="true" focusable="false"><defs><radialGradient id="${g}" cx="50%" cy="30%" r="90%"><stop stop-color="${bg}"/><stop offset="1" stop-color="#101923"/></radialGradient><linearGradient id="${h}" x2="0" y2="1"><stop stop-color="#ffffff22"/><stop offset="1" stop-color="#00000044"/></linearGradient></defs><rect width="128" height="128" rx="12" fill="url(#${g})"/><circle cx="64" cy="58" r="43" fill="none" stroke="${accent}" stroke-width=".8" opacity=".4"/><path d="M0 106L64 17L128 106M0 120L64 31L128 120" stroke="${accent}" stroke-width=".8" opacity=".18" fill="none"/>${extra}${art}${front}<rect width="128" height="128" rx="12" fill="url(#${h})" pointer-events="none"/>${orbit}</svg></span>`;
+ return `<span class="sg-portrait${cost?' sg-premium sg-theme-'+kind:''}" style="--sg-a:${accent};--sg-b:${bg}"><svg viewBox="0 0 128 128" aria-hidden="true" focusable="false"><defs><radialGradient id="${g}" cx="50%" cy="30%" r="90%"><stop stop-color="${bg}"/><stop offset="1" stop-color="#101923"/></radialGradient><linearGradient id="${h}" x2="0" y2="1"><stop stop-color="#ffffff22"/><stop offset="1" stop-color="#00000044"/></linearGradient></defs><rect width="128" height="128" rx="12" fill="url(#${g})"/><circle cx="64" cy="58" r="43" fill="none" stroke="${accent}" stroke-width=".8" opacity=".4"/><path d="M0 106L64 17L128 106M0 120L64 31L128 120" stroke="${accent}" stroke-width=".8" opacity=".18" fill="none"/><g class="sg-fx">${extra}</g><g class="sg-subject">${art}${front}</g><rect width="128" height="128" rx="12" fill="url(#${h})" pointer-events="none"/>${orbit}</svg></span>`;
 }
 function avSvg(n){const a=PROFILE_BY_ID[n];return a?profilePortrait(a):`<img src="${PROFILE_LEGACY.includes(n)?n:'av01'}.svg" alt="" draggable="false">`}
 function profileGallery(){

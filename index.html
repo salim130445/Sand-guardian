@@ -261,11 +261,7 @@
 .sg-statrow small{font-size:12px;color:#c5d3db}
 .sg-sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .sg-profile h3{margin:0 0 3px;color:#f9f1df;font-size:19px;text-shadow:none}
-.sg-balance{display:flex;align-items:center;gap:4px;background:#183d3d;color:#c1f2d5;border:1px solid #4f8a79;border-radius:20px;padding:5px 9px;font-weight:800;white-space:nowrap}
-.sg-balance svg,.sg-price svg{width:16px;height:16px;vertical-align:middle}
-.sg-tabs{display:flex;flex-wrap:wrap;gap:6px}
-.sg-tabs button{border:1px solid #536777;color:#d2dce3;background:#1c2a38;border-radius:20px;padding:7px 11px;font-size:12px;font-weight:700}
-.sg-tabs button[aria-pressed=true]{background:#d9c18b;color:#202c35;border-color:#e9d5a2}
+.sg-price svg{width:16px;height:16px;vertical-align:middle}
 .sg-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:9px}
 .sg-card{display:grid;gap:4px;align-content:start;min-width:0;background:#1a2939;border:1px solid #4a5c70;border-radius:13px;padding:5px;color:#f6f0e6;text-align:center}
 .sg-cardart{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:9px;background:#293a48}
@@ -294,7 +290,7 @@
 #prof{background:linear-gradient(145deg,#213c48,#182833);border-color:#b69d68;box-shadow:0 3px 9px #0004}
 #prof .pav{border-color:#d5be88;background:#203849}
 #cfM .sg-portrait{width:104px;height:104px;border-radius:12px}
-@media(max-width:360px){.sg-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sg-head{grid-template-columns:76px minmax(0,1fr)}.sg-hero-avatar{width:76px}.sg-hero{padding:11px}.sg-tabs button{padding:7px 8px}}
+@media(max-width:360px){.sg-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sg-head{grid-template-columns:76px minmax(0,1fr)}.sg-hero-avatar{width:76px}.sg-hero{padding:11px}}
 @media(prefers-reduced-motion:reduce){.sg-premium .sg-orbit,.sg-premium .sg-sparks path,.sg-premium::after{animation:none!important}.sg-premium::after{display:none}}
 </style>
 <style>
@@ -4056,10 +4052,10 @@ function xpCard(){if(!lastXP)return'';const L=accLv();return rtileX('<span class
 function accXP(v){const a=accLv().l;P.ax+=Math.max(0,Math.round(v));const b=accLv().l;const gm=20*Math.max(0,b-Math.max(a,9));lastXP={g:Math.round(v),up:b-a,gm};if(b>a){P.gems+=gm;for(let l=a+1;l<=b;l++){if(l%10===0)P.keys.g++;else if(l%5===0)P.keys.s++}setTimeout(()=>{toast('مستوى الحساب '+b+'!'+(gm?' +'+gm+' جوهرة':''));say('ارتفع مستوى حسابك إلى '+b+(gm?' وأخذت '+gm+' جوهرة':'. الجواهر تبدأ من المستوى العاشر'),true)},1200)}saveP()}
 const PROFILE_CATALOG=[["om01","oman","حارس عُمان","Omani Guardian","kumma","#176e69","#d99b6d","#f5f0da","#d8b66e",0],["om02","oman","شيخ الجبل","Mountain Elder","mussar","#6d5149","#b97d55","#f4eee0","#c58e49",0],["om03","oman","بنت عُمان","Daughter of Oman","omani","#71334c","#cb8f68","#792448","#f1b95c",0],["om04","oman","صقر عُمان","Omani Falcon","falcon","#31574b","#d9b27b","#d8c29d","#e9b857",0],["gf01","gulf","فارس الخليج","Gulf Knight","ghutra","#253c59","#c58b59","#faf0dc","#d3a35b",0],["gf02","gulf","أمير الصحراء","Desert Prince","shemagh","#773d40","#aa724f","#f6e9d2","#d66b67",0],["gf03","gulf","لؤلؤة الخليج","Gulf Pearl","hijab","#224f6d","#b97955","#203643","#8bc9cc",0],["gf04","gulf","رحّالة الصحراء","Desert Wanderer","captain","#155a73","#a66b4c","#d7e8e2","#eeb65b",0],["gf05","gulf","أسد الرمال","Sand Lion","oryx","#766049","#e9e0c6","#e8dfc6","#d4b67c",0],["wo01","world","رحّالة الأطلس","Atlas Explorer","traveler","#566a38","#985f40","#e5c797","#b4d26e",0],["wo02","world","فارس الشرق","Eastern Knight","samurai","#7a414b","#d8a582","#36445b","#e6a866",0],["wo03","world","حارس المستقبل","Future Guardian","space","#364c82","#b57e62","#dee7ef","#78d4ef",0],["wo04","world","حارس الجليد","Ice Guardian","braids","#296052","#6c4032","#629174","#e3b76b",0],["wo05","world","فارس البرق","Lightning Knight","knight","#456783","#edc3a1","#a6bbce","#d6e8f1",0],["wo06","world","حارس الذهب","Golden Guardian","hood","#6c485a","#d7a17b","#7c2d52","#e0aa67",0],["wo07","world","محارب الظلال","Shadow Warrior","tech","#254d72","#a96c50","#39435c","#57d5cf",0],["pr01","premium","صقر الشمس","Solar Falcon","sun","#45221d","#f5d18c","#b56d25","#ffce60",450],["pr02","premium","ملك العواصف","Storm Sovereign","storm","#202b50","#b3ddff","#5264b1","#8fcbff",650],["pr03","premium","ملك الجليد","Ice King","pearl","#123b48","#c0f5e6","#296b80","#73f4e5",550],["pr04","premium","تنين الكسوف","Eclipse Dragon","dragon","#38203f","#cba2fd","#6a3a9c","#f4a0ff",900],["pr05","premium","حارس الرمال الملكي","Royal Sand Guardian","royal","#3e2b25","#f4c881","#a76b38","#ffd77b",750],["pr06","premium","بوابة المجرة","Galaxy Portal","galaxy","#201b40","#c4dcff","#5d408f","#c6b0ff",850]];
 const PROFILE_BY_ID=Object.assign(Object.create(null),Object.fromEntries(PROFILE_CATALOG.map(a=>[a[0],a])));
-const PROFILE_LEGACY=Array.from({length:18},(_,i)=>'av'+String(i+1).padStart(2,'0'));
+
 P.pf.owned=Array.isArray(P.pf.owned)?[...new Set(P.pf.owned.filter(id=>PROFILE_BY_ID[id]&&PROFILE_BY_ID[id][9]))]:[];
-if(!PROFILE_LEGACY.includes(P.pf.av)&&!profileOwn(PROFILE_BY_ID[P.pf.av]))P.pf.av='om01';
-let profileFilter='all',profileArtSeq=0;
+if(!profileOwn(PROFILE_BY_ID[P.pf.av]))P.pf.av='om01';
+let profileArtSeq=0;
 function profileT(ar,en){return LANG==='en'?en:ar}
 function profileName(a){return profileT(a[2],a[3])}
 function profileOwn(a){return !!a&&(!a[9]||P.pf.owned.includes(a[0]))}
@@ -4071,25 +4067,23 @@ function profilePortrait(a){
  const fx=paid?'<i class="sg-art-orbit"></i><i class="sg-art-shine"></i><i class="sg-art-spark"></i>':'';
  return `<span class="sg-portrait sg-painted${paid?' sg-premium sg-theme-'+kind:''}" style="--sg-a:${accent};--sg-art:url('${url}');--sg-size:${1648/z*100}% ${928/z*100}%;--sg-pos:${x/(1648-z)*100}% ${y/(928-z)*100}%"><span class="sg-painted-image"></span><span class="sg-art-frame"></span>${fx}</span>`;
 }
-function avSvg(n){const a=PROFILE_BY_ID[n];return a?profilePortrait(a):`<img src="${PROFILE_LEGACY.includes(n)?n:'av01'}.svg" alt="" draggable="false">`}
+function avSvg(n){return profilePortrait(PROFILE_BY_ID[n]||PROFILE_BY_ID.om01)}
 function profileGallery(){
- const root=$('sgProfileGallery');if(!root)return;const note=$('sgLegacyCredit');if(note)note.hidden=profileFilter!=='legacy';
- const list=profileFilter==='legacy'?PROFILE_LEGACY.map((id,i)=>[id,'legacy','صورة '+(i+1),'Avatar '+(i+1),'','','','','',0]):PROFILE_CATALOG.filter(a=>profileFilter==='all'||(profileFilter==='owned'&&profileOwn(a)));
+ const root=$('sgProfileGallery');if(!root)return;
+ const list=PROFILE_CATALOG;
  root.innerHTML=list.map(a=>{const selected=P.pf.av===a[0],owned=profileOwn(a),label=profileName(a),price=a[9];return `<button type="button" class="sg-card${price?' sg-paid':''}" data-sg-avatar="${a[0]}" aria-label="${profileEsc(label)} · ${selected?profileT('مستخدمة','Equipped'):owned?profileT('متاحة','Available'):price+' '+profileT('جوهرة','gems')}" aria-pressed="${selected}"><span class="sg-cardart">${avSvg(a[0])}${!owned?'<span class="sg-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>':''}</span><b>${label}</b><small class="${selected?'sg-on':!owned?'sg-price':''}">${selected?profileT('✓ مستخدمة','✓ Equipped'):owned?(price?profileT('مملوكة','Owned'):profileT('مجانية','Free')):svg('gem')+price}</small></button>`}).join('');
- const balance=document.querySelector('.sg-balance');if(balance)balance.innerHTML=svg('gem')+fmtN(P.gems);const count=$('sgProfileCount');if(count)count.textContent=profileT('الصور المميزة المملوكة: ','Premium owned: ')+P.pf.owned.length+' / '+PROFILE_CATALOG.filter(a=>a[9]).length;
- for(const t of document.querySelectorAll('[data-sg-filter]'))t.setAttribute('aria-pressed',String(t.dataset.sgFilter===profileFilter));
+ const count=$('sgProfileCount');if(count)count.textContent=profileT('الصور المميزة المملوكة: ','Premium owned: ')+P.pf.owned.length+' / '+PROFILE_CATALOG.filter(a=>a[9]).length;
 }
 function profileEquip(id){
- const a=PROFILE_BY_ID[id];if(!PROFILE_LEGACY.includes(id)&&!profileOwn(a))return;
+ const a=PROFILE_BY_ID[id];if(!profileOwn(a))return;
  P.pf.av=id;saveP();coinsUI();
  const v=$('pfAv');if(v)v.innerHTML=avSvg(id);
  profileGallery();toast(profileT('تم اختيار الصورة','Avatar equipped'));
 }
 function profileClick(e){
- const t=e.target.closest('[data-sg-filter]');if(t){if(!['all','owned','legacy'].includes(t.dataset.sgFilter))return true;profileFilter=t.dataset.sgFilter;profileGallery();return true}
  const b=e.target.closest('[data-sg-avatar]');if(!b)return false;
  const id=b.dataset.sgAvatar,a=PROFILE_BY_ID[id];
- if(PROFILE_LEGACY.includes(id)||profileOwn(a)){profileEquip(id);return true}
+ if(profileOwn(a)){profileEquip(id);return true}
  if(!a||!a[9])return true;
  if(P.gems<a[9]){toast(profileT('جواهرك لا تكفي لفتح هذه الصورة','Not enough gems to unlock this avatar'));return true}
  askBuy(profileName(a),avSvg(id),a[9],'g',()=>{if(profileOwn(a)||P.gems<a[9])return;P.gems-=a[9];P.pf.owned.push(id);profileEquip(id)});
@@ -4103,8 +4097,7 @@ $('prof').onclick=()=>openFeat('prof');
 $('gems').onclick=()=>{goScr('cht');setTimeout(()=>{const g=$('gemban');g.scrollIntoView({behavior:'smooth',block:'start'})},60)};
 function profUI(B){
  const L=accLv(),vip=vipOn(),tr=profileT;
- const tabs=[['all','كل الصور','All avatars'],['owned','مجموعتي','My collection'],['legacy','الصور السابقة','Classic avatars']];
- B.innerHTML=`<section class="sg-profile" data-notr><div class="sg-hero"><div class="sg-eyebrow">${tr('هوية الحارس','GUARDIAN IDENTITY')} <span>${vip?'VIP':tr('لاعب','PLAYER')}</span></div><div class="sg-head"><span class="sg-hero-avatar" id="pfAv">${avSvg(P.pf.av)}</span><div class="sg-name"><label for="pfIn">${tr('اسم العرض','Display name')}</label><input id="pfIn" maxlength="14" value="${profileEsc(P.pf.n)}" autocomplete="off" spellcheck="false"><button type="button" id="pfSv">${tr('حفظ الاسم','Save name')}</button></div></div><div class="sg-level"><b>${tr('المستوى','Level')} ${L.l}</b><small>${L.x} / ${L.need} XP</small></div><div class="sg-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${L.need}" aria-valuenow="${L.x}"><i style="width:${L.x/L.need*100}%"></i></div><small class="sg-muted">${L.need-L.x} XP · ${tr('للمستوى التالي','to next level')}</small></div><div class="sg-statrow"><div><b>${P.st.runs||0}</b><small>${tr('مباراة','Matches')}</small></div><div><b>${P.st.wins||0}</b><small>${tr('فوز','Wins')}</small></div><div><b>${P.st.kills||0}</b><small>${tr('إقصاء','Eliminations')}</small></div></div><div class="sg-sectionhead"><div><h3>${tr('استوديو الصور','Avatar studio')}</h3><small id="sgProfileCount"></small></div><span class="sg-balance">${svg('gem')}${fmtN(P.gems)}</span></div><div class="sg-tabs" role="group" aria-label="${tr('فئات الصور','Avatar categories')}">${tabs.map(([id,ar,en])=>`<button type="button" data-sg-filter="${id}" aria-pressed="${profileFilter===id}">${tr(ar,en)}</button>`).join('')}</div><div class="sg-gallery" id="sgProfileGallery" role="group" aria-label="${tr('الصور','Avatars')}"></div><p class="sg-note">${tr('الصور المميزة تجميلية فقط. افتحها بالجواهر مرة واحدة واحتفظ بها.','Premium avatars are cosmetic. Unlock once with gems and keep them.')}</p><div class="sg-actions"><button type="button" id="pfSt">${tr('الإحصائيات الكاملة','Full statistics')}</button>${vip?`<span class="sg-vip">VIP · ${Math.max(0,Math.ceil((P.vip.until-Date.now())/864e5))} ${tr('يوم','days')}</span>`:`<button type="button" id="pfVipGo">VIP · ${tr('اكتشف المزايا','Explore benefits')}</button>`}</div><p class="sg-note" id="sgLegacyCredit" ${profileFilter==='legacy'?'':'hidden'}>Legacy: DiceBear — Avataaars, Bottts, Pixel Art, Thumbs.</p></section>`;
+ B.innerHTML=`<section class="sg-profile" data-notr><div class="sg-hero"><div class="sg-eyebrow">${tr('هوية الحارس','GUARDIAN IDENTITY')} <span>${vip?'VIP':tr('لاعب','PLAYER')}</span></div><div class="sg-head"><span class="sg-hero-avatar" id="pfAv">${avSvg(P.pf.av)}</span><div class="sg-name"><label for="pfIn">${tr('اسم العرض','Display name')}</label><input id="pfIn" maxlength="14" value="${profileEsc(P.pf.n)}" autocomplete="off" spellcheck="false"><button type="button" id="pfSv">${tr('حفظ الاسم','Save name')}</button></div></div><div class="sg-level"><b>${tr('المستوى','Level')} ${L.l}</b><small>${L.x} / ${L.need} XP</small></div><div class="sg-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${L.need}" aria-valuenow="${L.x}"><i style="width:${L.x/L.need*100}%"></i></div><small class="sg-muted">${L.need-L.x} XP · ${tr('للمستوى التالي','to next level')}</small></div><div class="sg-statrow"><div><b>${P.st.runs||0}</b><small>${tr('مباراة','Matches')}</small></div><div><b>${P.st.wins||0}</b><small>${tr('فوز','Wins')}</small></div><div><b>${P.st.kills||0}</b><small>${tr('إقصاء','Eliminations')}</small></div></div><div class="sg-sectionhead"><div><h3>${tr('استوديو الصور','Avatar studio')}</h3><small id="sgProfileCount"></small></div></div><div class="sg-gallery" id="sgProfileGallery" role="group" aria-label="${tr('الصور','Avatars')}"></div><p class="sg-note">${tr('الصور المميزة تجميلية فقط. افتحها بالجواهر مرة واحدة واحتفظ بها.','Premium avatars are cosmetic. Unlock once with gems and keep them.')}</p><div class="sg-actions"><button type="button" id="pfSt">${tr('الإحصائيات الكاملة','Full statistics')}</button>${vip?`<span class="sg-vip">VIP · ${Math.max(0,Math.ceil((P.vip.until-Date.now())/864e5))} ${tr('يوم','days')}</span>`:`<button type="button" id="pfVipGo">VIP · ${tr('اكتشف المزايا','Explore benefits')}</button>`}</div></section>`;
  profileGallery();
 }
 /* gems shop */

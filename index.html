@@ -256,6 +256,15 @@
 .sg-progress{height:7px;background:#0b1823;border-radius:20px;overflow:hidden}
 .sg-progress i{height:100%;display:block;background:linear-gradient(90deg,#4eb8a2,#e5c880);border-radius:20px}
 .sg-statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.sg-stats h3{margin:4px 0 -4px;color:#e9d5a2;font-size:15px}.sg-stats .st-lv{display:flex;justify-content:space-between;align-items:baseline}.sg-stats .st-lv b{font:400 24px/1 Lalezar,Tajawal,sans-serif;color:#fff6dc}.sg-stats .st-lv small{color:#b9c6cf;font-size:12px}
+.st-bar{display:block;height:8px;border-radius:6px;background:#0f1a24;overflow:hidden}.st-bar i{display:block;height:100%;border-radius:6px}
+.sg-statrow.st-4{grid-template-columns:repeat(3,minmax(0,1fr))}.sg-stats .sg-statrow b{font:400 22px/1.1 Lalezar,Tajawal,sans-serif;color:#fff6dc}.sg-stats .sg-statrow small{color:#b9c6cf;font-size:11.5px}
+.st-maps{display:grid;gap:8px;padding:12px;background:#1b2b3b;border:1px solid #3a4c5c;border-radius:13px}.st-mapsum{display:flex;justify-content:space-between;color:#b9c6cf;font-size:13px}.st-mapsum b{color:#fff6dc;font-size:15px;margin-inline-start:4px}
+.st-sec{background:#182431;border:1px solid #33475a;border-radius:13px;overflow:hidden}.st-sec summary{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;font-weight:800;color:#f4f0e8;cursor:pointer;list-style:none}.st-sec summary::-webkit-details-marker{display:none}.st-sec summary b{background:#2b3f52;color:#e9d5a2;border-radius:20px;padding:2px 10px;font-size:13px}
+.st-sec ul{list-style:none;margin:0;padding:0 8px 8px;display:grid;gap:6px}.st-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 10px;background:#1f2f40;border-radius:10px;font-size:14px}.st-row .st-bar{grid-column:1/-1;height:6px}
+.st-num{color:#8fa3b3;font:400 15px/1 Lalezar,Tajawal,sans-serif;text-align:center}.st-name{font-weight:700;color:#f4f0e8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st-chip{font-size:12px;font-weight:800;color:#e0b860;white-space:nowrap}
+.st-won .st-chip{color:#8fe0b0}.st-lock{opacity:.6}.st-lock .st-chip{color:#8fa3b3}.sg-actions.st-back{grid-template-columns:1fr}
+
 .sg-statrow div{display:grid;text-align:center;gap:2px;padding:10px 3px;background:#1b2b3b;border:1px solid #3a4c5c;border-radius:13px}
 .sg-statrow b{font-size:20px;color:#f0d59d;overflow-wrap:anywhere}
 .sg-statrow small{font-size:12px;color:#c5d3db}
@@ -4000,7 +4009,7 @@ function sideUI(){dmDay();const misR=MIS.some((m,i)=>!P.dm.got[i]&&P.dm[m.k]>=m.
 for(const e of document.querySelectorAll('.qi[data-x]'))e.innerHTML=e.dataset.x==='pat'?(sprSvg('world','tower')||svg('shieldI'))+'<i class="qcoin">'+svg('coin')+'</i>':FIC[e.dataset.x];
 let featK=null,patTm=0;
 function openFeat(k){featK=k;audioInit();kPlay('open',.4);featUI();$('featM').hidden=false;$('featM').scrollTop=0;$('ftX').focus({preventScroll:true})}
-function featUI(){const k=featK,B=$('ftB'),T=$('ftT');{const fb=document.querySelector('#featM .fbox');fb.classList.toggle('casino',k==='whl');fb.classList.toggle('dark',k==='surv');fb.classList.toggle('logm',k==='log');fb.classList.toggle('sg-profile-box',k==='prof')}dmDay();clearInterval(patTm);
+function featUI(){const k=featK,B=$('ftB'),T=$('ftT');{const fb=document.querySelector('#featM .fbox');fb.classList.toggle('casino',k==='whl');fb.classList.toggle('dark',k==='surv');fb.classList.toggle('logm',k==='log');fb.classList.toggle('sg-profile-box',k==='prof'||k==='stats')}dmDay();clearInterval(patTm);
   if(k==='mis'){T.textContent='مهام اليوم';const all=P.dm.got.filter((x,i)=>x&&i<9).length===MIS.length;
     B.innerHTML='<p class="fsub">تتجدد كل يوم. خلّص الأربع وتاخذ صندوق خشب زيادة.</p><div class="mis">'+MIS.map((m,i)=>{const v=Math.min(m.g,P.dm[m.k]),ok=v>=m.g,got=P.dm.got[i];
       return`<div class="mi"><span class="mic">${svg(m.ic)}</span><div><b>${m.n}</b><small>\u2066${v} / ${m.g}\u2069</small><div class="bar"><i style="width:${v/m.g*100}%"></i></div></div><button class="fbtn${got?' done':''}" data-m="${i}" ${ok&&!got?'':'disabled'} aria-label="${m.n}، ${got?'استلمتها':ok?'استلم '+m.r+' عملة':v+' من '+m.g}">${got?'تم':svg('coin')+m.r}</button></div>`}).join('')+
@@ -4312,7 +4321,17 @@ function fltUI(B){const so=[['level','حسب المستوى'],['rarity','حسب 
   <div class="fgrp"><h3>الصنف</h3><div class="fopts"><button class="fo" data-fsl="" aria-pressed="${!bagFilter}">الكل</button>${SLOTS.map(sl=>`<button class="fo" data-fsl="${sl.id}" aria-pressed="${bagFilter===sl.id}">${svg(badgeIc(sl.id))}${sl.n}</button>`).join('')}</div></div>
   <div class="fgrp"><h3>الندرة</h3><div class="fopts"><button class="fo" data-fr="" aria-pressed="${rarFilter===null}">الكل</button>${RAR.map((r,i)=>`<button class="fo" data-fr="${i}" aria-pressed="${rarFilter===i}"><i style="background:${r.c}"></i>${r.n}</button>`).join('')}</div></div>
   <p class="fsub">تطلع ${P.inv.filter(i=>!new Set(Object.values(P.eq)).has(i.u)&&(!bagFilter||i.s===bagFilter)&&(rarFilter===null||i.r===rarFilter)).length} قطعة</p><button class="fbtn fbig" id="fltOk">تم</button>`}
-function statsUI(B){const L=accLv();B.innerHTML=`<ul class="pfs"><li>مستوى الحساب<b>${L.l} (${L.x}/${L.need})</b></li><li>المباريات<b>${P.st.runs}</b></li><li>مرات الفوز<b>${P.st.wins||0}</b></li><li>الأعداء اللي طيّحتهم<b>${P.st.kills}</b></li><li>القطع اللي عندك<b>${P.inv.length}</b></li>${MKEYS.map(k=>`<li>${MAPS[k].n}<b>${P.unl[k]?(P.best[k]>LW?'فزت':'أبعد جولة '+(P.best[k]||0)):'مقفلة'}</b></li>`).join('')}</ul><button class="fbtn fbig" id="stBack">رجوع للملف</button>`}
+function statsUI(B){const L=accLv(),tr=profileT,runs=P.st.runs||0,wins=P.st.wins||0,kills=P.st.kills||0,rate=runs?Math.round(wins/runs*100):0,avg=runs?Math.round(kills/runs):0;
+  const rows=MKEYS.map((k,i)=>{const u=!!P.unl[k],b=P.best[k]||0,won=u&&b>LW,d=(P.bestD&&P.bestD[k])||0;return{k,i,u,b,won,d,n:MAPS[k].n}}),W=rows.filter(r=>r.won),G=rows.filter(r=>r.u&&!r.won),K=rows.filter(r=>!r.u),un=W.length+G.length;
+  const tile=(v,l)=>`<div><b>${v}</b><small>${l}</small></div>`,bar=(p,c)=>`<span class="st-bar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,p))}%;background:${c}"></i></span>`;
+  const row=r=>`<li class="st-row${r.won?' st-won':r.u?'':' st-lock'}"><span class="st-num">${AR_NUM(r.i+1)}</span><span class="st-name">${r.n}</span><span class="st-chip">${r.won?tr('فزت','Won')+(r.d?' · '+DIFF[r.d-1].n:''):r.u?tr('الجولة ','Wave ')+r.b+' / '+LW:tr('مقفلة','Locked')}</span>${r.u&&!r.won?bar(r.b/LW*100,'#e0b860'):''}</li>`;
+  const sec=(t,n,list,open)=>list.length?`<details class="st-sec"${open?' open':''}><summary><span>${t}</span><b>${n}</b></summary><ul>${list.map(row).join('')}</ul></details>`:'';
+  B.innerHTML=`<section class="sg-profile sg-stats" data-notr>
+  <div class="sg-hero"><div class="sg-eyebrow">${tr('ملخص الحساب','ACCOUNT SUMMARY')}</div><div class="st-lv"><b>${tr('المستوى ','Level ')}${L.l}</b><small>${L.x} / ${L.need} XP</small></div>${bar(L.x/L.need*100,'linear-gradient(90deg,#6fbfa6,#e3cf8a)')}</div>
+  <h3>${tr('القتال','Combat')}</h3><div class="sg-statrow st-4">${tile(runs,tr('مباراة','Matches'))}${tile(wins,tr('فوز','Wins'))}${tile(rate+'%',tr('نسبة الفوز','Win rate'))}${tile(fmtN(kills),tr('إقصاء','Eliminations'))}${tile(avg,tr('إقصاء لكل مباراة','Per match'))}${tile(P.inv.length,tr('قطعة معدات','Gear items'))}</div>
+  <h3>${tr('الخرايط','Maps')}</h3><div class="st-maps"><div class="st-mapsum"><span>${tr('مفتوحة','Unlocked')} <b>${un} / ${rows.length}</b></span><span>${tr('فزت فيها','Won')} <b>${W.length}</b></span></div>${bar(un/rows.length*100,'#6fbfa6')}</div>
+  ${sec(tr('قيد اللعب','In progress'),G.length,G,true)}${sec(tr('فزت فيها','Won'),W.length,W,!G.length)}${sec(tr('مقفلة','Locked'),K.length,K,false)}
+  <div class="sg-actions st-back"><button type="button" id="stBack">${tr('رجوع للملف','Back to profile')}</button></div></section>`}
 function featClick2(e){const t=e.target;
   const fs=t.closest('[data-fs]');if(fs){sortBy=fs.dataset.fs;featUI();eqAnim=true;menuUI();return true}
   const fl=t.closest('[data-fsl]');if(fl){bagFilter=fl.dataset.fsl||null;featUI();eqAnim=true;menuUI();return true}

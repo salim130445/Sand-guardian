@@ -1706,7 +1706,7 @@ const SVW=40;
 const LWr=()=>S&&S.surv?SVW:LW;
 const isBW=()=>S&&S.surv?S.wave%10===0:S.wave===LW;
 const miniW=()=>S&&S.surv?S.wave%5===0&&S.wave%10!==0:(S.wave===3||S.wave===6||S.wave===9);
-const KG=w=>Math.round((S&&S.surv?Math.round(12+w*0.9):KILL[w])*(typeof MAP!=='undefined'&&MAP&&MAP.hd&&!S.demo?2.5:1));
+const KG=w=>window.ZOOT?1e9:Math.round((S&&S.surv?Math.round(12+w*0.9):KILL[w])*(typeof MAP!=='undefined'&&MAP&&MAP.hd&&!S.demo?2.5:1));
 const MIX0=[[],['scorp','scorp','scorp','scorp','lizard','cobra'],['scorp','scorp','lizard','lizard','cobra'],['scorp','lizard','beetle','cobra','cobra'],['scorp','lizard','beetle','dust','cobra','cobra'],['lizard','lizard','beetle','scorp','cobra','cobra'],['beetle','dust','lizard','scorp','cobra','cobra','cobra'],['dust','beetle','lizard','lizard','scorp','cobra','cobra','cobra'],['scorp','lizard','cobra','beetle']];
 const KILL=[0,40,50,60,70,80,90,100,110,120];
 const MIXF=w=>{const E=MAP.em;if(!E)return MIX0[Math.min(w,7)]||MIX0[1];const a=E.base.slice();for(const k in E.add)if(w>=+k)a.push(E.add[k],E.add[k]);if(w>=5)a.push(E.base[0]);return a};
@@ -2314,14 +2314,14 @@ function bake(k){if(F[k])return F[k];const G=CFG[k],B=G.b,o={w:[],ww:[],a:[],aw:
 return {bake,CFG,NW,NA,ND}})();
 const TSK={hawk:'bird',ghost:'ghostP',ghostG:'ghostG',ghostR:'ghostR',rbB:'robB',rbG:'robG',rbY:'robY',rbR:'robR',dust:'devil',crab:'crab',shell:'crabA',splitter:'split',scorpling:'split'},
 MSK={shadow:{scorp:'imp'},wadi:{scorp:'cactus'},mount:{scorp:'rock'},nizwa:{scorp:'sand'},empty:{scorp:'sand'},safari:{scorp:'sand',lizard:'sprout'},coast:{lizard:'slimeB'},city:{scorp:'gob'},oldq:{scorp:'gob',lizard:'bat'},towers:{scorp:'gob',beetle:'rock'},forest:{scorp:'shroom',lizard:'slime'},lake:{scorp:'slimeB',lizard:'slime'},farm:{scorp:'sprout',lizard:'shroom'},factory:{scorp:'robB',lizard:'robG',beetle:'robY'},robo:{scorp:'robB',lizard:'robG',beetle:'robY'},base:{scorp:'robB',lizard:'robG',beetle:'robY'},crypt:{scorp:'skull',lizard:'bat',beetle:'knight'},cave:{scorp:'bat',lizard:'slime',beetle:'rock'},sketch:{scorp:'ink',lizard:'inkF',beetle:'inkB'},realm:{scorp:'knight',lizard:'slimeB',beetle:'shroom'}};
-function monNew(e){const T=ET[e.type],sn=T.sp||e.type;if(T.boss||T.n)return false;let k=null;if(T.top)k=T.spd>80?'zombf':'zomb';else if(MAP.hd){const ms=MSK[MAP.key]||{},q=ms[e.type]||TSK[e.type];k=q?'c_'+q:sn==='scorp'?'scorp':sn==='beetle'?'beetle':e.type==='cobra'?'cobra':e.type==='lizard'?'lizard':null}if(!k)return false;
+function monNew(e){const T=ET[e.type],sn=T.sp||e.type;if(T.boss||T.n)return false;let k=null;if(T.top)k=T.spd>80?'zombf':'zomb';else if(MAP.hd){const ms=MSK[MAP.key]||{},q=ms[e.type]||TSK[e.type];k=q?'c_'+q:sn==='scorp'?'scorp':sn==='beetle'?'beetle':e.type==='cobra'?'cobra':e.type==='lizard'?'lizard':null}if(e.sk&&!T.top)k=e.sk;if(!k)return false;
   const G=MONN.CFG[k],fr=MONN.bake(k),B=G.b,zs=T.top?(T.spd>80?40:43)/62:0,sc=T.top?zs:e.r/13*G.sc,dirR=Math.cos(e.ang||0)>0;let im,iw=null;
   if(e.dieT!==undefined)im=fr.d[Math.min(MONN.ND-1,Math.floor(e.dieT/.34*MONN.ND))];
   else{const near=!S.demo&&k!=='cobra'&&Math.hypot(S.p.x-e.x,S.p.y-e.y)<e.r+34;if(near){const i=Math.floor(((S.time*1.5+(e.ph||0)*.13)%1+1)%1*MONN.NA)%MONN.NA;im=fr.a[i];iw=fr.aw[i]}else{const sp=k==='zombf'?1.7:1,i=Math.floor((((e.ph||0)*sp/G.per)%1+1)%1*MONN.NW)%MONN.NW;im=fr.w[i];iw=fr.ww[i]}}
   if((e.elite||T.gl)&&e.dieT===undefined){ctx.save();ctx.globalAlpha*=.5+.2*Math.sin(S.time*5);const g=ctx.createRadialGradient(0,0,2,0,0,e.r*1.7);g.addColorStop(0,e.elite?'#ff4a2a':T.gl);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,e.r*1.7,0,TAU);ctx.fill();ctx.restore()}
   ctx.save();ctx.translate(0,e.r*.55);if(!dirR)ctx.scale(-1,1);ctx.drawImage(im,B[0]*sc,B[1]*sc,B[2]*sc,B[3]*sc);if(e.fl>0&&iw){ctx.globalAlpha*=.85;ctx.drawImage(iw,B[0]*sc,B[1]*sc,B[2]*sc,B[3]*sc)}ctx.restore();return true}
 /* Horde director (Survivor-style patterns): trickle + horde, pincer, wall, ring, rush, elite with chest. Maps with hd:1 only. */
-function hdTick(dt){const w=S.wave,p=S.p,C=60+w*14,R=Math.hypot(W,H)/2+40,rg=MAP.rg||['scorp','lizard'],base=rg[0],fast=rg[1];
+function hdTick(dt){if(window.ZOOT){zooTick(dt);return}const w=S.wave,p=S.p,C=60+w*14,R=Math.hypot(W,H)/2+40,rg=MAP.rg||['scorp','lizard'],base=rg[0],fast=rg[1];
   if(S.hdT===undefined){S.hdT=7;S.hdN=0;S.hdEl=40}
   S.spawnT-=dt;const iv=Math.max(.28,.62-w*.03)/DF().sp;while(S.spawnT<=0){S.spawnT+=iv;if(S.en.length<C){const m=MIXF(w),a=rnd()*TAU;for(let j=0;j<2;j++)spawnPack(m[(rnd()*m.length)|0],a+(rnd()-.5)*.5)}}
   S.hdT-=dt;if(S.hdT<=0&&S.en.length<C+25){S.hdT=Math.max(6,10-w*.35);const pats=w<2?['horde','pincer']:w<4?['horde','pincer','wall','ring']:['horde','rush','wall','pincer','ring'],k=pats[S.hdN++%pats.length],a0=rnd()*TAU;
@@ -3774,6 +3774,11 @@ function menuUI(){if(typeof homeDirty!=='undefined')homeDirty=true;coinsUI();slo
 
 /* ---------- v22: home map carousel ---------- */
 const MKEYS=Object.keys(MAPS);for(const k in MAPS){MAPS[k].hd=1;MAPS[k].key=k}
+/* Monster test mode (only when the page sets window.ZOOB): one open-world map, every monster skin, player cannot die. */
+if(window.ZOOB)setTimeout(()=>{const b=document.createElement('button');b.textContent='تجربة الوحوش';b.style.cssText='position:fixed;top:496px;left:8px;z-index:99999;padding:10px 14px;border-radius:12px;border:0;background:#d9902f;color:#1b1410;font:700 15px system-ui,sans-serif';
+  b.onclick=()=>{window.ZOOT=1;audioInit();wipe('تجربة الوحوش','كل الأنواع · ما تموت',()=>{P.map='realm';MAP=MAPS.realm;cache=new Map();sandPat=null;start()})};document.body.appendChild(b);setInterval(()=>{b.hidden=!!(S&&S.mode==='play'&&!S.demo)},400)},1200);
+function zooTick(dt){const p=S.p;p.hp=p.max;S.zT=(S.zT||0)-dt;if(S.zT>0||S.en.length>=70)return;S.zT=.3;if(!S.zK)S.zK=Object.keys(MONN.CFG).filter(k=>k.indexOf('zomb')<0);
+  const ts=['scorp','lizard','beetle','crab','hawk','ghost','dust','charger','bomber','zomb','zomF','scorp','lizard'],t=ts[(rnd()*ts.length)|0],a=rnd()*TAU,R=Math.hypot(W,H)/2+30,e=spawnAt(t,p.x+Math.cos(a)*R,p.y+Math.sin(a)*R);if(!ET[t].top){S.zN=(S.zN||0)+1;e.sk=S.zK[S.zN%S.zK.length]}}
 let homeView=null;
 const MREW={desert:[[3,'coins',100],[6,'wood'],[11,'silver']],wadi:[[3,'coins',180],[6,'wood'],[11,'silver']],coast:[[3,'coins',260],[6,'wood'],[11,'silver']],mount:[[3,'coins',340],[6,'wood'],[11,'gold']],empty:[[3,'coins',420],[6,'silver'],[11,'gold']],nizwa:[[3,'coins',500],[6,'silver'],[11,'gold']]};MREW.shadow=MREW.desert;
 for(const k in (P.best||{}))if(P.best[k]===9&&!P.bmig){P.best[k]=11}P.bmig=1;if(!P.diff)P.diff=0;P.bestD=P.bestD||{};for(const k in P.best)if(P.best[k]>LW&&!P.bestD[k])P.bestD[k]=1;

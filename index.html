@@ -296,6 +296,36 @@
 #cfM .sg-portrait{width:104px;height:104px;border-radius:12px}
 @media(max-width:360px){.sg-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sg-head{grid-template-columns:76px minmax(0,1fr)}.sg-hero-avatar{width:76px}.sg-hero{padding:11px}.sg-tabs button{padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){.sg-premium .sg-orbit,.sg-premium .sg-sparks path,.sg-premium::after{animation:none!important}.sg-premium::after{display:none}}
+</style>
+<style>
+/* Generated portrait atlas crops: never display UI labels from the source artwork. */
+.sg-painted{background:#17151c;isolation:isolate;position:relative}
+.sg-painted-image{position:absolute;inset:0;background-image:var(--sg-art);background-size:var(--sg-size);background-position:var(--sg-pos);background-repeat:no-repeat;border-radius:inherit}
+.sg-art-frame{position:absolute;inset:0;border:1px solid #d8ad65;border-radius:inherit;box-shadow:inset 0 0 0 1px #4d3118,inset 0 0 8px #0006;pointer-events:none;z-index:2}
+.sg-premium .sg-art-frame{border:2px solid var(--sg-a);box-shadow:inset 0 0 7px var(--sg-a),0 0 9px var(--sg-a);animation:sgFramePulse 2.8s ease-in-out infinite}
+.sg-painted.sg-premium::after{display:none}
+.sg-art-orbit{position:absolute;inset:3%;border:1px dashed var(--sg-a);border-radius:50%;opacity:.5;animation:sgArtSpin 9s linear infinite;pointer-events:none}
+.sg-art-shine{position:absolute;inset:-35%;background:linear-gradient(110deg,transparent 45%,#fff5 50%,transparent 55%);transform:translateX(-95%);mix-blend-mode:screen;animation:sgArtSweep 4.5s ease-in-out infinite;pointer-events:none}
+.sg-art-spark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 20%,#fff 0 1px,transparent 4px),radial-gradient(circle at 85% 12%,var(--sg-a) 0 2px,transparent 6px),radial-gradient(circle at 84% 85%,#fff 0 1px,transparent 5px);animation:sgArtTwinkle 2.6s ease-in-out infinite}
+.sg-theme-storm .sg-art-orbit{animation-duration:3.8s}
+.sg-theme-dragon .sg-art-orbit{animation-direction:reverse;animation-duration:5s}
+.sg-theme-galaxy .sg-art-orbit{animation-direction:reverse;animation-duration:12s}
+.sg-theme-pearl .sg-art-shine{animation-duration:6.5s}
+.sg-theme-sun .sg-art-spark{animation-duration:1.7s}
+.sg-theme-royal .sg-art-frame{border-color:#ffe3a0;animation-duration:3.7s}
+@keyframes sgFramePulse{0%,100%{opacity:.7}50%{opacity:1;box-shadow:inset 0 0 12px var(--sg-a),0 0 12px var(--sg-a)}}
+@keyframes sgArtSpin{to{transform:rotate(360deg)}}
+@keyframes sgArtSweep{0%,35%{transform:translateX(-95%)}75%,100%{transform:translateX(95%)}}
+@keyframes sgArtTwinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+#featM .fbox.sg-profile-box{background:radial-gradient(ellipse at 50% 0%,#3b2c24,#13131d 60%);border:1px solid #b38a49;box-shadow:0 0 20px #c28a2633,0 18px 60px #030913a6}
+.sg-hero{background:radial-gradient(ellipse at 10% 0%,#60452e,#23232c 75%);border-color:#9d7749}
+.sg-hero-avatar{border:3px solid #e8bd70;box-shadow:0 0 12px #d9a95155;border-radius:50%}
+.sg-statrow div,.sg-card{background:#25232d;border-color:#7b5e3b}
+.sg-card.sg-paid{background:linear-gradient(145deg,#3e2d2c,#201e28);border-color:#c39858}
+.sg-card[aria-pressed=true]{border-color:#ffdc94;box-shadow:0 0 0 2px #d3a557,0 0 9px #c69a51}
+.sg-gallery{grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}
+.sg-cardart{border-radius:10px}
+@media(prefers-reduced-motion:reduce){.sg-art-frame,.sg-art-orbit,.sg-art-shine,.sg-art-spark{animation:none!important}.sg-art-shine{display:none}}
 </style></head><body>
 <title>حارس الرمال</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -4024,87 +4054,27 @@ function accLv(){let l=1,x=P.ax;while(x>=lvNeed(l)){x-=lvNeed(l);l++}return{l,x,
 let lastXP=null;
 function xpCard(){if(!lastXP)return'';const L=accLv();return rtileX('<span class="xpt">XP</span>','+'+lastXP.g,lastXP.up?'مستوى '+L.l+'!':'خبرة','مستوى حسابك '+L.l+'، '+L.x+' من '+L.need+' XP للمستوى الجاي'+(lastXP.gm?'. أخذت '+lastXP.gm+' جوهرة على المستوى الجديد':''),'rxp',.4)+(lastXP.gm?rtileX(svg('gem'),'+'+lastXP.gm,'جواهر','مكافأة المستوى الجديد','rg',.5):'')}
 function accXP(v){const a=accLv().l;P.ax+=Math.max(0,Math.round(v));const b=accLv().l;const gm=20*Math.max(0,b-Math.max(a,9));lastXP={g:Math.round(v),up:b-a,gm};if(b>a){P.gems+=gm;for(let l=a+1;l<=b;l++){if(l%10===0)P.keys.g++;else if(l%5===0)P.keys.s++}setTimeout(()=>{toast('مستوى الحساب '+b+'!'+(gm?' +'+gm+' جوهرة':''));say('ارتفع مستوى حسابك إلى '+b+(gm?' وأخذت '+gm+' جوهرة':'. الجواهر تبدأ من المستوى العاشر'),true)},1200)}saveP()}
-const PROFILE_CATALOG=[["om01","oman","حارس مسقط","Muscat Guardian","kumma","#176e69","#d99b6d","#f5f0da","#d8b66e",0],["om02","oman","شيخ الجبل","Mountain Elder","mussar","#6d5149","#b97d55","#f4eee0","#c58e49",0],["om03","oman","بنت عُمان","Daughter of Oman","omani","#71334c","#cb8f68","#792448","#f1b95c",0],["om04","oman","صقر عُمان","Omani Falcon","falcon","#31574b","#d9b27b","#d8c29d","#e9b857",0],["gf01","gulf","فارس الخليج","Gulf Knight","ghutra","#253c59","#c58b59","#faf0dc","#d3a35b",0],["gf02","gulf","أمير الصحراء","Desert Prince","shemagh","#773d40","#aa724f","#f6e9d2","#d66b67",0],["gf03","gulf","لؤلؤة الخليج","Gulf Pearl","hijab","#224f6d","#b97955","#203643","#8bc9cc",0],["gf04","gulf","نوخذة البحر","Sea Captain","captain","#155a73","#a66b4c","#d7e8e2","#eeb65b",0],["gf05","gulf","المها العربية","Arabian Oryx","oryx","#766049","#e9e0c6","#e8dfc6","#d4b67c",0],["wo01","world","رحّالة الأطلس","Atlas Explorer","traveler","#566a38","#985f40","#e5c797","#b4d26e",0],["wo02","world","فارس الشرق","Eastern Knight","samurai","#7a414b","#d8a582","#36445b","#e6a866",0],["wo03","world","مستكشفة النجوم","Star Explorer","space","#364c82","#b57e62","#dee7ef","#78d4ef",0],["wo04","world","حارسة الغابة","Forest Guardian","braids","#296052","#6c4032","#629174","#e3b76b",0],["wo05","world","فارس الشمال","Northern Knight","knight","#456783","#edc3a1","#a6bbce","#d6e8f1",0],["wo06","world","رحّالة الأندلس","Andalusian Traveler","hood","#6c485a","#d7a17b","#7c2d52","#e0aa67",0],["wo07","world","مبتكرة المستقبل","Future Inventor","tech","#254d72","#a96c50","#39435c","#57d5cf",0],["pr01","premium","صقر الشمس","Solar Falcon","sun","#45221d","#f5d18c","#b56d25","#ffce60",450],["pr02","premium","ملك العواصف","Storm Sovereign","storm","#202b50","#b3ddff","#5264b1","#8fcbff",650],["pr03","premium","لؤلؤة الأعماق","Abyssal Pearl","pearl","#123b48","#c0f5e6","#296b80","#73f4e5",550],["pr04","premium","تنين الكسوف","Eclipse Dragon","dragon","#38203f","#cba2fd","#6a3a9c","#f4a0ff",900],["pr05","premium","حارس الرمال الملكي","Royal Sand Guardian","royal","#3e2b25","#f4c881","#a76b38","#ffd77b",750],["pr06","premium","شبح المجرّة","Galaxy Phantom","galaxy","#201b40","#c4dcff","#5d408f","#c6b0ff",850]];
+const PROFILE_CATALOG=[["om01","oman","حارس عُمان","Omani Guardian","kumma","#176e69","#d99b6d","#f5f0da","#d8b66e",0],["om02","oman","شيخ الجبل","Mountain Elder","mussar","#6d5149","#b97d55","#f4eee0","#c58e49",0],["om03","oman","بنت عُمان","Daughter of Oman","omani","#71334c","#cb8f68","#792448","#f1b95c",0],["om04","oman","صقر عُمان","Omani Falcon","falcon","#31574b","#d9b27b","#d8c29d","#e9b857",0],["gf01","gulf","فارس الخليج","Gulf Knight","ghutra","#253c59","#c58b59","#faf0dc","#d3a35b",0],["gf02","gulf","أمير الصحراء","Desert Prince","shemagh","#773d40","#aa724f","#f6e9d2","#d66b67",0],["gf03","gulf","لؤلؤة الخليج","Gulf Pearl","hijab","#224f6d","#b97955","#203643","#8bc9cc",0],["gf04","gulf","رحّالة الصحراء","Desert Wanderer","captain","#155a73","#a66b4c","#d7e8e2","#eeb65b",0],["gf05","gulf","أسد الرمال","Sand Lion","oryx","#766049","#e9e0c6","#e8dfc6","#d4b67c",0],["wo01","world","رحّالة الأطلس","Atlas Explorer","traveler","#566a38","#985f40","#e5c797","#b4d26e",0],["wo02","world","فارس الشرق","Eastern Knight","samurai","#7a414b","#d8a582","#36445b","#e6a866",0],["wo03","world","حارس المستقبل","Future Guardian","space","#364c82","#b57e62","#dee7ef","#78d4ef",0],["wo04","world","حارس الجليد","Ice Guardian","braids","#296052","#6c4032","#629174","#e3b76b",0],["wo05","world","فارس البرق","Lightning Knight","knight","#456783","#edc3a1","#a6bbce","#d6e8f1",0],["wo06","world","حارس الذهب","Golden Guardian","hood","#6c485a","#d7a17b","#7c2d52","#e0aa67",0],["wo07","world","محارب الظلال","Shadow Warrior","tech","#254d72","#a96c50","#39435c","#57d5cf",0],["pr01","premium","صقر الشمس","Solar Falcon","sun","#45221d","#f5d18c","#b56d25","#ffce60",450],["pr02","premium","ملك العواصف","Storm Sovereign","storm","#202b50","#b3ddff","#5264b1","#8fcbff",650],["pr03","premium","ملك الجليد","Ice King","pearl","#123b48","#c0f5e6","#296b80","#73f4e5",550],["pr04","premium","تنين الكسوف","Eclipse Dragon","dragon","#38203f","#cba2fd","#6a3a9c","#f4a0ff",900],["pr05","premium","حارس الرمال الملكي","Royal Sand Guardian","royal","#3e2b25","#f4c881","#a76b38","#ffd77b",750],["pr06","premium","بوابة المجرة","Galaxy Portal","galaxy","#201b40","#c4dcff","#5d408f","#c6b0ff",850]];
 const PROFILE_BY_ID=Object.assign(Object.create(null),Object.fromEntries(PROFILE_CATALOG.map(a=>[a[0],a])));
 const PROFILE_LEGACY=Array.from({length:18},(_,i)=>'av'+String(i+1).padStart(2,'0'));
 P.pf.owned=Array.isArray(P.pf.owned)?[...new Set(P.pf.owned.filter(id=>PROFILE_BY_ID[id]&&PROFILE_BY_ID[id][9]))]:[];
 if(!PROFILE_LEGACY.includes(P.pf.av)&&!profileOwn(PROFILE_BY_ID[P.pf.av]))P.pf.av='om01';
-let profileFilter=PROFILE_BY_ID[P.pf.av]?.[1]||'oman',profileArtSeq=0;
+let profileFilter='all',profileArtSeq=0;
 function profileT(ar,en){return LANG==='en'?en:ar}
 function profileName(a){return profileT(a[2],a[3])}
 function profileOwn(a){return !!a&&(!a[9]||P.pf.owned.includes(a[0]))}
 function profileEsc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const PROFILE_TILES={"om01":[1,680,212,108],"om02":[0,1065,207,122],"om03":[0,1203,206,122],"om04":[1,842,521,105],"gf01":[1,838,215,122],"gf02":[1,1000,215,122],"gf03":[0,1343,207,122],"gf04":[0,777,207,119],"gf05":[0,630,480,118],"wo01":[0,1485,207,122],"wo02":[0,777,345,119],"wo03":[0,921,345,119],"wo04":[0,1062,345,119],"wo05":[0,1204,345,119],"wo06":[0,1345,345,119],"wo07":[1,1489,216,122],"pr01":[0,1345,480,119],"pr02":[1,681,666,100],"pr03":[0,1204,480,119],"pr04":[1,1176,521,104],"pr05":[1,1012,666,100],"pr06":[0,1486,480,119]};
 function profilePortrait(a){
- const [id,cat,ar,en,kind,bg,skin,cloth,accent,cost]=a, u='sgpa'+(++profileArtSeq), g=u+'g', h=u+'h';
- const p=(d,fill,stroke='none',w=1.5)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
- const line=(d,c,w=2)=>p(d,'none',c,w);
- const circle=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
- const oval=(x,y,rx,ry,c)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
- const dark='#252434',gold=accent,light='#fff2d3',shade='#603b35';
- let art='',front='',extra='';
- const body=(c=cloth)=>p('M8 128V115Q11 94 43 85L48 77H80L85 85Q117 95 120 115V128Z',c,dark,2)+p('M43 85L64 111L85 85L78 128H50Z','#ffffff22')+line('M64 108V128',gold,2);
- const face=(beard=false)=>oval(41,63,7,8,skin)+oval(87,63,7,8,skin)+p('M42 48Q43 31 64 30Q85 31 86 48L85 72Q82 89 64 93Q46 89 43 72Z',skin,dark,1.5)+p('M44 71Q57 84 64 85Q75 83 84 71L82 82Q74 92 64 93Q50 89 44 77Z','#00000016')+line('M48 58Q53 54 59 57M69 57Q75 54 80 58',dark,2.2)+oval(54,63,2.5,3,dark)+oval(74,63,2.5,3,dark)+circle(54.5,62,0.8,'#fff')+circle(74.5,62,0.8,'#fff')+line('M64 63L61 72L65 73',shade,1.4)+(beard?p('M43 70Q48 78 55 78Q64 72 73 78Q80 78 85 70L82 84Q73 96 64 97Q55 96 46 84Z',dark)+line('M59 81Q64 83 69 81',skin,1.4):line('M58 79Q64 82 70 79',shade,1.7));
- const hair=(c=dark)=>p('M41 59Q30 31 47 22Q65 12 85 26Q98 38 85 60L80 43Q67 46 56 36L44 56Z',c,dark);
- const scarf=(c)=>p('M36 89Q25 72 34 43Q43 19 64 20Q85 19 94 43Q103 72 92 89L111 107L96 128H32L17 107Z',c,dark,2);
- const wrap=(c)=>p('M37 49Q33 33 44 25Q53 15 68 17Q88 21 93 40L88 52Q74 44 56 46Z',c,dark,1.5);
- switch(kind){
- case 'kumma':
- art=body()+face(true)+p('M39 46V31Q40 24 64 24Q88 24 89 31V46Q64 40 39 46Z',cloth,dark,2);
- for(let i=0;i<7;i++){let x=44+i*6.7;art+=p(`M${x} 32l3 4-3 4-3-4Z`,accent)+circle(x,36,1.1,bg)} art+=line('M40 29Q64 23 88 29M40 43Q64 36 88 43',accent,1.6)+line('M48 93L64 104L80 93M64 104V119',accent,2);break;
- case 'mussar':
- art=body()+face(true)+wrap(cloth)+p('M34 39Q49 18 75 20L88 27Q64 26 43 50Z',accent)+p('M46 22Q66 13 84 24L90 36Q71 28 42 43Z','#a87b58')+line('M42 39Q67 19 88 30M48 47Q68 29 89 38','#fff3d9',2)+p('M84 43Q96 54 92 76L83 80Z',accent);break;
- case 'omani':
- art=body()+scarf(cloth)+face()+p('M36 63Q29 38 49 25Q64 17 81 25Q97 39 92 65L84 48Q64 35 44 48Z',cloth)+line('M36 60Q35 33 58 27Q85 22 91 60M35 85Q47 107 64 113Q82 106 93 85',accent,3)+p('M40 92L64 116L88 92L82 128H46Z','#a7354e');for(let i=0;i<5;i++)art+=circle(44+i*10,101+Math.abs(i-2)*-4,2,accent);art+=circle(64,42,3,accent);break;
- case 'ghutra': case 'shemagh':
- art=body()+p('M29 87L36 37Q43 20 64 20Q85 20 92 37L99 87L86 108L77 62H51L42 108Z',cloth,dark,2)+face(true)+p('M36 48L38 32Q64 15 90 32L92 48Q78 38 64 40Q50 38 36 48Z',cloth,dark);
- if(kind==='shemagh'){for(let i=0;i<6;i++){let x=42+i*8;art+=line(`M${x} 29l5 9-5 7`,accent,2)}art+=line('M35 56L42 96M92 56L86 96',accent,5)}
- art+=line('M40 34Q64 23 88 34M39 40Q64 29 89 40',dark,4);break;
- case 'hijab':
- art=body()+scarf(cloth)+face()+p('M35 63Q26 38 46 25Q64 13 83 25Q101 38 93 67L84 47Q64 35 44 48Z',cloth)+line('M36 62Q30 40 49 27Q78 15 92 49M36 83Q50 107 78 101L94 85',accent,3)+circle(82,99,4,accent);break;
- case 'captain':
- art=body()+face(true)+hair()+p('M36 47L33 30Q50 18 75 21L94 31L90 46Z',cloth,dark,2)+p('M36 44Q64 35 92 43L86 50Q64 43 42 51Z',dark)+circle(64,32,4,accent)+line('M64 26V37M58 34Q64 40 70 34',accent,2)+line('M28 104L39 110M89 110L100 104',accent,3);break;
- case 'traveler':
- art=body()+face(true)+hair()+p('M35 42Q40 19 64 18Q88 19 93 42L107 47Q70 60 21 48Z',cloth,dark,2)+line('M39 40Q64 33 89 40',accent,4)+p('M23 99L39 92L48 128H35Z',dark)+p('M89 92L105 99L93 128H80Z',dark);break;
- case 'samurai':
- art=body()+face()+hair()+p('M32 50L38 29L54 23L64 12L74 23L90 29L96 50L83 45L64 39L45 45Z',cloth,dark,2)+p('M52 30L64 18L76 30L64 35Z',accent)+p('M12 107L32 94L47 113L31 128H12ZM116 107L96 94L81 113L97 128H116Z',cloth,accent,2)+line('M20 111H38M90 111H108',accent,2);break;
- case 'space':
- art=body()+p('M33 67Q27 21 64 17Q101 21 95 67L88 87H40Z',cloth,dark,2)+oval(64,58,29,30,'#1e344d')+face()+p('M39 47Q46 28 65 29Q83 29 89 47L80 40Q62 32 45 49Z',dark)+line('M39 42Q57 24 78 34',accent,4)+line('M42 89H86M48 98H80',accent,3)+circle(95,105,5,accent);break;
- case 'braids':
- art=body()+hair()+face()+p('M36 46Q30 25 49 20Q66 11 84 22Q99 30 92 52L83 50Q70 37 61 38L44 54Z',dark)+p('M39 46Q27 67 33 96L43 109L51 96Q39 80 45 52ZM89 46Q101 67 95 96L85 109L77 96Q89 80 83 52Z',dark)+line('M36 67L43 75L35 83L44 91M92 67L85 75L93 83L84 91',accent,2)+circle(41,74,3,accent)+circle(87,74,3,accent);break;
- case 'knight':
- art=body()+face(true)+p('M33 57L36 33Q44 21 64 18Q84 21 92 33L95 57L83 49L75 38H53L45 49Z',cloth,dark,2)+p('M57 20L71 20L69 48L64 61L59 48Z',accent,dark)+p('M18 104L41 92L51 107L42 128H18ZM110 104L87 92L77 107L86 128H110Z',cloth,dark,2)+line('M28 109L42 102M86 102L100 109',accent,3);break;
- case 'hood':
- art=body()+scarf(cloth)+face()+p('M32 60L38 34L64 15L90 34L96 60L84 50L64 33L44 50Z',cloth,dark,2)+line('M34 58L43 38L64 23L85 38L94 58M38 91L64 114L90 91',accent,2);break;
- case 'tech':
- art=body()+face()+hair('#23283b')+p('M33 53L43 48L59 53H69L85 48L95 53L90 68L71 67L64 62L57 67L38 68Z','#122c40',accent,2)+line('M40 58L55 59M73 59L88 58',accent,3)+p('M16 110L35 94L44 107L37 128H16ZM112 110L93 94L84 107L91 128H112Z',cloth,accent,2)+circle(64,113,6,accent);break;
- case 'falcon':case 'sun':
- art=p('M7 128Q15 92 47 81L81 81Q113 92 121 128Z',cloth,dark,2)+p('M24 83Q31 52 48 34L64 23L80 34Q97 52 104 83L78 109L64 94L50 109Z',kind==='sun'?'#b56528':'#997254',dark,2)+p('M46 41L64 31L82 41L87 65L77 88L64 98L51 88L41 65Z',skin,dark,2)+p('M39 55L56 47L62 59L48 67Z',dark)+p('M89 55L72 47L66 59L80 67Z',dark)+circle(54,58,4,accent)+circle(74,58,4,accent)+p('M54 69L64 58L74 69L64 87L59 75Z',accent,dark,2)+line('M28 88L44 79M84 79L100 88M37 100L53 92M75 92L91 100',accent,2);
- if(cost)extra=p('M18 90L7 65L26 75L17 40L42 55L36 21L61 39L64 8L67 39L92 21L86 55L111 40L102 75L121 65L110 90Z','#e6a63b55',accent,1.4);break;
- case 'oryx':
- art=p('M12 128Q17 96 49 88H79Q111 96 116 128Z',cloth,dark,2)+p('M43 47Q29 15 35 6L50 40M85 47Q99 15 93 6L78 40',dark)+p('M45 49L23 34L27 57L46 65M83 49L105 34L101 57L82 65',skin,dark,2)+p('M43 45Q64 29 85 45L82 83L72 101H56L46 83Z',skin,dark,2)+p('M42 50L53 45L58 69L50 77L44 69ZM86 50L75 45L70 69L78 77L84 69Z',dark)+p('M53 87L64 82L75 87L72 98H56Z',dark)+circle(53,61,2,accent)+circle(75,61,2,accent);break;
- case 'storm':
- art=body()+p('M33 61L38 34L50 28L64 16L78 28L90 34L95 61L86 87L64 103L42 87Z',cloth,dark,2)+p('M42 58L55 48L64 56L73 48L86 58L81 82L64 94L47 82Z','#182c4b',accent,2)+p('M47 61L59 65L52 70ZM81 61L69 65L76 70Z',accent)+p('M62 30L54 46H64L60 59L76 40H65L70 30Z',accent);
- extra=line('M7 12L29 34L15 44L35 72M121 12L99 34L113 44L93 72',accent,3);break;
- case 'pearl':
- art=body()+p('M30 89Q25 52 44 28L64 14L84 28Q103 52 98 89L80 107H48Z',cloth,accent,2)+oval(64,61,27,32,'#154752')+p('M42 62Q43 40 64 35Q85 40 86 62L78 81L64 92L50 81Z',skin,dark,1.7)+p('M44 58L58 61L53 66ZM84 58L70 61L75 66Z','#0c5864')+circle(64,31,8,accent)+circle(62,28,3,'#fff')+line('M30 87L64 109L98 87',accent,3);
- extra=Array.from({length:7},(_,i)=>`<circle cx="${12+i*17}" cy="${28+(i%3)*26}" r="${3+i%3}" fill="none" stroke="${accent}" opacity=".5"/>`).join('');break;
- case 'dragon':
- art=p('M12 128L23 95L48 84H80L105 95L116 128Z',cloth,dark,2)+p('M43 55L20 20L45 32L55 12L64 32L73 12L83 32L108 20L85 55L96 77L78 99L64 106L50 99L32 77Z',cloth,accent,2)+p('M41 62L55 48L64 57L73 48L87 62L78 79L85 88L64 102L43 88L50 79Z','#34204e',dark,2)+p('M44 65L60 68L51 75ZM84 65L68 68L77 75Z',accent)+p('M52 85L64 79L76 85L69 94H59Z',skin)+line('M29 105L42 115M99 105L86 115',accent,3);
- extra=p('M4 86L4 28L31 46L44 90L23 77ZM124 86L124 28L97 46L84 90L105 77Z','#9d4ad84d',accent);break;
- case 'royal':
- art=body()+p('M35 77L34 44L43 28L64 16L85 28L94 44L93 77L80 97H48Z',cloth,dark,2)+p('M43 48L52 41L64 45L76 41L85 48L82 79L64 98L46 79Z','#352b32',accent,2)+p('M44 59L60 61L57 67L45 66ZM84 59L68 61L71 67L83 66Z',accent)+p('M41 43L32 22L49 31L64 10L79 31L96 22L87 43L64 36Z',accent,dark,2)+p('M64 20L70 29L64 35L58 29Z','#fff4c5')+p('M13 107L39 90L50 107L43 128H13ZM115 107L89 90L78 107L85 128H115Z',cloth,accent,2)+line('M20 112L39 102M89 102L108 112',accent,3);
- extra=line('M11 34L22 23L11 12M117 34L106 23L117 12',accent,3);break;
- case 'galaxy':
- art=p('M12 128Q26 95 45 85L83 85Q102 95 116 128Z',cloth,accent,2)+p('M29 75Q28 42 43 27L64 11L85 27Q100 42 99 75L87 103L64 112L41 103Z',cloth,dark,2)+p('M39 66Q44 44 64 33Q84 44 89 66L81 88L64 99L47 88Z','#121831',accent,1.5)+p('M44 61L59 66L51 70ZM84 61L69 66L77 70Z',accent)+p('M64 72L69 80L64 88L59 80Z',accent);
- extra=Array.from({length:8},(_,i)=>circle(10+i*15,15+(i%4)*12,1.5+i%2,accent)).join('');break;
- }
- const orbit=cost?`<g class="sg-orbit" fill="none" stroke="${accent}"><circle cx="64" cy="64" r="59" stroke-width="2" stroke-dasharray="26 14 5 14"/><circle cx="64" cy="64" r="54" stroke-width=".8" stroke-dasharray="4 9"/><circle cx="64" cy="5" r="3.5" fill="${accent}"/><circle cx="64" cy="123" r="2.8" fill="${accent}"/></g><g class="sg-sparks" fill="#fff4cf">${[[-1,15,28],[1,106,22],[2,15,96],[3,110,102]].map(([i,x,y])=>`<path d="M${x} ${y-5}l1.7 3.3 3.3 1.7-3.3 1.7-1.7 3.3-1.7-3.3-3.3-1.7 3.3-1.7Z" style="animation-delay:${i*.4}s"/>`).join('')}</g>`:'';
- return `<span class="sg-portrait${cost?' sg-premium sg-theme-'+kind:''}" style="--sg-a:${accent};--sg-b:${bg}"><svg viewBox="0 0 128 128" aria-hidden="true" focusable="false"><defs><radialGradient id="${g}" cx="50%" cy="30%" r="90%"><stop stop-color="${bg}"/><stop offset="1" stop-color="#101923"/></radialGradient><linearGradient id="${h}" x2="0" y2="1"><stop stop-color="#ffffff22"/><stop offset="1" stop-color="#00000044"/></linearGradient></defs><rect width="128" height="128" rx="12" fill="url(#${g})"/><circle cx="64" cy="58" r="43" fill="none" stroke="${accent}" stroke-width=".8" opacity=".4"/><path d="M0 106L64 17L128 106M0 120L64 31L128 120" stroke="${accent}" stroke-width=".8" opacity=".18" fill="none"/><g class="sg-fx">${extra}</g><g class="sg-subject">${art}${front}</g><rect width="128" height="128" rx="12" fill="url(#${h})" pointer-events="none"/>${orbit}</svg></span>`;
+ const [sheet,x,y,z]=PROFILE_TILES[a[0]], paid=!!a[9],accent=a[8],kind=a[4];
+ const url=sheet?'profile-art-b.png':'profile-art-a.png';
+ const fx=paid?'<i class="sg-art-orbit"></i><i class="sg-art-shine"></i><i class="sg-art-spark"></i>':'';
+ return `<span class="sg-portrait sg-painted${paid?' sg-premium sg-theme-'+kind:''}" style="--sg-a:${accent};--sg-art:url('${url}');--sg-size:${1648/z*100}% ${928/z*100}%;--sg-pos:${x/(1648-z)*100}% ${y/(928-z)*100}%"><span class="sg-painted-image"></span><span class="sg-art-frame"></span>${fx}</span>`;
 }
 function avSvg(n){const a=PROFILE_BY_ID[n];return a?profilePortrait(a):`<img src="${PROFILE_LEGACY.includes(n)?n:'av01'}.svg" alt="" draggable="false">`}
 function profileGallery(){
  const root=$('sgProfileGallery');if(!root)return;const note=$('sgLegacyCredit');if(note)note.hidden=profileFilter!=='legacy';
- const list=profileFilter==='legacy'?PROFILE_LEGACY.map((id,i)=>[id,'legacy','صورة '+(i+1),'Avatar '+(i+1),'','','','','',0]):PROFILE_CATALOG.filter(a=>profileFilter==='owned'?profileOwn(a):a[1]===profileFilter);
+ const list=profileFilter==='legacy'?PROFILE_LEGACY.map((id,i)=>[id,'legacy','صورة '+(i+1),'Avatar '+(i+1),'','','','','',0]):PROFILE_CATALOG.filter(a=>profileFilter==='all'||(profileFilter==='owned'&&profileOwn(a)));
  root.innerHTML=list.map(a=>{const selected=P.pf.av===a[0],owned=profileOwn(a),label=profileName(a),price=a[9];return `<button type="button" class="sg-card${price?' sg-paid':''}" data-sg-avatar="${a[0]}" aria-label="${profileEsc(label)} · ${selected?profileT('مستخدمة','Equipped'):owned?profileT('متاحة','Available'):price+' '+profileT('جوهرة','gems')}" aria-pressed="${selected}"><span class="sg-cardart">${avSvg(a[0])}${!owned?'<span class="sg-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>':''}</span><b>${label}</b><small class="${selected?'sg-on':!owned?'sg-price':''}">${selected?profileT('✓ مستخدمة','✓ Equipped'):owned?(price?profileT('مملوكة','Owned'):profileT('مجانية','Free')):svg('gem')+price}</small></button>`}).join('');
  const balance=document.querySelector('.sg-balance');if(balance)balance.innerHTML=svg('gem')+fmtN(P.gems);const count=$('sgProfileCount');if(count)count.textContent=profileT('الصور المميزة المملوكة: ','Premium owned: ')+P.pf.owned.length+' / '+PROFILE_CATALOG.filter(a=>a[9]).length;
  for(const t of document.querySelectorAll('[data-sg-filter]'))t.setAttribute('aria-pressed',String(t.dataset.sgFilter===profileFilter));
@@ -4116,7 +4086,7 @@ function profileEquip(id){
  profileGallery();toast(profileT('تم اختيار الصورة','Avatar equipped'));
 }
 function profileClick(e){
- const t=e.target.closest('[data-sg-filter]');if(t){if(!['oman','gulf','world','premium','owned','legacy'].includes(t.dataset.sgFilter))return true;profileFilter=t.dataset.sgFilter;profileGallery();return true}
+ const t=e.target.closest('[data-sg-filter]');if(t){if(!['all','owned','legacy'].includes(t.dataset.sgFilter))return true;profileFilter=t.dataset.sgFilter;profileGallery();return true}
  const b=e.target.closest('[data-sg-avatar]');if(!b)return false;
  const id=b.dataset.sgAvatar,a=PROFILE_BY_ID[id];
  if(PROFILE_LEGACY.includes(id)||profileOwn(a)){profileEquip(id);return true}
@@ -4133,7 +4103,7 @@ $('prof').onclick=()=>openFeat('prof');
 $('gems').onclick=()=>{goScr('cht');setTimeout(()=>{const g=$('gemban');g.scrollIntoView({behavior:'smooth',block:'start'})},60)};
 function profUI(B){
  const L=accLv(),vip=vipOn(),tr=profileT;
- const tabs=[['oman','عُمان','Oman'],['gulf','الخليج','Gulf'],['world','العالم','World'],['premium','المميزة','Premium'],['owned','مجموعتي','My collection'],['legacy','الأرشيف','Archive']];
+ const tabs=[['all','كل الصور','All avatars'],['owned','مجموعتي','My collection'],['legacy','الصور السابقة','Classic avatars']];
  B.innerHTML=`<section class="sg-profile" data-notr><div class="sg-hero"><div class="sg-eyebrow">${tr('هوية الحارس','GUARDIAN IDENTITY')} <span>${vip?'VIP':tr('لاعب','PLAYER')}</span></div><div class="sg-head"><span class="sg-hero-avatar" id="pfAv">${avSvg(P.pf.av)}</span><div class="sg-name"><label for="pfIn">${tr('اسم العرض','Display name')}</label><input id="pfIn" maxlength="14" value="${profileEsc(P.pf.n)}" autocomplete="off" spellcheck="false"><button type="button" id="pfSv">${tr('حفظ الاسم','Save name')}</button></div></div><div class="sg-level"><b>${tr('المستوى','Level')} ${L.l}</b><small>${L.x} / ${L.need} XP</small></div><div class="sg-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${L.need}" aria-valuenow="${L.x}"><i style="width:${L.x/L.need*100}%"></i></div><small class="sg-muted">${L.need-L.x} XP · ${tr('للمستوى التالي','to next level')}</small></div><div class="sg-statrow"><div><b>${P.st.runs||0}</b><small>${tr('مباراة','Matches')}</small></div><div><b>${P.st.wins||0}</b><small>${tr('فوز','Wins')}</small></div><div><b>${P.st.kills||0}</b><small>${tr('إقصاء','Eliminations')}</small></div></div><div class="sg-sectionhead"><div><h3>${tr('استوديو الصور','Avatar studio')}</h3><small id="sgProfileCount"></small></div><span class="sg-balance">${svg('gem')}${fmtN(P.gems)}</span></div><div class="sg-tabs" role="group" aria-label="${tr('فئات الصور','Avatar categories')}">${tabs.map(([id,ar,en])=>`<button type="button" data-sg-filter="${id}" aria-pressed="${profileFilter===id}">${tr(ar,en)}</button>`).join('')}</div><div class="sg-gallery" id="sgProfileGallery" role="group" aria-label="${tr('الصور','Avatars')}"></div><p class="sg-note">${tr('الصور المميزة تجميلية فقط. افتحها بالجواهر مرة واحدة واحتفظ بها.','Premium avatars are cosmetic. Unlock once with gems and keep them.')}</p><div class="sg-actions"><button type="button" id="pfSt">${tr('الإحصائيات الكاملة','Full statistics')}</button>${vip?`<span class="sg-vip">VIP · ${Math.max(0,Math.ceil((P.vip.until-Date.now())/864e5))} ${tr('يوم','days')}</span>`:`<button type="button" id="pfVipGo">VIP · ${tr('اكتشف المزايا','Explore benefits')}</button>`}</div><p class="sg-note" id="sgLegacyCredit" ${profileFilter==='legacy'?'':'hidden'}>Legacy: DiceBear — Avataaars, Bottts, Pixel Art, Thumbs.</p></section>`;
  profileGallery();
 }

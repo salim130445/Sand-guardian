@@ -5100,13 +5100,23 @@ function texPat(T){const key=T.ts+'|'+(T.tx||.5)+'|'+(T.txc||'');let p=TEXC.get(
   for(let i=0;i<46;i++){const x=r()*N,y=r()*N,R=60+r()*170,lt=r()<.5;for(const ox of[-N,0,N])for(const oy of[-N,0,N]){const gr=g.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,R);gr.addColorStop(0,lt?'rgba(255,255,230,'+(.10*a)+')':'rgba(20,30,10,'+(.12*a)+')');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x+ox-R,y+oy-R,R*2,R*2)}}
   if(!T.px)for(let i=0;i<900;i++){const x=r()*N,y=r()*N;g.fillStyle=r()<.5?'rgba(255,255,240,'+(.10*a)+')':(T.txc||'rgba(30,40,10,')+(.12*a)+')';g.fillRect(x,y,1.5+r()*2,1.5+r()*2)}
   p=mctx.createPattern(c,'repeat');TEXC.set(key,p);return p}
-function groundT(cx,cy){const T=MAP.tg,ts=T.ts;ctx.fillStyle=MAP.sand;ctx.fillRect(0,0,W,H);if(!nReady())return;
+/* Painted ground (soft, natural) for the grass and sand maps, to sit with the painted plants: one seamless 512px texture per palette. */
+const GPAL={tw_grass:['#7daa55','#93bf68','#6b9848','#557f3a'],rp_grass:['#78ad5e','#8fc272','#669a4e','#4f8040'],rb_grass:['#8ab458','#9fc66a','#779f49','#5f873a'],tw_sand:['#dbbf88','#e9d19e','#cbab72','#b3935c']},GPC={};
+function gPat(n){if(GPC[n])return GPC[n];const P=GPAL[n],c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=P[0];g.fillRect(0,0,512,512);let sd=n.length*977+n.charCodeAt(3)*31;const r=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+  const wrap=f=>{for(const ox of[-512,0,512])for(const oy of[-512,0,512])f(ox,oy)};
+  for(let i=0;i<150;i++){const x=r()*512,y=r()*512,R=26+r()*70,col=r()<.5?P[1]:P[2],a=.1+r()*.16;wrap((ox,oy)=>{if(x+ox<-R||x+ox>512+R||y+oy<-R||y+oy>512+R)return;const gr=g.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,R);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=a;g.fillStyle=gr;g.beginPath();g.ellipse(x+ox,y+oy,R,R*.62,0,0,7);g.fill()})}
+  g.lineCap='round';const sand=n==='tw_sand';
+  for(let i=0;i<(sand?170:330);i++){const x=r()*512,y=r()*512,dk=r()<.55,h=sand?1.5+r()*2:3+r()*4.5;g.globalAlpha=sand?.28:.34+r()*.2;g.strokeStyle=dk?P[3]:P[1];g.lineWidth=sand?1.6:1.3;wrap((ox,oy)=>{if(x+ox<-8||x+ox>520||y+oy<-8||y+oy>520)return;g.beginPath();if(sand){g.arc(x+ox,y+oy,.7,0,7)}else{g.moveTo(x+ox,y+oy);g.lineTo(x+ox+(r()-.5)*3,y+oy-h);g.moveTo(x+ox+2.5,y+oy);g.lineTo(x+ox+3.5,y+oy-h*.7)}g.stroke()})}
+  if(sand)for(let i=0;i<26;i++){const x=r()*512,y=r()*512,w=30+r()*60;g.globalAlpha=.16;g.strokeStyle=P[2];g.lineWidth=2;wrap((ox,oy)=>{g.beginPath();g.moveTo(x+ox,y+oy);g.quadraticCurveTo(x+ox+w/2,y+oy-5,x+ox+w,y+oy);g.stroke()})}
+  g.globalAlpha=1;return GPC[n]=ctx.createPattern(c,'repeat')}
+function groundT(cx,cy){const T=MAP.tg,ts=T.ts;ctx.fillStyle=MAP.sand;ctx.fillRect(0,0,W,H);if(!nReady())return;const PG=T.base.length===1&&GPAL[T.base[0][0]]?gPat(T.base[0][0]):null;
+  if(PG){ctx.save();const ox=-(((cx%512)+512)%512),oy=-(((cy%512)+512)%512);ctx.translate(ox,oy);ctx.fillStyle=PG;ctx.fillRect(0,0,W+512,H+512);ctx.restore()}
   const s0=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=!T.px;const ar=MAP.shape==='arena'?MAP.half:0;
   if(ar){ctx.save();ctx.beginPath();ctx.rect(-ar-cx,-ar-cy,ar*2,ar*2);ctx.clip()}
   const tx0=Math.floor(cx/ts),tx1=Math.floor((cx+W)/ts),ty0=Math.floor(cy/ts),ty1=Math.floor((cy+H)/ts);
-  for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++)nT(tileAt(T,tx,ty),Math.floor(tx*ts-cx),Math.floor(ty*ts-cy),ts+1,ts+1);
-  if(T.pat){const MW=T.mw||5,MH=T.mh||4;for(let my=Math.floor(ty0/MH)-1;my<=Math.floor(ty1/MH);my++)for(let mx=Math.floor(tx0/MW)-1;mx<=Math.floor(tx1/MW);mx++){const p=patchAt(T,mx,my);if(p)nT(p.n,Math.floor(p.tx*ts-cx),Math.floor(p.ty*ts-cy),p.pw*ts+1,p.ph*ts+1)}}
-  if(T.dots)for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++){const h=hash(tx,ty,51);let a=0;for(const [n,p] of T.dots){a+=p;if(h<a){nT(n,Math.floor(tx*ts-cx),Math.floor(ty*ts-cy),ts+1,ts+1);break}}}
+  if(!PG)for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++)nT(tileAt(T,tx,ty),Math.floor(tx*ts-cx),Math.floor(ty*ts-cy),ts+1,ts+1);
+  if(T.pat&&!PG){const MW=T.mw||5,MH=T.mh||4;for(let my=Math.floor(ty0/MH)-1;my<=Math.floor(ty1/MH);my++)for(let mx=Math.floor(tx0/MW)-1;mx<=Math.floor(tx1/MW);mx++){const p=patchAt(T,mx,my);if(p)nT(p.n,Math.floor(p.tx*ts-cx),Math.floor(p.ty*ts-cy),p.pw*ts+1,p.ph*ts+1)}}
+  if(T.dots&&!PG)for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++){const h=hash(tx,ty,51);let a=0;for(const [n,p] of T.dots){a+=p;if(h<a){nT(n,Math.floor(tx*ts-cx),Math.floor(ty*ts-cy),ts+1,ts+1);break}}}
   if(T.over)T.over(cx,cy,tx0,tx1,ty0,ty1);
   if(T.big){const bx0=Math.floor((cx-BIG)/BIG),bx1=Math.floor((cx+W+BIG)/BIG),by0=Math.floor((cy-BIG)/BIG),by1=Math.floor((cy+H+BIG)/BIG);for(let by=by0;by<=by1;by++)for(let bx=bx0;bx<=bx1;bx++){const o=bigAt(bx,by);if(o)drawBig(o,cx,cy)}}
   if(T.tx!==0){ctx.save();ctx.translate(-(((cx%768)+768)%768),-(((cy%768)+768)%768));ctx.fillStyle=texPat(T);ctx.fillRect(0,0,W+768,H+768);ctx.restore()}

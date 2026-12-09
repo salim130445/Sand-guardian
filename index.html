@@ -1597,6 +1597,15 @@ html.thG #hCard .dkno{display:none!important}
 .thp{width:100%;height:58px;border-radius:10px;border:2px solid #2b160c;display:block}
 .thp.p0{background:radial-gradient(circle at 50% 78%,#e0434f 0 22%,transparent 23%),linear-gradient(#ff8f3a,#ffd66a 55%,#f6b85a 56%,#d9853a)}
 .thp.p1{background:radial-gradient(ellipse at 50% 80%,#f04a3a 0 20%,#f6cf5e 21% 25%,transparent 26%),linear-gradient(90deg,#24120a,#94603a 50%,#24120a);box-shadow:inset 0 0 0 2px #f6cf5e}
+#hCard.cpic .dkin{position:relative;overflow:hidden;background:#2b160c var(--cs) center/cover no-repeat!important;padding-bottom:9px!important}
+html.thG #hCard.cpic .dkin{background:#2b160c var(--cg) center/cover no-repeat!important;border-radius:6px!important;padding-bottom:9px!important;box-shadow:inset 0 0 0 2px #7a4c14!important}
+#hCard.cpic .dkin::before{content:'';position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(rgba(20,8,2,0),rgba(20,8,2,.84) 62%);pointer-events:none}
+#hCard.cpic .dkpic{visibility:hidden}
+#hCard.cpic .dkin>b,#hCard.cpic .dkty,#hCard.cpic .dkin>small,#hCard.cpic .chc{position:relative}
+#hCard.cpic .dkin>b,html.thG #hCard.cpic .dkin>b{color:#ffe9a8!important;text-shadow:0 2px 0 #1a0c04,0 0 6px #000!important}
+#hCard.cpic .dkin>small,html.thG #hCard.cpic .dkin>small{color:#f6e6c8!important;text-shadow:0 1px 2px #000}
+#hCard.cpic .chc i{background:rgba(255,255,255,.32)}
+#hCard.cpic.lock .dkin{filter:grayscale(.3) brightness(.9)}
 /*GOLDUI-END*/
 .mnav{grid-template-columns:repeat(5,minmax(0,1fr))!important;direction:rtl;gap:2px!important}
 .nb{font-size:10px!important}
@@ -4190,10 +4199,11 @@ for(const k in (P.best||{}))if(P.best[k]===9&&!P.bmig){P.best[k]=11}P.bmig=1;if(
 if(!P.mr)P.mr={};
 const AR_NUM=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const LOCKSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3" fill="#ffd23f" stroke="#2b160c" stroke-width="1.6"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="#2b160c" stroke-width="2.6"/><circle cx="12" cy="15.5" r="1.8" fill="#2b160c"/><path d="M12 16v3" stroke="#2b160c" stroke-width="1.8"/></svg>';
+const CARDP=['sand','wadi','sea','mount','castle','city','fact','forest','cave'];
 function homeUI(){try{homeUI0()}catch(e){console.error(e)}try{dselUI()}catch(e){}try{mrewUI()}catch(e){}try{survBtnUI()}catch(e){}}
 function homeUI0(){if(!homeView||!MAPS[homeView])homeView=mapId();const k=homeView,m=MAPS[k],i=MKEYS.indexOf(k),u=!!P.unl[k],bs=P.best[k]||0;
   $('title').style.setProperty('--mapbg',m.bg);
-  $('chN').textContent=m.n;{const hc=$('hCard'),cl=mcCol(m);hc.className='dkc t-'+mcTh(k)+(u?'':' lock')+(hc.classList.contains('swap')?' swap':'');hc.style.setProperty('--c1',cl[0]);hc.style.setProperty('--c2',cl[1]);$('hcA').innerHTML=$('hcB').innerHTML=mcNo(k,i);$('chT').textContent=MTYP[k]||''}
+  $('chN').textContent=m.n;{const hc=$('hCard'),cl=mcCol(m);{const th=mcTh(k),pc=CARDP.includes(th);hc.className='dkc t-'+th+(u?'':' lock')+(pc?' cpic':'')+(hc.classList.contains('swap')?' swap':'');if(pc){hc.style.setProperty('--cs','url(img/card/'+th+'_s.webp)');hc.style.setProperty('--cg','url(img/card/'+th+'_g.webp)')}}hc.style.setProperty('--c1',cl[0]);hc.style.setProperty('--c2',cl[1]);$('hcA').innerHTML=$('hcB').innerHTML=mcNo(k,i);$('chT').textContent=MTYP[k]||''}
   {const cr=(P.bestD&&P.bestD[k])||0;$('chD').textContent=u?((bs>LW?(cr?'فزت: '+DIFF[cr-1].n:'فزت هنا'):bs?'أبعد جولة '+bs+' من '+LW:'ما لعبت هنا بعد')+' · العملات ×'+m.coin):'مقفلة';$('chC').innerHTML=DIFF.map((d,i)=>`<i class="${i<cr?'on':''}" style="--c:${d.c}" title="${d.n}"></i>`).join('');$('chC').setAttribute('aria-label',u?(cr&&DIFF[cr-1]?'فزت على '+DIFF[cr-1].n:'ما فزت هنا بعد'):'')}
   $('hCard').setAttribute('aria-label','الخريطة: '+m.n+'، '+$('chD').textContent+'. اضغط لتغيير الخريطة');
   const L=$('hlock');L.hidden=u;if(!u)L.innerHTML=LOCKSVG+'<b>مقفلة</b><span>افز في '+MAPS[m.unlock].n+' عشان تفتحها</span>';
@@ -6171,7 +6181,7 @@ function mk(k){if(typeof MONN==='undefined')return null;return MONN.CFG[k]&&MONN
 function spawn(i,init){const ks=P0.mons,k=ks[i%ks.length],dp=Math.random(),dir=Math.random()<.5?1:-1;return{k,dp,dir,x:init?R(0,W):dir>0?-50:W+50,v:R(14,30)*(1+dp*.4),st:0,tm:R(2,6),ph:R(0,9),j:0}}
 function setTheme(t){th=t;P0=PAL[t]||PAL.sand;if(HALL&&t==='sand')P0=Object.assign({},P0,{sky:['#2552c4','#7f7fdc','#ffb27a'],sun:['#fff6d0','#ffcf8a',.33,.3,.042],far:['castle','#b8703e','#7c4226'],mid:['dune','#e09a52','#a85e2c'],cloud:['#ffe6d8',.9]});build();walk=[];for(let i=0;i<5;i++)walk.push(spawn(i,1));fly=P0.fly.length?[0,1].map(i=>({k:P0.fly[i%P0.fly.length],x:R(0,W),y:R(.1,.3)*H,v:R(26,44)*(i?-1:1),ph:R(0,9)})):[];cl=P0.cloud?[0,1,2,3].map(i=>({x:R(0,W),y:R(.08,.36)*H,s:R(.6,1.2),v:R(3,8)})):[];pt=[];const n=P0.part==='sand'?26:P0.part==='glow'||P0.part==='spark'?22:18;for(let i=0;i<n;i++)pt.push({x:R(0,W),y:R(0,H),a:R(0,TAU2),s:R(.5,1.3),v:R(.6,1.4)})}
 function mon(o,x,y,z,flip,fi,sq){const key=mk(o.k);if(!key)return;const G=MONN.CFG[key];let F;try{F=MONN.bake(key)}catch(_){return}const B=G.b,q=z*(G.img?G.sc:G.sc||1),im=F.w[fi%MONN.NW];if(!im)return;c.save();c.translate(x,y);c.scale(flip?-1:1,1);if(sq)c.scale(1+sq,1-sq);c.drawImage(im,B[0]*q,B[1]*q,B[2]*q,B[3]*q);c.restore()}
-const BGI={std:{sand:[['sand_s1',.52,.74],['sand_s2',.34,.52]],wadi:[['wadi_s1',.44,.62],['wadi_s2',.46,.66]],sea:[['sea_s',0,0]],mount:[['mount_s',.47,.66]],castle:[['castle_s',0,0]],city:[['city_s',.52,.7]],fact:[['fact_s',.58,.76]],forest:[['forest_s',.5,.7]],cave:[['cave_s',.53,.66]]},
+const BGI={std:{sand:[['sand_s1',.52,.74]],wadi:[['wadi_s1',.44,.62],['wadi_s2',.46,.66],['sand_s2',.34,.52]],sea:[['sea_s',0,0]],mount:[['mount_s',.47,.66]],castle:[['castle_s',0,0]],city:[['city_s',.52,.7]],fact:[['fact_s',.58,.76]],forest:[['forest_s',.5,.7]],cave:[['cave_s',.53,.66]]},
 gold:{sand:[['sand_g',.6,.78]],wadi:[['wadi_g',0,0]],sea:[['sea_g',0,0]],mount:[['mount_g1',0,0],['mount_g2',.75,.87]],castle:[['castle_g1',0,0],['castle_g2',.69,.8]],city:[['city_g1',0,0],['city_g2',0,0]],fact:[['fact_g1',.74,.85],['fact_g2',.55,.72]],forest:[['forest_g',0,0]],cave:[['cave_g',0,0]]}};
 const IC={};let bgK='',bgI=0,bgT=0;
 function gi(n){let o=IC[n];if(!o){o=IC[n]=new Image();o.src='img/bg/'+n+'.webp'}return o.complete&&o.naturalWidth?o:null}

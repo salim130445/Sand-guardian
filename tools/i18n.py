@@ -140,7 +140,10 @@ def main():
                 print('  %s batch %d skipped (bad reply), will retry next run' % (lg, b // BATCH), flush=True)
                 continue
             for k, v in zip(part, res):
-                if isinstance(v, str) and v.strip(): cur[k] = v.strip()
+                if isinstance(v, str) and v.strip():
+                    v = v.strip()
+                    if LANGS[lg][2] == 'ltr': v = v.replace('٪', '%').replace('،', ',').replace('؛', ';').replace('؟', '?')
+                    cur[k] = v
             json.dump(cur, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
             print('  %s %d/%d' % (lg, min(b + BATCH, len(need)), len(need)), flush=True)
 

@@ -602,7 +602,7 @@
 "مطر السم": "Poison Rain",
 "مطر النار": "Fire Rain",
 "مطر سم من فوق": "Poison rain from above",
-"مطلوب": "Required",
+"مطلوب": "Wanted",
 "مع الجواهر اليومية، ويفتح صندوق خشب مجاناً": "With the daily gems, and opens a wooden chest for free",
 "معه": "With it",
 "مغناطيس صغير": "Small Magnet",
@@ -723,7 +723,7 @@
 "٪ صحة كل": "% health every",
 "٪ لكل قطعة تطلع أسطورية": "% per piece to turn out legendary",
 "٪ من صحته كل": "% of health every",
-"٪ من ضرر الخنجر يرجع لك صحة، والخناجر تطير بأثر ذهبي": "٪ of dagger damage returns to you as health, and the daggers fly with a golden trail",
+"٪ من ضرر الخنجر يرجع لك صحة، والخناجر تطير بأثر ذهبي": "% of dagger damage returns to you as health, and the daggers fly with a golden trail",
 "٪ من كل اللي تجمعه، وترتفع مع المستويات": "% of everything you collect, rising with levels",
 "٪ وهجوم": "% and attack",
 "٪ ويرتفع مع المستويات": "% and rises with levels",
@@ -734,5 +734,5 @@
 "٪، بلهب أزرق": "%, with a blue flame",
 "٪، والرصاصة تطير بوهج بنفسجي": "%, and the bullet flies with a purple glow",
 "٪، والقوس يصير أزرق": "%, and the arc turns blue",
-"٪، وتطير الخناجر بأثر أزرق": "٪, and the daggers fly with a blue trail"
+"٪، وتطير الخناجر بأثر أزرق": "%, and the daggers fly with a blue trail"
 }

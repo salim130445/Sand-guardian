@@ -1,0 +1,80 @@
+{
+ "en": {
+  "name": "English",
+  "dir": "ltr",
+  "tts": "en-US",
+  "n": 740
+ },
+ "es": {
+  "name": "Español",
+  "dir": "ltr",
+  "tts": "es-MX",
+  "n": 1629
+ },
+ "pt": {
+  "name": "Português",
+  "dir": "ltr",
+  "tts": "pt-BR",
+  "n": 0
+ },
+ "fr": {
+  "name": "Français",
+  "dir": "ltr",
+  "tts": "fr-FR",
+  "n": 0
+ },
+ "de": {
+  "name": "Deutsch",
+  "dir": "ltr",
+  "tts": "de-DE",
+  "n": 0
+ },
+ "tr": {
+  "name": "Türkçe",
+  "dir": "ltr",
+  "tts": "tr-TR",
+  "n": 0
+ },
+ "ru": {
+  "name": "Русский",
+  "dir": "ltr",
+  "tts": "ru-RU",
+  "n": 0
+ },
+ "id": {
+  "name": "Bahasa Indonesia",
+  "dir": "ltr",
+  "tts": "id-ID",
+  "n": 0
+ },
+ "hi": {
+  "name": "हिन्दी",
+  "dir": "ltr",
+  "tts": "hi-IN",
+  "n": 1629
+ },
+ "ur": {
+  "name": "اردو",
+  "dir": "rtl",
+  "tts": "ur-PK",
+  "n": 1629
+ },
+ "zh": {
+  "name": "简体中文",
+  "dir": "ltr",
+  "tts": "zh-CN",
+  "n": 1629
+ },
+ "ja": {
+  "name": "日本語",
+  "dir": "ltr",
+  "tts": "ja-JP",
+  "n": 0
+ },
+ "ko": {
+  "name": "한국어",
+  "dir": "ltr",
+  "tts": "ko-KR",
+  "n": 0
+ }
+}

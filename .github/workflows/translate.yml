@@ -1,0 +1,40 @@
+name: ترجمة اللعبة
+# يترجم النصوص الجديدة في اللعبة لكل اللغات ويحفظها في مجلد i18n.
+# يشتغل لحاله لما يتغير index.html، أو يدوياً من تبويب Actions.
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "اللغات مفصولة بفاصلة (فاضي = الكل). مثال: es,zh,ur"
+        required: false
+        default: ""
+  push:
+    branches: [main, profile-studio]
+    paths: ['index.html', 'tools/i18n.py', 'tools/langs.txt', '.github/workflows/translate.yml']
+concurrency:
+  group: translate-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v6
+      - name: translate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LANGS_IN: ${{ github.event.inputs.langs }}
+        run: |
+          if [ -z "$LANGS_IN" ]; then LANGS_IN="$(cat tools/langs.txt)"; fi
+          python3 tools/i18n.py --langs "$LANGS_IN"
+      - name: save
+        if: always()
+        run: |
+          git config user.name "sand-guardian-translator"
+          git config user.email "actions@users.noreply.github.com"
+          git add i18n
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "ترجمة تلقائية: تحديث ملفات اللغات"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

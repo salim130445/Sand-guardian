@@ -1606,6 +1606,17 @@ html.thG #hCard.cpic .dkin{background:#2b160c var(--cg) center/cover no-repeat!i
 #hCard.cpic .dkin>small,html.thG #hCard.cpic .dkin>small{color:#f6e6c8!important;text-shadow:0 1px 2px #000}
 #hCard.cpic .chc i{background:rgba(255,255,255,.32)}
 #hCard.cpic.lock .dkin{filter:grayscale(.3) brightness(.9)}
+#mapG .dkc.cpic .dkin{position:relative;overflow:hidden;background:#2b160c var(--cs) center/cover no-repeat!important;padding-bottom:9px!important}
+#mapG .dkc.cpic .dkin::before{content:'';position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(rgba(20,8,2,0),rgba(20,8,2,.84) 62%);pointer-events:none}
+#mapG .dkc.cpic .dkpic{visibility:hidden}
+#mapG .dkc.cpic .dkin>b,#mapG .dkc.cpic .dkty,#mapG .dkc.cpic .dkin>small,#mapG .dkc.cpic .chc{position:relative}
+#mapG .dkc.cpic .dkin>b{color:#ffe9a8!important;text-shadow:0 2px 0 #1a0c04,0 0 6px #000!important}
+#mapG .dkc.cpic .dkin>small{color:#f6e6c8!important;text-shadow:0 1px 2px #000}
+#mapG .dkc.cpic .chc i{background:rgba(255,255,255,.32)}
+#mapG .dkc.cpic.lock .dkin{filter:grayscale(.3) brightness(.9)}
+html.thG #mapG .dkc.cpic .dkin{background-image:var(--cg)!important}
+#mapG .dkc.cpic .dkpic{visibility:visible!important;background:none!important;border:0!important}
+#mapG .dkc.cpic .dkpic canvas{visibility:hidden}
 /*GOLDUI-END*/
 .mnav{grid-template-columns:repeat(5,minmax(0,1fr))!important;direction:rtl;gap:2px!important}
 .nb{font-size:10px!important}
@@ -4238,7 +4249,7 @@ function cardSnd(){try{if(!A.ctx||!A.on||!A.fx||A.ctx.state!=='running'||!A.fg)r
 function mgRel(i){const N=MKEYS.length;return((i-mgI)%N+N)%N}
 function mgPlace(c){const r=mgRel(+c.dataset.i);c.style.zIndex=100-r;c.style.opacity=r>3?0:1;c.style.pointerEvents=r?'none':'';c.style.transform=r?`translateY(${r*10}px) scale(${1-r*.02}) rotate(${(r%2?-1:1)*Math.min(r,3)*1.3}deg)`:'';c.classList.toggle('top',!r);c.tabIndex=r?-1:0}
 function mgLay(skip){for(const c of $('mgTr').children)if(c!==skip)mgPlace(c);mgInfo()}
-function mgInfo(){const k=MKEYS[mgI],m=MAPS[k],u=!!P.unl[k],cur=k===homeView,b=$('dkOk');$('mgN').textContent=AR_NUM(mgI+1)+' من '+AR_NUM(MKEYS.length);b.textContent=cur?'الحالية':u?'اختيار':'مقفلة';b.className='dkbtn pick'+(cur?' cur':u?'':' lock');b.setAttribute('aria-label',(cur?'الخريطة الحالية: ':u?'اختيار ':'مقفلة: ')+m.n)}
+function mgInfo(){const k=MKEYS[mgI],m=MAPS[k],u=!!P.unl[k],cur=k===homeView,b=$('dkOk');$('mgN').textContent=AR_NUM(mgI+1)+' من '+AR_NUM(MKEYS.length);b.textContent=cur?'الحالية':u?'اختيار':'معاينة';b.className='dkbtn pick'+(cur?' cur':'');b.setAttribute('aria-label',(cur?'الخريطة الحالية: ':u?'اختيار ':'مقفلة: ')+m.n)}
 function mgDraw(){const h0=homeView,T=$('mgTr').children;for(let r=0;r<3;r++){const c=T[(mgI+r)%T.length];homeView=c.dataset.m;try{drawMapArt(c.querySelector('canvas'),0)}catch(_){}}homeView=h0}
 function mgSay(){const k=MKEYS[mgI],m=MAPS[k];say(AR_NUM(mgI+1)+'. '+m.n+'، '+(MTYP[k]||'')+(P.unl[k]?'':'، مقفلة'),true)}
 function mgNext(dir){if(mgBusy)return;mgBusy=1;const T=$('mgTr'),c=T.children[mgI];cardSnd();c.style.transition='transform .32s cubic-bezier(.4,.1,.7,.4),opacity .32s';c.style.transform=`translate(${dir*135}%,-6%) rotate(${dir*24}deg)`;c.style.opacity=0;c.style.zIndex=300;mgI=(mgI+1)%MKEYS.length;mgLay(c);mgDraw();
@@ -4246,10 +4257,10 @@ function mgNext(dir){if(mgBusy)return;mgBusy=1;const T=$('mgTr'),c=T.children[mg
 function mgPrev(){if(mgBusy)return;mgBusy=1;const T=$('mgTr');mgI=(mgI-1+MKEYS.length)%MKEYS.length;const c=T.children[mgI];cardSnd();c.style.transition='none';c.style.zIndex=300;c.style.opacity=0;c.style.transform='translate(135%,-6%) rotate(24deg)';void c.offsetWidth;c.style.transition='';mgLay();mgDraw();setTimeout(()=>{mgBusy=0},330);mgSay()}
 function mgOpen(){audioInit();const T=$('mgTr');mgI=Math.max(0,MKEYS.indexOf(homeView));
   T.innerHTML=MKEYS.map((k,i)=>{const m=MAPS[k],u=!!P.unl[k],bs=P.best[k]||0,cl=mcCol(m),st=!u?'افز في '+MAPS[m.unlock].n+' عشان تفتحها':bs>LW?'فزت هنا':bs?'أبعد جولة '+bs+' من '+LW:'ما لعبت هنا بعد',nn=AR_NUM(i+1);
-    return`<div class="dkc t-${mcTh(k)}${u?'':' lock'}" data-m="${k}" data-i="${i}" style="--c1:${cl[0]};--c2:${cl[1]}" role="group" aria-label="${nn}. ${m.n}، النوع: ${MTYP[k]||''}، ${st}"><i class="dkno" aria-hidden="true">${mcNo(k,i)}</i><i class="dkno b" aria-hidden="true">${mcNo(k,i)}</i><div class="dkin"><div class="dkpic"><canvas aria-hidden="true"></canvas>${u?'':'<span class="dklk" aria-hidden="true">'+LOCKSVG+'</span>'}</div><b>${m.n}</b><span class="dkty">${MTYP[k]||''}</span><small>${st}</small></div></div>`}).join('');
+    const th=mcTh(k),pc=CARDP.includes(th);return`<div class="dkc t-${th}${u?'':' lock'}${pc?' cpic':''}" data-m="${k}" data-i="${i}" style="--c1:${cl[0]};--c2:${cl[1]}${pc?`;--cs:url(img/card/${th}_s.webp);--cg:url(img/card/${th}_g.webp)`:''}" role="group" aria-label="${nn}. ${m.n}، النوع: ${MTYP[k]||''}، ${st}"><i class="dkno" aria-hidden="true">${mcNo(k,i)}</i><i class="dkno b" aria-hidden="true">${mcNo(k,i)}</i><div class="dkin"><div class="dkpic"><canvas aria-hidden="true"></canvas>${u?'':'<span class="dklk" aria-hidden="true">'+LOCKSVG+'</span>'}</div><b>${m.n}</b><span class="dkty">${MTYP[k]||''}</span><small>${st}</small></div></div>`}).join('');
   $('mapG').hidden=false;for(const c of T.children){c.style.transition='none';mgPlace(c)}void T.offsetWidth;for(const c of T.children)c.style.transition='';mgInfo();mgDraw();cardSnd();clearInterval(mgIv);mgIv=setInterval(()=>{if($('mapG').hidden){clearInterval(mgIv);return}mgDraw()},350);$('mgNx').focus({preventScroll:true})}
 function mgClose(){$('mapG').hidden=true;clearInterval(mgIv);homeDirty=true;$('hCard').focus({preventScroll:true})}
-function mgPick(){const k=MKEYS[mgI];if(!P.unl[k]){const t='افز في '+MAPS[MAPS[k].unlock].n+' عشان تفتح '+MAPS[k].n;toast(t);say(t,true);return}const d=MKEYS.indexOf(k)-MKEYS.indexOf(homeView);mgClose();if(d)setView(d)}
+function mgPick(){const k=MKEYS[mgI];if(!P.unl[k]){const t='افز في '+MAPS[MAPS[k].unlock].n+' عشان تفتح '+MAPS[k].n;toast(t);say(t,true)}const d=MKEYS.indexOf(k)-MKEYS.indexOf(homeView);mgClose();if(d)setView(d)}
 {const T=$('mgTr');let st=null;
   T.addEventListener('pointerdown',e=>{const c=e.target.closest('.dkc.top');if(!c||mgBusy)return;st={c,x:e.clientX,y:e.clientY,dx:0};c.style.transition='none';try{c.setPointerCapture(e.pointerId)}catch(_){}});
   T.addEventListener('pointermove',e=>{if(!st)return;st.dx=e.clientX-st.x;st.c.style.transform=`translate(${st.dx}px,${(e.clientY-st.y)*.25}px) rotate(${st.dx*.06}deg)`});

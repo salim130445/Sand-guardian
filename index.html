@@ -4235,11 +4235,13 @@ const PPCSS=H=>`
 @media (prefers-reduced-motion:reduce){.ppR.ppNx .ppBx{animation:none}}
 .ppBk{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:2px 16px;margin:8px 0 2px;border-radius:17px;border:2px solid #ffd23f;background:#2b1650;color:#ffe9a8;font:700 13px Tajawal,sans-serif}
 .ppHub{direction:rtl;padding:10px 12px 12px;text-align:center}.ppHs{margin:2px 0 12px;font-size:13px;color:#d9d0ea}
-.ppHg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ppHc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px 12px;border-radius:20px;border:5px solid #ffd23f;background:linear-gradient(160deg,#4b2c86,#22133f);box-shadow:0 6px 0 rgba(0,0,0,.45),0 0 16px rgba(255,200,60,.35);color:#fff;font:inherit;text-align:center}
-.ppHc .ppHi{width:64px;height:64px;display:grid;place-items:center}.ppHc .ppHi svg,.ppHc .ppHi img{width:64px;height:64px;display:block}
-.ppHc b{font:400 21px/1.1 Lalezar,Tajawal,sans-serif;color:#ffd76a}.ppHc small{font-size:12px;color:#d9d0ea}.ppHc .ppBar{width:100%;margin:4px 0 0}
-.ppHc.ppSoon{border-color:#5a4d74;background:linear-gradient(160deg,#3a2f52,#1f1832);box-shadow:0 6px 0 rgba(0,0,0,.45)}.ppHc.ppSoon .ppHi{filter:grayscale(.8) brightness(.7)}.ppHc.ppSoon b{color:#b9add0}
+.ppHg{display:grid;grid-template-columns:1fr;gap:14px;margin-top:10px}
+.ppHc{position:relative;display:block;width:100%;padding:0;aspect-ratio:16/9;overflow:hidden;border-radius:22px;border:5px solid #ffd23f;background:#22133f;box-shadow:0 6px 0 rgba(0,0,0,.45),0 0 18px rgba(255,200,60,.4);color:#fff;font:inherit;text-align:center}
+.ppHc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ppHt{position:absolute;inset-inline:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 14px 9px;background:linear-gradient(to top,rgba(14,6,30,.92) 35%,rgba(14,6,30,0))}
+.ppHt b{font:400 25px/1.1 Lalezar,Tajawal,sans-serif;color:#ffd76a;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.8)}.ppHt small{font:700 12px Tajawal,sans-serif;color:#fff;direction:ltr}.ppHt .ppBar{width:70%;margin:2px 0 0}
+.ppHc.ppSoon{border-color:#6b5c8a;box-shadow:0 6px 0 rgba(0,0,0,.45)}.ppHc.ppSoon>img{filter:grayscale(.45) brightness(.62)}.ppHc.ppSoon .ppHt b{color:#d6cbea}
+.ppLk{position:absolute;top:10px;inset-inline-start:10px;padding:2px 12px;border-radius:12px;background:#1a1030;border:2px solid #b9add0;color:#fff;font:700 12px/18px Tajawal,sans-serif;font-style:normal}
 .ppDot{position:absolute;top:-8px;inset-inline-end:-6px;min-width:24px;height:24px;border-radius:12px;background:#e6122f;border:2px solid #fff;color:#fff;font:700 13px/20px Tajawal,sans-serif;font-style:normal}`;
 function ppParts(r){const K={g:'مفتاح ذهبي',s:'مفتاح فضي',b:'مفتاح برونزي'};
  return r.k==='gems'?['+'+r.v,'جواهر']:r.k==='item'?['',(r.sl==='weapon'?'سلاح ':'درع ')+RAR[r.r].n]:r.k==='comp'?['','رفيق: '+CP[r.c].n]:r.k==='key'?['+'+r.v,K[r.t]]:r.k==='hp'?['+'+r.v,'صحة']:r.k==='atk'?['+'+r.v+'٪','هجوم']:r.k==='coins'?['+'+r.v,'فلوس']:r.k==='hsh'?['+'+r.v,'شظايا بطل']:r.k==='csh'?['+'+r.v,'قطع رفيق']:r.k==='htok'?['+'+r.v,'شارات الأبطال']:r.k==='ctok'?['+'+r.v,'نقاط الرفقاء']:['+'+r.v,'تذكرة تخطي']}
@@ -4251,10 +4253,10 @@ function ppIcon(r){try{const im=u=>'<img src="'+u+'" alt="">';
 let ppView='hub';
 function ppUI(){if(ppView==='path')return ppPath();const B=$('ppBox');if(!B)return;ppCssOn();const d=ppD(),nx=d.n<PPN?ppNeed(d.n+1):0,pc=nx?Math.round(Math.min(1,d.x/nx)*100):100,sl=(d.s||0)+(d.b||0);
  const ic=k=>{try{return svg(k)}catch(e){return''}};
- B.innerHTML=`<section class="ppHub" aria-label="التطوير"><div class="ppTt" role="heading" aria-level="2">التطوير</div><p class="ppHs">اختر المسار اللي تبي تدخله</p><div class="ppHg">
-<button class="ppHc" id="ppGo" aria-label="مسار التقدم. الخطوة ${d.n} من ${PPN}، ${pc} بالمية للهدية الجاية${sl?'، عندك '+sl+' ختم جاهز':''}. اضغط للدخول"><span class="ppHi" aria-hidden="true">${ic('navUp')}</span><b aria-hidden="true">مسار التقدم</b><small aria-hidden="true">الخطوة ${d.n} من ${PPN}</small><span class="ppBar" aria-hidden="true"><i style="width:${pc}%"></i></span>${sl?'<i class="ppDot" aria-hidden="true">'+sl+'</i>':''}</button>
-<div class="ppHc ppSoon" role="img" aria-label="المسار الملكي، قريباً"><span class="ppHi" aria-hidden="true">${ic('trophy')}</span><b aria-hidden="true">المسار الملكي</b><small aria-hidden="true">قريباً</small></div>
-<div class="ppHc ppSoon" role="img" aria-label="مسار الزعماء، قريباً"><span class="ppHi" aria-hidden="true">${ic('battle')}</span><b aria-hidden="true">مسار الزعماء</b><small aria-hidden="true">قريباً</small></div>
+ B.innerHTML=`<section class="ppHub" aria-label="التطوير"><div class="ppTt" role="heading" aria-level="2">التطوير</div><div class="ppHg">
+<button class="ppHc" id="ppGo" aria-label="مسار التقدم. الخطوة ${d.n} من ${PPN}، ${pc} بالمية للهدية الجاية${sl?'، عندك '+sl+' ختم جاهز':''}. اضغط للدخول"><img src="img/pp-hub-path.webp" alt="" aria-hidden="true"><span class="ppHt" aria-hidden="true"><b>مسار التقدم</b><small>${d.n} / ${PPN}</small><span class="ppBar"><i style="width:${pc}%"></i></span></span>${sl?'<i class="ppDot" aria-hidden="true">'+sl+'</i>':''}</button>
+<div class="ppHc ppSoon" role="img" aria-label="المسار الملكي، قريباً"><img src="img/pp-hub-royal.webp" alt="" aria-hidden="true"><span class="ppHt" aria-hidden="true"><b>المسار الملكي</b></span><i class="ppLk" aria-hidden="true">قريباً</i></div>
+<div class="ppHc ppSoon" role="img" aria-label="مسار الزعماء، قريباً"><img src="img/pp-hub-boss.webp" alt="" aria-hidden="true"><span class="ppHt" aria-hidden="true"><b>مسار الزعماء</b></span><i class="ppLk" aria-hidden="true">قريباً</i></div>
 </div></section>`;
  $('ppGo').onclick=()=>{ppView='path';ppUI()};const mb=B.closest('.mbody');if(mb)mb.scrollTop=0}
 function ppCssOn(){if($('ppCss'))return;const H=124,st=document.createElement('style');st.id='ppCss';st.textContent=PPCSS(H);document.head.appendChild(st)}

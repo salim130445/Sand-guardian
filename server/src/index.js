@@ -137,6 +137,21 @@ export default {
         return J({ id: p.id, name: p.name_hidden ? 'لاعب' : (p.name || 'لاعب'), look: r ? r.look : '', av: p.has_av && !p.photo_hidden ? p.avatar_at : 0, stats, points: r ? r.points : 0, rank, region: r ? r.region : '', me: p.id === me.id });
       }
 
+      if (path === '/v1/save') {
+        // Cloud copy of the player's progress, so entering the account code on any device brings everything back.
+        if (method === 'GET') {
+          const r = await env.DB.prepare('SELECT data, updated_at FROM saves WHERE player_id = ?').bind(me.id).first();
+          return J({ data: r ? r.data : '', updated_at: r ? r.updated_at : 0 });
+        }
+        if (method === 'POST') {
+          const d = (await body(req)).data;
+          if (typeof d !== 'string' || d.length < 2 || d.length > 400000) return J({ error: 'bad_save' }, 422);
+          try { const o = JSON.parse(d); if (!o || typeof o !== 'object' || typeof o['sg-prog'] !== 'string') throw 0; } catch { return J({ error: 'bad_save' }, 422); }
+          await env.DB.prepare('INSERT INTO saves (player_id, data, updated_at) VALUES (?,?,?) ON CONFLICT(player_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at').bind(me.id, d, now()).run();
+          return J({ ok: true });
+        }
+      }
+
       if (method === 'POST' && path === '/v1/boss/score') {
         const b = await body(req), ev = bossNow(), damage = int(b.damage), seconds = int(b.seconds), t = now();
         if (String(b.event || '') !== ev.id) return J({ error: 'event_closed', event: ev.id }, 409);

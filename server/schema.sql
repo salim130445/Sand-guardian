@@ -93,3 +93,6 @@ CREATE INDEX IF NOT EXISTS reports_target ON reports(target_id, reason);
 CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, player_id TEXT NOT NULL REFERENCES players(id), created_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS link_tries (ip TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS link_tries_ip ON link_tries(ip, at);
+
+-- cloud copy of each player's progress (restored when the account code is entered on another device)
+CREATE TABLE IF NOT EXISTS saves (player_id TEXT PRIMARY KEY REFERENCES players(id), data TEXT NOT NULL, updated_at INTEGER NOT NULL);

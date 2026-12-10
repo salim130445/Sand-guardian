@@ -24,12 +24,30 @@
     return fetch(path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, signal: c.signal })
       .then(function (r) { clearTimeout(t); return r.json().then(function (j) { return { status: r.status, json: j }; }); });
   }
-  // Right after entering an account code on this device: take the account's saved name and photo from the server.
+  // Cloud save: the game's saved keys are copied to the server, and brought back after an account code is entered.
+  function localSave() { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sg-[a-z0-9-]+$/.test(k) && k !== KEY && k !== 'sg-code-ok') o[k] = localStorage.getItem(k); } } catch (e) {} return o; }
+  var lastUp = '', lastUpAt = 0;
+  function upload(force) {
+    if (!online || !st || !st.token || st.pull) return;
+    var o = localSave(); if (typeof o['sg-prog'] !== 'string') return;
+    var d = JSON.stringify(o); if (d === lastUp || d.length > 390000) return;
+    if (!force && Date.now() - lastUpAt < 60000) return;
+    lastUp = d; lastUpAt = Date.now();
+    try { fetch('/v1/save', { method: 'POST', keepalive: d.length < 60000, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + st.token }, body: JSON.stringify({ data: d }) }).catch(function () { lastUp = ''; }); } catch (e) { lastUp = ''; }
+  }
+  // Right after entering an account code on this device: take the account's progress, name and photo from the server.
   function pull() {
-    return call('GET', '/v1/me?image=1', null, st.token).then(function (m) {
-      if (m.status !== 200) return;
-      var ok = false; try { ok = window.__sgNet && window.__sgNet.restore && window.__sgNet.restore(m.json.name || '', m.json.image || ''); } catch (e) {}
-      if (ok) { st.n = m.json.name || name(); delete st.pull; keep(); }
+    return call('GET', '/v1/save', null, st.token).then(function (sv) {
+      if (sv.status === 200 && sv.json.data) {
+        var o = JSON.parse(sv.json.data), n = 0;
+        for (var k in o) if (/^sg-[a-z0-9-]+$/.test(k) && k !== KEY && k !== 'sg-code-ok' && typeof o[k] === 'string') { localStorage.setItem(k, o[k]); n++; }
+        if (n) { delete st.pull; st.n = ''; try { st.n = JSON.parse(o['sg-prog']).pf.n || ''; } catch (e) {} keep(); location.reload(); return new Promise(function () {}); }
+      }
+      return call('GET', '/v1/me?image=1', null, st.token).then(function (m) {
+        if (m.status !== 200) return;
+        var ok = false; try { ok = window.__sgNet && window.__sgNet.restore && window.__sgNet.restore(m.json.name || '', m.json.image || ''); } catch (e) {}
+        if (ok) { st.n = m.json.name || name(); delete st.pull; keep(); }
+      });
     }).catch(function () {});
   }
   function register() {
@@ -111,6 +129,6 @@
     document.getElementById(first ? 'sgCodeV' : 'sgCodeOk').setAttribute('tabindex', '0'); document.getElementById(first ? 'sgCodeV' : 'sgCodeOk').focus();
   }
   function firstRun() { var ok = null; try { ok = localStorage.getItem('sg-code-ok'); } catch (e) {} if (online && code && !ok) codeDialog(true); }
-  function start() { connect().then(function () { firstRun(); setInterval(syncName, 5000); setInterval(syncRank, 20000); setInterval(function () { if (!online) connect(); }, 60000); }); }
+  function start() { connect().then(function () { firstRun(); setInterval(syncName, 5000); setInterval(syncRank, 20000); setTimeout(function () { upload(true); }, 8000); setInterval(function () { upload(false); }, 15000); document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') upload(true); }); window.addEventListener('pagehide', function () { upload(true); }); setInterval(function () { if (!online) connect(); }, 60000); }); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();

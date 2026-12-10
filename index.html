@@ -1723,7 +1723,7 @@ html.thG #mapG .dkc.cpic .dkin{background-image:var(--cg)!important}
       <div class="tsoon"><span class="tcup" id="tCup"></span><h2>الفعاليات</h2><p>قريباً! هنا بتكون البطولات وتحدي الزعيم والفعاليات الخاصة.</p></div>
     </div>
     <div class="scr" id="upg" hidden>
-      <div class="tsoon"><span class="tcup" id="uCup"></span><h2>التطوير</h2><p>قريباً! هنا بيكون مسار التطوير اللي تقوّي فيه بطلك خطوة خطوة.</p></div>
+      <span id="uCup" hidden></span><div id="ppBox"></div>
     </div>
     <div class="scr" id="mpt" hidden><h2>الخرائط</h2><div class="maps" id="maps"></div></div>
     <div class="scr" id="set" hidden>
@@ -4167,7 +4167,60 @@ const loadout=()=>Object.keys(S.w).map(id=>(S.w[id]>=5?WP[id].evoN:WP[id].n)+' '
 const mapId=()=>Object.keys(MAPS).find(k=>MAPS[k]===MAP);
 function rcard(it,d){const R=RAR[it.r];return`<button class="rtile pop3" style="animation-delay:${d||0}s" data-ru="${it.u}" aria-label="${IT[it.s][it.t].n}، ${R.n}، ${slotOf(it.s).n}. اضغط للتفاصيل"><span class="tile r${it.r}">${tileIn(it)}</span><b style="color:${R.c}">${IT[it.s][it.t].n}</b></button>`}
 function rtileX(art,q,name,tip,cls,d){return`<button class="rtile pop3" style="animation-delay:${d||0}s" data-tip="${tip}" aria-label="${name} ${q}. ${tip}"><span class="tile rx ${cls||''}"><span class="rxa">${art}</span><span class="tq">${q}</span></span><b>${name}</b></button>`}
-function finish(won){trialTick();if(S.surv)return finishSurv(won);const mid=mapId();dmDay();P.dm.runs++;P.dm.kills+=S.kills;P.dm.wave=Math.max(P.dm.wave,won?8:S.wave);P.st.kills+=S.kills;P.st.runs++;if(won)P.st.wins=(P.st.wins||0)+1;accXP((S.kills+S.wave*12+(won?150:0))*DF().rw);P.best[mid]=Math.max(P.best[mid]||0,won?LW+1:S.wave);if(won){P.bestD=P.bestD||{};const pc=P.bestD[mid]||0,nc=(P.diff||0)+1;if(nc>pc){S._pc=pc;S._nc=nc;if(nc>=2&&pc<2)P.keys.s+=1;if(nc>=3&&pc<3)P.keys.g+=1;setTimeout(()=>toast(nc>=3?'تاج المستحيل! +1 مفتاح ذهبي':nc>=2?'تاج الصعب! +1 مفتاح فضي':''),1800)}P.bestD[mid]=Math.max(pc,nc)}
+
+/* ===== progression path (owner spec 2026-12-10): every gift is visible; reaching a step lights it up and grants it automatically ===== */
+const PPN=120,ppNeed=i=>100+20*i;
+function ppD(){if(!P.pp)P.pp={x:0,n:0,hp:0,atk:0,s:0,b:0};return P.pp}
+function ppReward(i){const t=Math.floor((i-1)/20),m=i%10;
+ if(i%40===0)return{k:'gems',v:350};
+ if(i===100)return{k:'item',sl:'armor',r:3};
+ if(i===20||i===60)return{k:'item',sl:'weapon',r:i===20?1:2};
+ if(i===30)return{k:'comp',c:'drone',v:20};if(i===90)return{k:'comp',c:'cloud',v:30};
+ if(i===50||i===110)return{k:'key',t:'g',v:1};if(i===10)return{k:'key',t:'s',v:1};if(i===70)return{k:'key',t:'s',v:2};
+ if(m===1||m===5||m===9)return{k:'hp',v:4+2*t};
+ if(m===3||m===7)return{k:'atk',v:1+.5*t};
+ if(m===2)return{k:'coins',v:200*(1+t)};
+ if(m===4)return{k:'hsh',v:3+t};
+ if(m===6)return{k:'csh',v:2+t};
+ const q=((i-8)/10)%4;return q===0?{k:'htok',v:50*(1+t)}:q===1?{k:'ctok',v:50*(1+t)}:q===2?{k:'tix',v:1}:{k:'key',t:'b',v:1}}
+const PPIC={gems:'💎',item:'🛡️',comp:'🦅',key:'🗝️',hp:'❤️',atk:'⚔️',coins:'🪙',hsh:'🧩',csh:'🧩',htok:'🏅',ctok:'🔧',tix:'🎫'};
+function ppTxt(r){const K={g:'مفتاح ذهبي',s:'مفتاح فضي',b:'مفتاح برونزي'};
+ return r.k==='gems'?'+'+r.v+' جوهرة':r.k==='item'?(r.sl==='weapon'?'سلاح ':'درع ')+RAR[r.r].n+' جاهز':r.k==='comp'?'رفيق: '+CP[r.c].n+' ('+r.v+' قطعة)':r.k==='key'?'+'+r.v+' '+K[r.t]:r.k==='hp'?'+'+r.v+' صحة دائمة':r.k==='atk'?'+'+r.v+'٪ هجوم دائم':r.k==='coins'?'+'+r.v+' فلوس':r.k==='hsh'?'+'+r.v+' شظايا بطل':r.k==='csh'?'+'+r.v+' قطع رفيق':r.k==='htok'?'+'+r.v+' شارات تطوير الأبطال':r.k==='ctok'?'+'+r.v+' نقاط تطوير الرفقاء':'+'+r.v+' تذكرة تخطي'}
+function ppGrant(i){const r=ppReward(i),d=ppD();
+ if(r.k==='gems')P.gems+=r.v;else if(r.k==='hp')d.hp+=r.v;else if(r.k==='atk')d.atk+=r.v;else if(r.k==='coins')P.coins+=r.v;
+ else if(r.k==='key')P.keys[r.t]+=r.v;else if(r.k==='tix')P.tix=(P.tix||0)+r.v;else if(r.k==='htok')P.heroTok=hvTok()+r.v;
+ else if(r.k==='ctok'){const c=cpD();c.tok+=r.v}else if(r.k==='hsh')shardGive(shardRandHero(),r.v);
+ else if(r.k==='csh'){const c=cpD(),ks=CPK.filter(k=>!CPPAID.includes(k)),k=ks[(rnd()*ks.length)|0];c.sh[k]=(c.sh[k]||0)+r.v}
+ else if(r.k==='comp'){const c=cpD();c.sh[r.c]=(c.sh[r.c]||0)+r.v}
+ else if(r.k==='item'){const ts=Object.keys(IT[r.sl]).filter(k=>!IT[r.sl][k].rare),t=ts[(rnd()*ts.length)|0];P.inv.push({u:P.uid++,s:r.sl,t,r:r.r,l:1,n:1})}
+ return ppTxt(r)}
+function ppAdd(v){const d=ppD(),got=[];if(d.n>=PPN)return;d.x+=v;
+ while(d.n<PPN&&d.x>=ppNeed(d.n+1)){d.x-=ppNeed(d.n+1);d.n++;got.push('الخطوة '+d.n+': '+ppGrant(d.n))}
+ if(d.n>=PPN)d.x=0;
+ if(got.length)setTimeout(()=>{try{const t='مسار التقدم! '+(got.length>3?'وصلت '+got.length+' خطوات جديدة، افتح صفحة التطوير تشوف هداياك':got.join('، '));toast(t);say(t,true);coinsUI()}catch(e){}},2200)}
+function ppTok(t,n){const d=ppD();d[t]=(d[t]||0)+n}
+function ppUse(t){const d=ppD();if(!(d[t]>0)||d.n>=PPN)return;d[t]--;ppAdd(t==='b'?ppNeed(d.n+1)-d.x:Math.ceil(ppNeed(d.n+1)/4));saveP();ppUI()}
+function ppUI(){const B=$('ppBox');if(!B)return;const d=ppD(),nx=d.n<PPN?ppNeed(d.n+1):0,pc=nx?Math.min(100,Math.round(d.x/nx*100)):100;
+ if(!$('ppCss')){const st=document.createElement('style');st.id='ppCss';st.textContent=`
+#ppBox{padding:6px 10px 90px;color:#fff}
+.ppH{background:linear-gradient(180deg,#5a2d82,#33184f);border:3px solid #f2b233;border-radius:16px;padding:10px 12px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.ppH h2{margin:0 0 4px;font-size:20px;color:#ffd76a}.ppH p{margin:2px 0;font-size:13px}
+.ppBar{height:14px;border-radius:8px;background:#1d0f2e;overflow:hidden;border:2px solid #f2b233;margin:6px 0}.ppBar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a00,#ffd23f)}
+.ppBt{display:flex;gap:8px;margin-top:6px}.ppBt button{flex:1;min-height:40px;border-radius:10px;border:0;font:inherit;font-size:13px;font-weight:bold;background:#f2b233;color:#3a2416}.ppBt button:disabled{background:#6b5a48;color:#cdbfae}
+.ppL{list-style:none;margin:0;padding:0 0 0 0;position:relative}
+.ppL:before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:21px;width:6px;border-radius:3px;background:#3a2a4d}
+.ppI{position:relative;display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 10px;border-radius:14px;background:#2a2136;border:2px solid #40334f;color:#9d93ab;filter:saturate(.35)}
+.ppI .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:13px;background:#40334f;color:#cfc6da;position:relative;z-index:1}
+.ppI .ic{font-size:24px;flex:none}.ppI .t{flex:1;font-size:15px;font-weight:bold}.ppI .s{font-size:12px;flex:none}
+.ppI.on{background:linear-gradient(90deg,#fff3c9,#ffd76a);border-color:#e8a417;color:#3a2416;filter:none}.ppI.on .n{background:#2f8f4e;color:#fff}
+.ppI.nx{border-color:#ffd23f;color:#fff;filter:none;box-shadow:0 0 0 3px rgba(255,210,63,.25)}.ppI.nx .n{background:#f2b233;color:#3a2416}
+.ppI.big .ic{font-size:30px}`;document.head.appendChild(st)}
+ let h=`<section class="ppH" aria-label="مسار التقدم"><h2>مسار التقدم</h2><p>${d.n>=PPN?'ختمت المسار كامل! خطوات جديدة تجي مع التحديثات.':'الخطوة '+d.n+' من '+PPN+'. باقي '+(nx-d.x)+' نقطة للخطوة الجاية.'}</p><div class="ppBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="التقدم للخطوة الجاية ${pc} بالمية"><i style="width:${pc}%"></i></div><p>قوتك من المسار: +${d.hp} صحة، +${d.atk}٪ هجوم. تنطبق على أي بطل تلعب فيه.</p><p>النقاط تجي من خبرة المباريات. ختم كبير من أول ختمة لكل خريطة، وختم صغير من طور الصمود.</p><div class="ppBt"><button id="ppS" ${d.s>0&&d.n<PPN?'':'disabled'}>ختم صغير ×${d.s||0}: ربع خطوة</button><button id="ppB" ${d.b>0&&d.n<PPN?'':'disabled'}>ختم كبير ×${d.b||0}: خطوة كاملة</button></div></section><ol class="ppL">`;
+ for(let i=1;i<=PPN;i++){const r=ppReward(i),on=i<=d.n,nxt=i===d.n+1,big=i%10===0,tx=ppTxt(r);
+  h+=`<li class="ppI${on?' on':''}${nxt?' nx':''}${big?' big':''}" ${nxt?'id="ppNx"':''} aria-label="الخطوة ${i}: ${tx}، ${on?'مستلمة':nxt?'الخطوة الجاية':'مقفلة'}"><span class="n" aria-hidden="true">${i}</span><span class="ic" aria-hidden="true">${PPIC[r.k]}</span><span class="t" aria-hidden="true">${tx}</span><span class="s" aria-hidden="true">${on?'✓ مستلمة':nxt?pc+'٪':'🔒'}</span></li>`}
+ B.innerHTML=h+'</ol>';$('ppS').onclick=()=>ppUse('s');$('ppB').onclick=()=>ppUse('b');
+ const e=$('ppNx');if(e)try{e.scrollIntoView({block:'center'})}catch(_){}}
+function finish(won){trialTick();if(S.surv)return finishSurv(won);const mid=mapId();dmDay();P.dm.runs++;P.dm.kills+=S.kills;P.dm.wave=Math.max(P.dm.wave,won?8:S.wave);P.st.kills+=S.kills;P.st.runs++;if(won)P.st.wins=(P.st.wins||0)+1;accXP((S.kills+S.wave*12+(won?150:0))*DF().rw);if(won&&(P.best[mid]||0)<LW+1)ppTok('b',1);P.best[mid]=Math.max(P.best[mid]||0,won?LW+1:S.wave);if(won){P.bestD=P.bestD||{};const pc=P.bestD[mid]||0,nc=(P.diff||0)+1;if(nc>pc){S._pc=pc;S._nc=nc;if(nc>=2&&pc<2)P.keys.s+=1;if(nc>=3&&pc<3)P.keys.g+=1;setTimeout(()=>toast(nc>=3?'تاج المستحيل! +1 مفتاح ذهبي':nc>=2?'تاج الصعب! +1 مفتاح فضي':''),1800)}P.bestD[mid]=Math.max(pc,nc)}
   try{window.cpEnd()}catch(_){}const coins=Math.round((S.coins*MAP.coin*(1+S.g.coin/100)+(won?200:0))*DF().rw);P.coins+=coins;const got=[];
   if(S.wave>=4)got.push(rollItem([72,24,3.6,.4]));if((P.diff||0)>=1&&S.wave>=6)got.push(rollItem(P.diff>=2?[38,45,15,2]:[58,34,7.3,.7]));let slotMsg='',slotK=null;if(won){slotK=mid==='coast'?'silver':mid==='wadi'?(rnd()<.3?'silver':'wood'):'wood';const fi=P.slots.indexOf(null);if(fi>=0){P.slots[fi]={k:slotK};slotMsg='، و'+CHB[slotK].n+' ينتظرك في صناديقي'}else{P.coins+=150;slotK=null;slotMsg='، وخانات الصناديق مليانة فأخذت 150 عملة بدل الصندوق'}}
   let unl='';for(const k in MAPS)if(MAPS[k].unlock===mid&&won&&!P.unl[k]){P.unl[k]=true;unl=' فتحت خريطة جديدة: '+MAPS[k].n+'!'}
@@ -4184,7 +4237,7 @@ function win(){setTimeout(fadEnd,0);S.mode='over';$('end').classList.add('won');
 function show(id){for(const o of document.querySelectorAll('.ov'))o.hidden=o.id!==id}
 let selSlot='weapon',selItem=null,tab='home';
 const SORD=['cht','eqt','home','tour','upg','set','mpt'];let lastScr='home';
-function goScr(id){const sd=SORD.indexOf(id)>SORD.indexOf(lastScr)?-1:1;const chg=id!==lastScr;lastScr=id;tab=id;$('prof').style.visibility=id==='home'?'':'hidden';$('prof').style.display=id==='cht'?'none':'';$('kchip').style.display=id==='cht'?'':'none';if(id==='cht')kchipUI();if(id==='home'&&chg)homeView=mapId();if(id==='eqt'){eqAnim=true;bagFilter=null}if(id!=='eqt'&&sheetU){sheetU=null;$('idet').hidden=true}for(const x of document.querySelectorAll('.nb'))x.setAttribute('aria-pressed',String(x.dataset.s===id));for(const k of['home','cht','eqt','mpt','set','tour','upg'])$(k).hidden=k!==id;$('title').classList.toggle('inner',id!=='home');$('title').querySelector('.mbody').scrollTop=0;menuUI();if(chg){const el=$(id);el.style.setProperty('--sd',sd);el.classList.remove('sin');void el.offsetWidth;el.classList.add('sin')}}
+function goScr(id){if(id==='upg')setTimeout(ppUI,0);const sd=SORD.indexOf(id)>SORD.indexOf(lastScr)?-1:1;const chg=id!==lastScr;lastScr=id;tab=id;$('prof').style.visibility=id==='home'?'':'hidden';$('prof').style.display=id==='cht'?'none':'';$('kchip').style.display=id==='cht'?'':'none';if(id==='cht')kchipUI();if(id==='home'&&chg)homeView=mapId();if(id==='eqt'){eqAnim=true;bagFilter=null}if(id!=='eqt'&&sheetU){sheetU=null;$('idet').hidden=true}for(const x of document.querySelectorAll('.nb'))x.setAttribute('aria-pressed',String(x.dataset.s===id));for(const k of['home','cht','eqt','mpt','set','tour','upg'])$(k).hidden=k!==id;$('title').classList.toggle('inner',id!=='home');$('title').querySelector('.mbody').scrollTop=0;menuUI();if(chg){const el=$(id);el.style.setProperty('--sd',sd);el.classList.remove('sin');void el.offsetWidth;el.classList.add('sin')}}
 for(const b of document.querySelectorAll('.nb'))b.addEventListener('click',()=>goScr(b.dataset.s));
 for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>goScr(b.dataset.go));
 function coinsUI(){topUI();$('coins').innerHTML=svg('coin')+'<span>'+P.coins+'</span>';$('coins').setAttribute('aria-label',P.coins+' عملة');$('ddot').hidden=P.daily===today();$('edot').hidden=!P.inv.some(i=>i.n)}
@@ -4364,7 +4417,7 @@ const lvNeed=l=>80+40*l;
 function accLv(){let l=1,x=P.ax;while(x>=lvNeed(l)){x-=lvNeed(l);l++}return{l,x,need:lvNeed(l)}}
 let lastXP=null;
 function xpCard(){if(!lastXP)return'';const L=accLv();return rtileX('<span class="xpt">XP</span>','+'+lastXP.g,lastXP.up?'مستوى '+L.l+'!':'خبرة','مستوى حسابك '+L.l+'، '+L.x+' من '+L.need+' XP للمستوى الجاي'+(lastXP.gm?'. أخذت '+lastXP.gm+' جوهرة على المستوى الجديد':''),'rxp',.4)+(lastXP.gm?rtileX(svg('gem'),'+'+lastXP.gm,'جواهر','مكافأة المستوى الجديد','rg',.5):'')}
-function accXP(v){const a=accLv().l;P.ax+=Math.max(0,Math.round(v));const b=accLv().l;const gm=20*Math.max(0,b-Math.max(a,9));lastXP={g:Math.round(v),up:b-a,gm};if(b>a){P.gems+=gm;for(let l=a+1;l<=b;l++){if(l%10===0)P.keys.g++;else if(l%5===0)P.keys.s++}setTimeout(()=>{toast('مستوى الحساب '+b+'!'+(gm?' +'+gm+' جوهرة':''));say('ارتفع مستوى حسابك إلى '+b+(gm?' وأخذت '+gm+' جوهرة':'. الجواهر تبدأ من المستوى العاشر'),true)},1200)}saveP()}
+function accXP(v){ppAdd(Math.max(0,Math.round(v)));const a=accLv().l;P.ax+=Math.max(0,Math.round(v));const b=accLv().l;const gm=20*Math.max(0,b-Math.max(a,9));lastXP={g:Math.round(v),up:b-a,gm};if(b>a){P.gems+=gm;for(let l=a+1;l<=b;l++){if(l%10===0)P.keys.g++;else if(l%5===0)P.keys.s++}setTimeout(()=>{toast('مستوى الحساب '+b+'!'+(gm?' +'+gm+' جوهرة':''));say('ارتفع مستوى حسابك إلى '+b+(gm?' وأخذت '+gm+' جوهرة':'. الجواهر تبدأ من المستوى العاشر'),true)},1200)}saveP()}
 const PROFILE_CATALOG=[["om01","oman","حارس عُمان","Omani Guardian","kumma","#176e69","#d99b6d","#f5f0da","#d8b66e",0],["om02","oman","شيخ الجبل","Mountain Elder","mussar","#6d5149","#b97d55","#f4eee0","#c58e49",0],["om03","oman","بنت عُمان","Daughter of Oman","omani","#71334c","#cb8f68","#792448","#f1b95c",0],["om04","oman","صقر عُمان","Omani Falcon","falcon","#31574b","#d9b27b","#d8c29d","#e9b857",0],["gf01","gulf","فارس الخليج","Gulf Knight","ghutra","#253c59","#c58b59","#faf0dc","#d3a35b",0],["gf02","gulf","أمير الصحراء","Desert Prince","shemagh","#773d40","#aa724f","#f6e9d2","#d66b67",0],["gf03","gulf","لؤلؤة الخليج","Gulf Pearl","hijab","#224f6d","#b97955","#203643","#8bc9cc",0],["gf04","gulf","رحّالة الصحراء","Desert Wanderer","captain","#155a73","#a66b4c","#d7e8e2","#eeb65b",0],["gf05","gulf","أسد الرمال","Sand Lion","oryx","#766049","#e9e0c6","#e8dfc6","#d4b67c",0],["wo01","world","رحّالة الأطلس","Atlas Explorer","traveler","#566a38","#985f40","#e5c797","#b4d26e",0],["wo02","world","فارس الشرق","Eastern Knight","samurai","#7a414b","#d8a582","#36445b","#e6a866",0],["wo03","world","حارس المستقبل","Future Guardian","space","#364c82","#b57e62","#dee7ef","#78d4ef",0],["wo04","world","حارس الجليد","Ice Guardian","braids","#296052","#6c4032","#629174","#e3b76b",0],["wo05","world","فارس البرق","Lightning Knight","knight","#456783","#edc3a1","#a6bbce","#d6e8f1",0],["wo06","world","حارس الذهب","Golden Guardian","hood","#6c485a","#d7a17b","#7c2d52","#e0aa67",0],["wo07","world","محارب الظلال","Shadow Warrior","tech","#254d72","#a96c50","#39435c","#57d5cf",0],["pr01","premium","صقر الشمس","Solar Falcon","sun","#45221d","#f5d18c","#b56d25","#ffce60",450],["pr02","premium","ملك العواصف","Storm Sovereign","storm","#202b50","#b3ddff","#5264b1","#8fcbff",650],["pr03","premium","ملك الجليد","Ice King","pearl","#123b48","#c0f5e6","#296b80","#73f4e5",550],["pr04","premium","تنين الكسوف","Eclipse Dragon","dragon","#38203f","#cba2fd","#6a3a9c","#f4a0ff",900],["pr05","premium","حارس الرمال الملكي","Royal Sand Guardian","royal","#3e2b25","#f4c881","#a76b38","#ffd77b",750],["pr06","premium","بوابة المجرة","Galaxy Portal","galaxy","#201b40","#c4dcff","#5d408f","#c6b0ff",850]];
 const PROFILE_BY_ID=Object.assign(Object.create(null),Object.fromEntries(PROFILE_CATALOG.map(a=>[a[0],a])));
 
@@ -4516,7 +4569,7 @@ const svTxt=r=>[r.c?r.c+' عملة':'',r.g?r.g+' جوهرة':'',r.f?r.f+' شظا
 const SHARD='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sha" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6ff"/><stop offset=".5" stop-color="#c058f0"/><stop offset="1" stop-color="#5a1a9a"/></linearGradient></defs><path d="M12 1.5l5 6-2 13.5-3 1.5-3-1.5-2-13.5z" fill="url(#sha)" stroke="#2a0a4a" stroke-width="1.1" stroke-linejoin="round"/><path d="M12 1.5v21M7 7.5h10" stroke="#fff" stroke-width=".6" opacity=".55"/><path d="M9 6l3-3.5 1.4 1.7z" fill="#fff" opacity=".8"/></svg>';
 function survBtnUI(){svDay();$('svM').textContent=SVMAP.n;$('survB').setAttribute('aria-label','تحدي الصمود: '+SVMAP.n+(P.sv.best?'، أبعد جولة اليوم '+P.sv.best:''))}
 function finishSurv(won){svDay();const reached=won?SVW:Math.max(0,S.wave-1);P.sv.best=Math.max(P.sv.best,reached);P.sv.all=Math.max(P.sv.all||0,reached);P.st.runs++;P.st.kills+=S.kills;dmDay();P.dm.runs++;P.dm.kills+=S.kills;
-  const coins=Math.round(S.coins*1.5*(1+S.g.coin/100));P.coins+=coins;accXP(S.kills+reached*10);
+  const coins=Math.round(S.coins*1.5*(1+S.g.coin/100));P.coins+=coins;accXP(S.kills+reached*10);if(reached>=5)ppTok('s',1);
   let tot={c:0,g:0,f:0},chs=[];SVR.forEach(([w,r],i)=>{if(reached>=w&&!P.sv.got[i]){P.sv.got[i]=1;tot.c+=r.c||0;tot.g+=r.g||0;tot.f+=r.f||0;if(r.k)chs.push(r.k)}});
   P.coins+=tot.c;P.gems+=tot.g;P.sv.frag+=tot.f;let slot='';for(const k of chs){const fi=P.slots.indexOf(null);if(fi>=0)P.slots[fi]={k};else P.coins+=150}
   saveP();
@@ -5014,7 +5067,7 @@ function demo(){C.wls='';$('svvig').hidden=true;if(survPrev||MAP===SVMAP){MAP=MA
   const c=$('cont');c.hidden=!(saved&&saved.wave>1);if(saved)c.textContent='كمّل من الجولة '+saved.wave}
 function start(run,surv){audioInit();setTimeout(()=>announce(surv?'*surv':'*fight',0),500);cache=new Map();S=fresh();S.surv=!!surv;$('svvig').hidden=!surv;S.mode='play';syncMenuMusic();{const h=HERO[cbLook]||HERO.guardian,d=hvD(cbLook),st=d.st;S.hst=st;S.hk=cbLook;S.ch=Object.assign({},S.ch,{spd:h.spd*(cbLook==='incense'&&st>=2?1.04:1),armor:h.arm+(cbLook==='falaj'&&st>=4?.04:0),heat:cbLook==='guardian'?(st>=4?.45:.6):1});S.abLast=0;S.abHeal=0;S.abRegT=0;S.abElite=0;
   let hm=h.hp/100,am=h.atk/100;if(cbLook==='guardian'){if(st>=2)hm*=1.04;if(st>=3)am*=1.04}if(cbLook==='diver'&&st>=4){hm*=1.08;am*=1.06}if(cbLook==='falaj'&&st>=3)hm*=1.06;if(cbLook==='incense'&&st>=3)am*=1.04;S.hvM=[hm,am]}
-  {const hb=hvBonus(cbLook);S.hvAtk=(1+hb.atk/100)*S.hvM[1];S.p.max=S.p.hp=Math.round((S.ch.hp*S.hvM[0]+S.g.hp)*(1+hb.hp/100))}S.w={[S.g.weapon]:1};
+  {const hb=hvBonus(cbLook);S.hvAtk=(1+hb.atk/100)*S.hvM[1];S.p.max=S.p.hp=Math.round((S.ch.hp*S.hvM[0]+S.g.hp)*(1+hb.hp/100))}{const pd=ppD();S.p.max=S.p.hp=S.p.max+pd.hp;S.hvAtk*=1+pd.atk/100}S.w={[S.g.weapon]:1};
   if(!run&&!surv){if(P.dev.stars){S.w={khanjar:4,sling:4,rifle:4,sword:4};for(const k of['rate','dmg','crit','armor'])S.pas[k]=1}if(P.dev.wave>1){S.wave=P.dev.wave-1;nextWave(false)}}
   if(run){S.wave=run.wave;S.w=run.w;Object.assign(S.pas,run.pas);S.lvl=run.lvl;S.need=NEEDF(S.lvl);S.kills=run.kills||0;S.dates=run.dates||0;S.coins=run.coins||0;S.p.max=run.max||S.p.max;S.p.hp=S.p.max;if(isBW()){S.wave=LW-1;nextWave(false)}}
   saved=null;const match=S;setTimeout(()=>{if(S===match&&S.mode==='play')sfx.wave()},200);$('hud').hidden=false;$('wl').hidden=false;show(null);

@@ -4192,7 +4192,7 @@ function ppGrant(i){const r=ppReward(i),d=ppD();
  else if(r.k==='ctok'){const c=cpD();c.tok+=r.v}else if(r.k==='hsh')shardGive(shardRandHero(),r.v);
  else if(r.k==='csh'){const c=cpD(),ks=CPK.filter(k=>!CPPAID.includes(k)),k=ks[(rnd()*ks.length)|0];c.sh[k]=(c.sh[k]||0)+r.v}
  else if(r.k==='comp'){const c=cpD();c.sh[r.c]=(c.sh[r.c]||0)+r.v}
- else if(r.k==='item'){const ts=Object.keys(IT[r.sl]).filter(k=>!IT[r.sl][k].rare),t=ts[(rnd()*ts.length)|0];P.inv.push({u:P.uid++,s:r.sl,t,r:r.r,l:1,n:1})}
+ else if(r.k==='item'){const t=r.sl==='weapon'?(r.r===1?'sword':'rifle'):'vest';P.inv.push({u:P.uid++,s:r.sl,t,r:r.r,l:1,n:1})}
  return ppTxt(r)}
 function ppAdd(v){const d=ppD(),got=[];if(d.n>=PPN)return;d.x+=v;
  while(d.n<PPN&&d.x>=ppNeed(d.n+1)){d.x-=ppNeed(d.n+1);d.n++;got.push('الخطوة '+d.n+': '+ppGrant(d.n))}
@@ -4200,26 +4200,52 @@ function ppAdd(v){const d=ppD(),got=[];if(d.n>=PPN)return;d.x+=v;
  if(got.length)setTimeout(()=>{try{const t='مسار التقدم! '+(got.length>3?'وصلت '+got.length+' خطوات جديدة، افتح صفحة التطوير تشوف هداياك':got.join('، '));toast(t);say(t,true);coinsUI()}catch(e){}},2200)}
 function ppTok(t,n){const d=ppD();d[t]=(d[t]||0)+n}
 function ppUse(t){const d=ppD();if(!(d[t]>0)||d.n>=PPN)return;d[t]--;ppAdd(t==='b'?ppNeed(d.n+1)-d.x:Math.ceil(ppNeed(d.n+1)/4));saveP();ppUI()}
-function ppUI(){const B=$('ppBox');if(!B)return;const d=ppD(),nx=d.n<PPN?ppNeed(d.n+1):0,pc=nx?Math.min(100,Math.round(d.x/nx*100)):100;
+function ppParts(r){const K={g:'مفتاح ذهبي',s:'مفتاح فضي',b:'مفتاح برونزي'};
+ return r.k==='gems'?['+'+r.v,'جواهر']:r.k==='item'?['',(r.sl==='weapon'?'سلاح ':'درع ')+RAR[r.r].n]:r.k==='comp'?['','رفيق: '+CP[r.c].n]:r.k==='key'?['+'+r.v,K[r.t]]:r.k==='hp'?['+'+r.v,'صحة']:r.k==='atk'?['+'+r.v+'٪','هجوم']:r.k==='coins'?['+'+r.v,'فلوس']:r.k==='hsh'?['+'+r.v,'شظايا بطل']:r.k==='csh'?['+'+r.v,'قطع رفيق']:r.k==='htok'?['+'+r.v,'شارات الأبطال']:r.k==='ctok'?['+'+r.v,'نقاط الرفقاء']:['+'+r.v,'تذكرة تخطي']}
+function ppIcon(r){try{const im=u=>'<img src="'+u+'" alt="">';
+ if(r.k==='gems')return svg('gem');if(r.k==='coins')return svg('coin');if(r.k==='hp')return svg('heart');if(r.k==='atk')return svg('battle');
+ if(r.k==='key')return keySvg(r.t);if(r.k==='tix')return tixSvg();if(r.k==='htok')return svg('trophy');if(r.k==='ctok')return svg('navUp');
+ if(r.k==='comp')return im(CPIMG[r.c]);if(r.k==='csh')return im(CPIMG.chest);if(r.k==='hsh')return im(CB2[cbLook].u);
+ if(r.k==='item')return itIco({u:0,s:r.sl,t:r.sl==='weapon'?(r.r===1?'sword':'rifle'):'vest',r:r.r,l:1,n:1})}catch(e){}return PPIC[r.k]||'🎁'}
+function ppUI(){const B=$('ppBox');if(!B)return;const d=ppD(),nx=d.n<PPN?ppNeed(d.n+1):0,fr=nx?Math.min(1,d.x/nx):0,pc=nx?Math.round(fr*100):100,H=124;
  if(!$('ppCss')){const st=document.createElement('style');st.id='ppCss';st.textContent=`
-#ppBox{padding:6px 10px 90px;color:#fff}
-.ppH{background:linear-gradient(180deg,#5a2d82,#33184f);border:3px solid #f2b233;border-radius:16px;padding:10px 12px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
-.ppH .ppTt{margin:0 0 4px;font:400 22px/1.1 Lalezar,Tajawal,sans-serif;color:#ffd76a}.ppH{position:sticky;top:0;z-index:3}.ppX{background:#33184f;border:2px solid #5a2d82;border-radius:14px;padding:8px 12px;margin-bottom:10px;font-size:13px}.ppX p{margin:2px 0}.ppH p{margin:2px 0;font-size:13px}
-.ppBar{height:14px;border-radius:8px;background:#1d0f2e;overflow:hidden;border:2px solid #f2b233;margin:6px 0}.ppBar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a00,#ffd23f)}
-.ppBt{display:flex;gap:8px;margin-top:6px}.ppBt button{flex:1;min-height:40px;border-radius:10px;border:0;font:inherit;font-size:13px;font-weight:bold;background:#f2b233;color:#3a2416}.ppBt button:disabled{background:#6b5a48;color:#cdbfae}
-.ppL{list-style:none;margin:0;padding:0 0 0 0;position:relative}
-.ppL:before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:21px;width:6px;border-radius:3px;background:#3a2a4d}
-.ppI{position:relative;display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 10px;border-radius:14px;background:#2a2136;border:2px solid #40334f;color:#9d93ab;filter:saturate(.35)}
-.ppI .ppN{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:13px;background:#40334f;color:#cfc6da;position:relative;z-index:1}
-.ppI .ppIc{font-size:24px;flex:none}.ppI .ppT{flex:1;font-size:15px;font-weight:bold}.ppI .ppSt{font-size:12px;flex:none}
-.ppI.ppOn{background:linear-gradient(90deg,#fff3c9,#ffd76a);border-color:#e8a417;color:#3a2416;filter:none}.ppI.ppOn .ppN{background:#2f8f4e;color:#fff}
-.ppI.ppNx{border-color:#ffd23f;color:#fff;filter:none;box-shadow:0 0 0 3px rgba(255,210,63,.25)}.ppI.ppNx .ppN{background:#f2b233;color:#3a2416}
-.ppI.ppBig .ppIc{font-size:30px}`;document.head.appendChild(st)}
- let h=`<section class="ppH" aria-label="مسار التقدم"><div class="ppTt" role="heading" aria-level="2">مسار التقدم</div><p>${d.n>=PPN?'ختمت المسار كامل! خطوات جديدة تجي مع التحديثات.':'الخطوة '+d.n+' من '+PPN+'. باقي '+(nx-d.x)+' نقطة للخطوة الجاية.'}</p><div class="ppBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="التقدم للخطوة الجاية ${pc} بالمية"><i style="width:${pc}%"></i></div><div class="ppBt"><button id="ppS" ${d.s>0&&d.n<PPN?'':'disabled'}>ختم صغير ×${d.s||0}: ربع خطوة</button><button id="ppB" ${d.b>0&&d.n<PPN?'':'disabled'}>ختم كبير ×${d.b||0}: خطوة كاملة</button></div></section><div class="ppX"><p>قوتك من المسار: +${d.hp} صحة، +${d.atk}٪ هجوم. تنطبق على أي بطل تلعب فيه.</p><p>النقاط تجي من خبرة المباريات. ختم كبير من أول ختمة لكل خريطة، وختم صغير من طور الصمود.</p></div><ol class="ppL">`;
- for(let i=1;i<=PPN;i++){const r=ppReward(i),on=i<=d.n,nxt=i===d.n+1,big=i%10===0,tx=ppTxt(r);
-  h+=`<li class="ppI${on?' ppOn':''}${nxt?' ppNx':''}${big?' ppBig':''}" ${nxt?'id="ppNx"':''} aria-label="الخطوة ${i}: ${tx}، ${on?'مستلمة':nxt?'الخطوة الجاية':'مقفلة'}"><span class="ppN" aria-hidden="true">${i}</span><span class="ppIc" aria-hidden="true">${PPIC[r.k]}</span><span class="ppT" aria-hidden="true">${tx}</span><span class="ppSt" aria-hidden="true">${on?'✓ مستلمة':nxt?pc+'٪':'🔒'}</span></li>`}
- B.innerHTML=h+'</ol>';$('ppS').onclick=()=>ppUse('s');$('ppB').onclick=()=>ppUse('b');
- const e=$('ppNx'),mb=B.closest('.mbody');if(mb)try{if(!e||d.n<3)mb.scrollTop=0;else{const hd=B.querySelector('.ppH');mb.scrollTop+=e.getBoundingClientRect().top-mb.getBoundingClientRect().top-(hd?hd.offsetHeight:0)-70}}catch(_){}}
+#upg{background:linear-gradient(180deg,#1a1030,#2b1650 55%,#1a1030)!important;border-color:#f2b233!important}
+#ppBox{color:#fff;width:100%;justify-self:stretch}
+.ppTop{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#3f2168,#2b1650);border-bottom:3px solid #f2b233;border-radius:14px 14px 18px 18px;padding:8px 12px 10px;box-shadow:0 6px 14px rgba(0,0,0,.55);direction:rtl}
+.ppTt{font:400 24px/1.1 Lalezar,Tajawal,sans-serif;color:#ffd76a}.ppTop p{margin:2px 0;font-size:13px;color:#efe6ff}
+.ppBar{height:12px;border-radius:8px;background:#120a22;overflow:hidden;border:2px solid #f2b233;margin:6px 0}.ppBar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a00,#ffd23f)}
+.ppBt{display:flex;gap:8px;margin-top:6px}.ppBt button{flex:1;min-height:38px;border-radius:10px;border:0;font:inherit;font-size:12px;font-weight:bold;background:#f2b233;color:#3a2416}.ppBt button:disabled{background:#4a3d63;color:#b9add0}
+.ppTrk{position:relative;margin:18px auto 30px;max-width:420px;direction:ltr}
+.ppGa{position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;border-radius:11px;background:#120a22;border:3px solid #4a3d63;overflow:hidden;box-shadow:inset 0 0 8px rgba(0,0,0,.8)}
+.ppGa i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#ff7a00,#ffd23f 60%,#fff3a8);box-shadow:0 0 14px #ffb300;border-radius:8px 8px 0 0}
+.ppL2{list-style:none;margin:0;padding:0}
+.ppR{position:absolute;left:0;right:0;height:${H}px}
+.ppNd{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;display:grid;place-items:center;font:700 13px Tajawal,sans-serif;background:#2a2140;border:3px solid #4a3d63;color:#b9add0;z-index:2}
+.ppArm{position:absolute;top:50%;height:6px;margin-top:-3px;width:26px;background:#4a3d63}
+.ppA .ppArm{left:calc(50% - 44px)}.ppB .ppArm{left:calc(50% + 18px)}
+.ppBx{position:absolute;top:50%;width:92px;height:92px;margin-top:-46px;border-radius:18px;border:5px solid #5a4d74;background:linear-gradient(160deg,#3a2f52,#1f1832);box-shadow:0 5px 0 rgba(0,0,0,.45),inset 0 0 14px rgba(0,0,0,.6);overflow:hidden;display:grid;place-items:center}
+.ppA .ppBx{right:calc(50% + 42px)}.ppB .ppBx{left:calc(50% + 42px)}
+.ppBx .ppFl{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(255,138,0,.85),rgba(255,210,63,.75))}
+.ppBx .ppPi{position:relative;width:54px;height:54px;display:grid;place-items:center;font-size:40px;line-height:1;filter:grayscale(.75) brightness(.7)}
+.ppBx .ppPi svg,.ppBx .ppPi img{width:54px;height:54px;object-fit:contain;display:block}
+.ppBx .ppV{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:400 19px/1 Lalezar,Tajawal,sans-serif;color:#d9d0ea;text-shadow:0 2px 0 #000,0 0 4px #000}
+.ppBx .ppK{position:absolute;top:3px;right:5px;font-size:15px;line-height:1}
+.ppCap{position:absolute;top:50%;transform:translateY(-50%);width:calc(50% - 46px);font:700 14px/1.25 Tajawal,sans-serif;color:#9d91b8;direction:rtl}
+.ppA .ppCap{left:calc(50% + 34px);text-align:left}.ppB .ppCap{right:calc(50% + 34px);text-align:right}
+.ppR.ppOn .ppBx{border-color:#ffd23f;background:linear-gradient(160deg,#fff0b8,#f2a93b);box-shadow:0 5px 0 #8a5a00,0 0 18px rgba(255,200,60,.65)}
+.ppR.ppOn .ppPi{filter:none}.ppR.ppOn .ppV{color:#fff}.ppR.ppOn .ppNd{background:#2f8f4e;border-color:#bdf5cd;color:#fff}.ppR.ppOn .ppArm{background:#ffd23f}.ppR.ppOn .ppCap{color:#ffe9a8}
+.ppR.ppNx .ppBx{border-color:#ffd23f;animation:ppPulse 1.6s ease-in-out infinite}.ppR.ppNx .ppPi{filter:none}.ppR.ppNx .ppV{color:#fff}.ppR.ppNx .ppNd{background:#f2b233;border-color:#fff3a8;color:#3a2416}.ppR.ppNx .ppCap{color:#fff}
+.ppR.ppBig .ppBx{width:108px;height:108px;margin-top:-54px;border-width:6px;border-radius:22px}.ppR.ppBig:not(.ppOn) .ppBx{border-color:#a56bff;background:linear-gradient(160deg,#4b2c86,#22133f)}
+.ppR.ppBig .ppPi,.ppR.ppBig .ppPi svg,.ppR.ppBig .ppPi img{width:66px;height:66px}
+.ppFoot{text-align:center;font-size:12px;color:#b9add0;padding:0 10px 96px;direction:rtl}
+@keyframes ppPulse{0%,100%{box-shadow:0 5px 0 rgba(0,0,0,.45),0 0 0 0 rgba(255,210,63,.6)}50%{box-shadow:0 5px 0 rgba(0,0,0,.45),0 0 0 9px rgba(255,210,63,0)}}
+@media (prefers-reduced-motion:reduce){.ppR.ppNx .ppBx{animation:none}}`;document.head.appendChild(st)}
+ const fill=d.n>=PPN?PPN*H:d.n>0?(d.n-.5+fr)*H:fr*.5*H;
+ let h=`<section class="ppTop" aria-label="مسار التقدم"><div class="ppTt" role="heading" aria-level="2">مسار التقدم</div><p>${d.n>=PPN?'ختمت المسار كامل! خطوات جديدة تجي مع التحديثات.':'الخطوة '+d.n+' من '+PPN+' · باقي '+(nx-d.x)+' نقطة للهدية الجاية'}</p><div class="ppBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="التقدم للهدية الجاية ${pc} بالمية"><i style="width:${pc}%"></i></div><p>قوتك من المسار: +${d.hp} صحة، +${d.atk}٪ هجوم</p><div class="ppBt"><button id="ppS" ${d.s>0&&d.n<PPN?'':'disabled'}>ختم صغير ×${d.s||0}: ربع خطوة</button><button id="ppB" ${d.b>0&&d.n<PPN?'':'disabled'}>ختم كبير ×${d.b||0}: خطوة كاملة</button></div></section><div class="ppTrk" style="height:${PPN*H}px"><div class="ppGa" aria-hidden="true"><i style="height:${fill}px"></i></div><ol class="ppL2">`;
+ for(let i=1;i<=PPN;i++){const r=ppReward(i),on=i<=d.n,nxt=i===d.n+1,big=i%10===0,tx=ppTxt(r),pt=ppParts(r);
+  h+=`<li class="ppR ${i%2?'ppA':'ppB'}${on?' ppOn':''}${nxt?' ppNx':''}${big?' ppBig':''}" ${nxt?'id="ppNx"':''} style="bottom:${(i-1)*H}px" aria-label="الخطوة ${i}: ${tx}، ${on?'مستلمة':nxt?'الهدية الجاية، '+pc+' بالمية':'مقفلة'}"><span class="ppNd" aria-hidden="true">${i}</span><span class="ppArm" aria-hidden="true"></span><span class="ppBx" aria-hidden="true">${nxt?'<span class="ppFl" style="height:'+pc+'%"></span>':''}<span class="ppPi">${ppIcon(r)}</span><b class="ppV">${pt[0]}</b><span class="ppK">${on?'✅':nxt?'':'🔒'}</span></span><span class="ppCap" aria-hidden="true">${pt[1]}</span></li>`}
+ B.innerHTML=h+'</ol></div><p class="ppFoot">النقاط تجي من خبرة المباريات. الختم الكبير من أول ختمة لكل خريطة، والختم الصغير من طور الصمود.</p>';$('ppS').onclick=()=>ppUse('s');$('ppB').onclick=()=>ppUse('b');
+ const mb=B.closest('.mbody');if(mb)try{const e=$('ppNx');if(!e)mb.scrollTop=0;else mb.scrollTop+=e.getBoundingClientRect().top+H/2-mb.getBoundingClientRect().top-mb.clientHeight*.6}catch(_){}}
 function finish(won){trialTick();if(S.surv)return finishSurv(won);const mid=mapId();dmDay();P.dm.runs++;P.dm.kills+=S.kills;P.dm.wave=Math.max(P.dm.wave,won?8:S.wave);P.st.kills+=S.kills;P.st.runs++;if(won)P.st.wins=(P.st.wins||0)+1;accXP((S.kills+S.wave*12+(won?150:0))*DF().rw);if(won&&(P.best[mid]||0)<LW+1)ppTok('b',1);P.best[mid]=Math.max(P.best[mid]||0,won?LW+1:S.wave);if(won){P.bestD=P.bestD||{};const pc=P.bestD[mid]||0,nc=(P.diff||0)+1;if(nc>pc){S._pc=pc;S._nc=nc;if(nc>=2&&pc<2)P.keys.s+=1;if(nc>=3&&pc<3)P.keys.g+=1;setTimeout(()=>toast(nc>=3?'تاج المستحيل! +1 مفتاح ذهبي':nc>=2?'تاج الصعب! +1 مفتاح فضي':''),1800)}P.bestD[mid]=Math.max(pc,nc)}
   try{window.cpEnd()}catch(_){}const coins=Math.round((S.coins*MAP.coin*(1+S.g.coin/100)+(won?200:0))*DF().rw);P.coins+=coins;const got=[];
   if(S.wave>=4)got.push(rollItem([72,24,3.6,.4]));if((P.diff||0)>=1&&S.wave>=6)got.push(rollItem(P.diff>=2?[38,45,15,2]:[58,34,7.3,.7]));let slotMsg='',slotK=null;if(won){slotK=mid==='coast'?'silver':mid==='wadi'?(rnd()<.3?'silver':'wood'):'wood';const fi=P.slots.indexOf(null);if(fi>=0){P.slots[fi]={k:slotK};slotMsg='، و'+CHB[slotK].n+' ينتظرك في صناديقي'}else{P.coins+=150;slotK=null;slotMsg='، وخانات الصناديق مليانة فأخذت 150 عملة بدل الصندوق'}}

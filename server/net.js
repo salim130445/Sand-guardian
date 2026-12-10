@@ -5,16 +5,17 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function name() { try { return (window.__sgNet && window.__sgNet.name()) || ''; } catch (e) { return ''; } }
+  // Nothing is shown while the server link works; a small notice appears only when it is down.
   function show(ok) {
     online = ok;
     try {
+      if (ok) { if (badge) { badge.remove(); badge = null; } return; }
       if (!badge) {
         badge = document.createElement('div'); badge.setAttribute('role', 'status'); badge.setAttribute('aria-live', 'polite');
-        badge.style.cssText = 'position:fixed;top:2px;left:50%;transform:translateX(-50%);z-index:99999;font:700 11px sans-serif;padding:2px 10px;border-radius:10px;color:#fff;pointer-events:none;opacity:.9;direction:rtl;white-space:nowrap';
+        badge.style.cssText = 'position:fixed;top:2px;left:50%;transform:translateX(-50%);z-index:99999;font:700 11px sans-serif;padding:2px 10px;border-radius:10px;color:#fff;pointer-events:none;opacity:.92;direction:rtl;white-space:nowrap;background:#8a2222';
+        badge.textContent = 'ما في اتصال بالسيرفر · الترتيب والحساب متوقفين مؤقتاً';
         document.body.appendChild(badge);
       }
-      badge.style.background = ok ? '#1b7f3b' : '#8a2222';
-      badge.textContent = ok ? 'نسخة تجربة · متصل بالسيرفر ✓ · لاعب ' + st.id.slice(0, 6) : 'نسخة تجربة · غير متصل بالسيرفر';
     } catch (e) {}
   }
   function call(method, path, body, token) {

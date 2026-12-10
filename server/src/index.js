@@ -19,6 +19,9 @@ async function ensureCode(env, me) {
   }
   return '';
 }
+// Boss challenge: one event every 5 days, id "boss-<cycle>", same cycle maths as the game.
+const BOSS_PERIOD = 5 * 86400, BOSS_SECONDS = 90, BOSS_MAX_DPS = 200000;
+const bossNow = () => { const c = Math.floor(Date.now() / 1000 / BOSS_PERIOD); return { id: 'boss-' + c, starts: c * BOSS_PERIOD, ends: (c + 1) * BOSS_PERIOD }; };
 const REPORTS_TO_HIDE = 3;
 const RANK_DAY_CAP = 3000; // most season points one player can gain in a day
 const seasonNow = () => new Date().toISOString().slice(0, 7);
@@ -132,6 +135,36 @@ export default {
         if (r && r.points > 0) rank = (await env.DB.prepare('SELECT COUNT(*) AS c FROM season_ranks WHERE season = ? AND points > ?').bind(season, r.points).first()).c + 1;
         let stats = {}; try { stats = JSON.parse(p.stats || '{}'); } catch { stats = {}; }
         return J({ id: p.id, name: p.name_hidden ? 'لاعب' : (p.name || 'لاعب'), look: r ? r.look : '', av: p.has_av && !p.photo_hidden ? p.avatar_at : 0, stats, points: r ? r.points : 0, rank, region: r ? r.region : '', me: p.id === me.id });
+      }
+
+      if (method === 'POST' && path === '/v1/boss/score') {
+        const b = await body(req), ev = bossNow(), damage = int(b.damage), seconds = int(b.seconds), t = now();
+        if (String(b.event || '') !== ev.id) return J({ error: 'event_closed', event: ev.id }, 409);
+        if (damage === null || seconds === null || damage < 0 || seconds < 1 || seconds > BOSS_SECONDS + 5 || damage > seconds * BOSS_MAX_DPS) return J({ error: 'score_rejected' }, 422);
+        await env.DB.prepare('INSERT OR IGNORE INTO events (id, name, starts_at, ends_at, max_dps, max_seconds) VALUES (?,?,?,?,?,?)').bind(ev.id, 'boss challenge', ev.starts, ev.ends, BOSS_MAX_DPS, BOSS_SECONDS + 5).run();
+        await env.DB.prepare('INSERT INTO scores (event_id, player_id, damage, seconds, updated_at) VALUES (?,?,?,?,?) ON CONFLICT(event_id, player_id) DO UPDATE SET damage = excluded.damage, seconds = excluded.seconds, updated_at = excluded.updated_at WHERE excluded.damage > scores.damage').bind(ev.id, me.id, damage, seconds, t).run();
+        const best = await env.DB.prepare('SELECT damage FROM scores WHERE event_id = ? AND player_id = ?').bind(ev.id, me.id).first();
+        return J({ event: ev.id, best: best.damage });
+      }
+
+      if (method === 'GET' && path === '/v1/boss/rank') {
+        // type=event: best damage on the current boss. type=tier: damage summed over every boss the player has fought.
+        const ev = bossNow(), tier = url.searchParams.get('type') === 'tier';
+        const cols = 'p.id, p.name, p.avatar_at, p.photo_hidden, p.name_hidden, (length(p.avatar) > 0) AS has_av';
+        const top = tier
+          ? await env.DB.prepare("SELECT " + cols + ", SUM(s.damage) AS v FROM scores s JOIN players p ON p.id = s.player_id WHERE s.event_id LIKE 'boss-%' GROUP BY p.id HAVING v > 0 ORDER BY v DESC LIMIT 100").all()
+          : await env.DB.prepare('SELECT ' + cols + ', s.damage AS v FROM scores s JOIN players p ON p.id = s.player_id WHERE s.event_id = ? AND s.damage > 0 ORDER BY s.damage DESC, s.updated_at ASC LIMIT 100').bind(ev.id).all();
+        const mine = tier
+          ? await env.DB.prepare("SELECT SUM(damage) AS v FROM scores WHERE player_id = ? AND event_id LIKE 'boss-%'").bind(me.id).first()
+          : await env.DB.prepare('SELECT damage AS v FROM scores WHERE event_id = ? AND player_id = ?').bind(ev.id, me.id).first();
+        let meOut = null;
+        if (mine && mine.v > 0) {
+          const above = tier
+            ? await env.DB.prepare("SELECT COUNT(*) AS c FROM (SELECT SUM(damage) AS v FROM scores WHERE event_id LIKE 'boss-%' GROUP BY player_id HAVING v > ?)").bind(mine.v).first()
+            : await env.DB.prepare('SELECT COUNT(*) AS c FROM scores WHERE event_id = ? AND damage > ?').bind(ev.id, mine.v).first();
+          meOut = { rank: above.c + 1, value: mine.v };
+        }
+        return J({ event: ev.id, ends: ev.ends, type: tier ? 'tier' : 'event', top: top.results.map((x, i) => ({ rank: i + 1, id: x.id, name: x.name_hidden ? 'لاعب' : (x.name || 'لاعب'), value: x.v, look: '', av: x.has_av && !x.photo_hidden ? x.avatar_at : 0, me: x.id === me.id })), me: meOut });
       }
 
       if (path.startsWith('/v1/admin/')) {

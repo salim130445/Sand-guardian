@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS season_ranks (
   day INTEGER NOT NULL DEFAULT 0,
   day_gain INTEGER NOT NULL DEFAULT 0,
   updated_at INTEGER NOT NULL,
+  look TEXT NOT NULL DEFAULT '',
   PRIMARY KEY (season, player_id)
 );
 CREATE INDEX IF NOT EXISTS season_ranks_world ON season_ranks(season, points DESC);

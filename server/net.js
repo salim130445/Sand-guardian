@@ -43,8 +43,8 @@
   function syncRank() {
     var r; try { r = window.__sgNet && window.__sgNet.rank && window.__sgNet.rank(); } catch (e) { r = null; }
     if (!online || !st || !st.token || !r || !r.s || !(r.p > 0)) return Promise.resolve();
-    var key = r.s + ':' + r.p; if (key === sent) return Promise.resolve();
-    return call('POST', '/v1/rank', { season: r.s, points: r.p }, st.token).then(function (x) { if (x.status === 200 || x.status === 409) sent = key; }).catch(function () {});
+    var key = r.s + ':' + r.p + ':' + (r.l || ''); if (key === sent) return Promise.resolve();
+    return call('POST', '/v1/rank', { season: r.s, points: r.p, look: r.l || '' }, st.token).then(function (x) { if (x.status === 200 || x.status === 409) sent = key; }).catch(function () {});
   }
   window.sgRank = {
     get: function (scope) {

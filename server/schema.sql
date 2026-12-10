@@ -10,8 +10,10 @@ CREATE TABLE IF NOT EXISTS players (
   stats TEXT NOT NULL DEFAULT '',
   photo_hidden INTEGER NOT NULL DEFAULT 0,
   name_hidden INTEGER NOT NULL DEFAULT 0,
-  is_admin INTEGER NOT NULL DEFAULT 0
+  is_admin INTEGER NOT NULL DEFAULT 0,
+  code TEXT NOT NULL DEFAULT ''
 );
+CREATE UNIQUE INDEX IF NOT EXISTS players_code ON players(code) WHERE code != '';
 CREATE TABLE IF NOT EXISTS wallets (
   player_id TEXT PRIMARY KEY REFERENCES players(id),
   coins INTEGER NOT NULL DEFAULT 0 CHECK (coins >= 0),
@@ -86,3 +88,8 @@ CREATE TABLE IF NOT EXISTS reports (
   PRIMARY KEY (reporter_id, target_id, reason)
 );
 CREATE INDEX IF NOT EXISTS reports_target ON reports(target_id, reason);
+
+-- account code (3 letters + 3 digits) links more devices to one account; each linked device gets a session
+CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, player_id TEXT NOT NULL REFERENCES players(id), created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS link_tries (ip TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS link_tries_ip ON link_tries(ip, at);

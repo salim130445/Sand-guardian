@@ -8,6 +8,17 @@ const rand = (n) => hex(crypto.getRandomValues(new Uint8Array(n)));
 const cleanName = (s) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
 const int = (v) => (Number.isInteger(v) ? v : null);
 
+const LINK_TRIES = 5, LINK_WINDOW = 900; // wrong account codes allowed per network address in 15 minutes
+const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I or O: they read like 1 and 0
+const newCode = () => { const b = crypto.getRandomValues(new Uint32Array(6)); let c = ''; for (let i = 0; i < 3; i++) c += CODE_LETTERS[b[i] % CODE_LETTERS.length]; for (let i = 3; i < 6; i++) c += String(b[i] % 10); return c; };
+async function ensureCode(env, me) {
+  if (me.code) return me.code;
+  for (let i = 0; i < 8; i++) {
+    const c = newCode();
+    try { const r = await env.DB.prepare("UPDATE players SET code = ? WHERE id = ? AND code = ''").bind(c, me.id).run(); if (r.meta.changes) return c; return (await env.DB.prepare('SELECT code FROM players WHERE id = ?').bind(me.id).first()).code; } catch { /* code already taken: try another */ }
+  }
+  return '';
+}
 const REPORTS_TO_HIDE = 3;
 const RANK_DAY_CAP = 3000; // most season points one player can gain in a day
 const seasonNow = () => new Date().toISOString().slice(0, 7);
@@ -16,7 +27,10 @@ const country = (req) => { const c = (req.cf && req.cf.country) || 'XX'; return 
 async function auth(req, env) {
   const m = /^Bearer ([0-9a-f]{64})$/.exec(req.headers.get('authorization') || '');
   if (!m) return null;
-  const p = await env.DB.prepare('SELECT id, name, is_admin FROM players WHERE token_hash = ?').bind(await sha(m[1])).first();
+  const h = await sha(m[1]);
+  // The first device's token lives on the player row; devices linked later with the account code get a session row.
+  const p = (await env.DB.prepare('SELECT id, name, is_admin, code FROM players WHERE token_hash = ?').bind(h).first())
+    || (await env.DB.prepare('SELECT p.id, p.name, p.is_admin, p.code FROM sessions s JOIN players p ON p.id = s.player_id WHERE s.token_hash = ?').bind(h).first());
   if (p) await env.DB.prepare('UPDATE players SET last_seen = ? WHERE id = ?').bind(now(), p.id).run();
   return p;
 }
@@ -53,12 +67,31 @@ export default {
         return new Response(buf, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff' } });
       }
 
+      if (method === 'POST' && path === '/v1/link') {
+        // Enter an account code on a new device or browser: returns a fresh token for that account.
+        const b = await body(req), code = String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), ip = req.headers.get('cf-connecting-ip') || 'local', t = now();
+        await env.DB.prepare('DELETE FROM link_tries WHERE at < ?').bind(t - LINK_WINDOW).run();
+        const tries = (await env.DB.prepare('SELECT COUNT(*) AS c FROM link_tries WHERE ip = ?').bind(ip).first()).c;
+        if (tries >= LINK_TRIES) return J({ error: 'too_many_tries' }, 429);
+        const p = /^[A-Z]{3}[0-9]{3}$/.test(code) ? await env.DB.prepare('SELECT id FROM players WHERE code = ?').bind(code).first() : null;
+        if (!p) { await env.DB.prepare('INSERT INTO link_tries (ip, at) VALUES (?,?)').bind(ip, t).run(); return J({ error: 'wrong_code', left: LINK_TRIES - tries - 1 }, 404); }
+        const token = rand(32);
+        await env.DB.prepare('INSERT INTO sessions (token_hash, player_id, created_at) VALUES (?,?,?)').bind(await sha(token), p.id, t).run();
+        // The throwaway account this device made on first open is removed if it never did anything.
+        const old = await auth(req, env);
+        if (old && old.id !== p.id) {
+          const used = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM season_ranks WHERE player_id = ?1) + (SELECT COUNT(*) FROM reports WHERE reporter_id = ?1 OR target_id = ?1) + (SELECT COUNT(*) FROM purchases WHERE player_id = ?1) + (SELECT COUNT(*) FROM scores WHERE player_id = ?1) + (SELECT COUNT(*) FROM sessions WHERE player_id = ?1) + (SELECT length(avatar) + is_admin FROM players WHERE id = ?1) AS n").bind(old.id).first();
+          if (used && used.n === 0) await env.DB.batch([env.DB.prepare('DELETE FROM wallets WHERE player_id = ?').bind(old.id), env.DB.prepare('DELETE FROM players WHERE id = ?').bind(old.id)]);
+        }
+        return J({ id: p.id, token });
+      }
+
       const me = await auth(req, env);
       if (!me) return J({ error: 'unauthorized' }, 401);
 
       if (method === 'GET' && path === '/v1/me') {
         const w = await env.DB.prepare('SELECT coins, gems FROM wallets WHERE player_id = ?').bind(me.id).first();
-        return J({ id: me.id, name: me.name, coins: w?.coins ?? 0, gems: w?.gems ?? 0, admin: !!me.is_admin });
+        return J({ id: me.id, name: me.name, coins: w?.coins ?? 0, gems: w?.gems ?? 0, admin: !!me.is_admin, code: await ensureCode(env, me) });
       }
 
       if (method === 'POST' && path === '/v1/name') {

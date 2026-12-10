@@ -4235,7 +4235,12 @@ const PPCSS=H=>`
 @media (prefers-reduced-motion:reduce){.ppR.ppNx .ppBx{animation:none}}
 .ppBk{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:2px 16px;margin:8px 0 2px;border-radius:17px;border:2px solid #ffd23f;background:#2b1650;color:#ffe9a8;font:700 13px Tajawal,sans-serif}
 .ppHub{direction:rtl;padding:10px 12px 12px;text-align:center}.ppHs{margin:2px 0 12px;font-size:13px;color:#d9d0ea}
-.ppHg{display:grid;grid-template-columns:1fr;gap:14px;margin-top:10px}
+.ppHub{padding-bottom:0!important}
+.ppHg{display:block;margin-top:6px;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;perspective:900px;box-sizing:border-box;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.ppHg::-webkit-scrollbar{display:none}
+.ppHg>.ppHc{scroll-snap-align:center;scroll-snap-stop:always;margin:0 auto 14px;width:92%;will-change:transform,opacity;transform-origin:50% 50%;backface-visibility:hidden}
+.ppHg>.ppHc:last-child{margin-bottom:0}
+.ppHc.ppOn{box-shadow:0 6px 0 rgba(0,0,0,.45),0 0 26px rgba(255,210,90,.6)}
 .ppHc{position:relative;display:block;width:100%;padding:0;aspect-ratio:16/9;overflow:hidden;border-radius:22px;border:5px solid #ffd23f;background:#22133f;box-shadow:0 6px 0 rgba(0,0,0,.45),0 0 18px rgba(255,200,60,.4);color:#fff;font:inherit;text-align:center}
 .ppHc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ppHt{position:absolute;inset-inline:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 14px 9px;background:linear-gradient(to top,rgba(14,6,30,.92) 35%,rgba(14,6,30,0))}
@@ -4253,12 +4258,31 @@ function ppIcon(r){try{const im=u=>'<img src="'+u+'" alt="">';
 let ppView='hub';
 function ppUI(){if(ppView==='path')return ppPath();const B=$('ppBox');if(!B)return;ppCssOn();const d=ppD(),nx=d.n<PPN?ppNeed(d.n+1):0,pc=nx?Math.round(Math.min(1,d.x/nx)*100):100,sl=(d.s||0)+(d.b||0);
  const ic=k=>{try{return svg(k)}catch(e){return''}};
- B.innerHTML=`<section class="ppHub" aria-label="التطوير"><div class="ppTt" role="heading" aria-level="2">التطوير</div><div class="ppHg">
+ B.innerHTML=`<section class="ppHub" aria-label="التطوير"><div class="ppTt" role="heading" aria-level="2">التطوير</div><div class="ppHg" id="ppWh">
 <button class="ppHc" id="ppGo" aria-label="مسار التقدم. الخطوة ${d.n} من ${PPN}، ${pc} بالمية للهدية الجاية${sl?'، عندك '+sl+' ختم جاهز':''}. اضغط للدخول"><img src="img/pp-hub-path.webp" alt="" aria-hidden="true"><span class="ppHt" aria-hidden="true"><b>مسار التقدم</b><small>${d.n} / ${PPN}</small><span class="ppBar"><i style="width:${pc}%"></i></span></span>${sl?'<i class="ppDot" aria-hidden="true">'+sl+'</i>':''}</button>
 <div class="ppHc ppSoon" role="img" aria-label="المسار الملكي، قريباً"><img src="img/pp-hub-royal.webp" alt="" aria-hidden="true"><span class="ppHt" aria-hidden="true"><b>المسار الملكي</b></span><i class="ppLk" aria-hidden="true">قريباً</i></div>
 <div class="ppHc ppSoon" role="img" aria-label="مسار الزعماء، قريباً"><img src="img/pp-hub-boss.webp" alt="" aria-hidden="true"><span class="ppHt" aria-hidden="true"><b>مسار الزعماء</b></span><i class="ppLk" aria-hidden="true">قريباً</i></div>
 </div></section>`;
- $('ppGo').onclick=()=>{ppView='path';ppUI()};const mb=B.closest('.mbody');if(mb)mb.scrollTop=0}
+ const mb=B.closest('.mbody');if(mb)mb.scrollTop=0;ppWheel(mb)}
+let ppWi=0;
+function ppTick(up){try{if(!A.ctx||!A.on||!A.fx||A.ctx.state!=='running')return;const c=A.ctx,t=c.currentTime+.005,o=c.createOscillator(),g=c.createGain(),f=up?760:520;o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(up?1.35:.72),t+.07);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.11);o.connect(g);g.connect(A.master||c.destination);o.start(t);o.stop(t+.13)}catch(e){}}
+function ppWheel(mb){const W=$('ppWh');if(!W)return;const its=[...W.children],go=$('ppGo');
+ const fit=()=>{if(!W.isConnected)return;const top=W.getBoundingClientRect().top,bot=mb?mb.getBoundingClientRect().bottom:innerHeight;const h=Math.max(300,Math.round(bot-top-30));W.style.height=h+'px';const ih=its[0].offsetHeight;W.style.paddingBlock=Math.max(0,(h-ih)/2)+'px'};
+ let cur=-1,raf=0;
+ const lay=()=>{raf=0;if(!W.isConnected)return;const h=W.clientHeight,mid=W.scrollTop+h/2;let best=0,bd=1e9;
+  its.forEach((el,i)=>{const ih=el.offsetHeight,c=el.offsetTop+ih/2,d=(c-mid)/(ih+14),a=Math.min(1.6,Math.abs(d)),sc=1-.3*Math.min(1,a)-.12*Math.max(0,a-1);
+   el.style.transform='translate3d(0,'+(-d*ih*.2).toFixed(1)+'px,0) rotateX('+(-Math.max(-1.4,Math.min(1.4,d))*34).toFixed(1)+'deg) scale('+sc.toFixed(3)+')';el.style.opacity=(1-.55*Math.min(1,a)).toFixed(3);el.style.zIndex=String(10-Math.round(a*4));el.classList.toggle('ppOn',a<.35);
+   if(Math.abs(d)<bd){bd=Math.abs(d);best=i}});
+  if(best!==cur){if(cur>=0)ppTick(best<cur);cur=best;ppWi=best}};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(lay)};
+ const to=(i,sm)=>{const el=its[i];if(!el)return;W.scrollTo({top:el.offsetTop+el.offsetHeight/2-W.clientHeight/2,behavior:sm?'smooth':'auto'})};
+ W.addEventListener('scroll',req,{passive:true});
+ its.forEach((el,i)=>{el.addEventListener('focus',()=>to(i,true));if(el!==go)el.addEventListener('click',()=>to(i,true))});
+ go.onclick=()=>{ppView='path';ppUI()};
+ W.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();to(Math.max(0,Math.min(its.length-1,cur+(e.key==='ArrowDown'?1:-1))),true)}});
+ fit();to(Math.min(ppWi,its.length-1),false);lay();
+ its.forEach(el=>{const im=el.querySelector('img');if(im&&!im.complete)im.addEventListener('load',()=>{fit();lay()},{once:true})});
+ if(!ppWheel.rs){ppWheel.rs=1;addEventListener('resize',()=>{const w=$('ppWh');if(w&&w._fit)w._fit()})}W._fit=()=>{fit();to(cur<0?0:cur,false);lay()}}
 function ppCssOn(){if($('ppCss'))return;const H=124,st=document.createElement('style');st.id='ppCss';st.textContent=PPCSS(H);document.head.appendChild(st)}
 function ppPath(){const B=$('ppBox');if(!B)return;ppCssOn();const d=ppD(),nx=d.n<PPN?ppNeed(d.n+1):0,fr=nx?Math.min(1,d.x/nx):0,pc=nx?Math.round(fr*100):100,H=124;
  

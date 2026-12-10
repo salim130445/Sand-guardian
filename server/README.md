@@ -10,3 +10,5 @@ Apple/Google receipt verification is built).
 
 Rules: the client never sets balances; every balance change goes through `ledger`; scores are
 rejected if damage is above `seconds * max_dps` of the event. The game does not call this API yet.
+
+First deployed 2026-12-10.

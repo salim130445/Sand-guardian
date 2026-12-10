@@ -2857,7 +2857,7 @@ let P;try{P=JSON.parse(store('sg-prog')||'null')}catch(e){P=null}
 if(!P||!P.inv)P=newProg();
 if(!P.inv.some(x=>x.s==='weapon'&&x.t==='shotgun'))P.inv.push({u:P.uid++,s:'weapon',t:'shotgun',r:0,l:1});
 if(!P.slots)P.slots=[{k:'wood'},null,null,null];
-if(!P.dev)P.dev={};if(!P.sk)P.sk={char:'6',wep:'2',world:'2',chest:'2',gear:'2'};if(!['6','7','0'].includes(P.sk.char))P.sk.char='6';if(!P.own)P.own={};for(const k in MAPS){const u=MAPS[k].unlock;if(u&&!P.unl[k]&&(P.best[u]||0)>LW)P.unl[k]=true}
+if(!P.dev)P.dev={};if(!P.sk)P.sk={char:'6',wep:'2',world:'2',chest:'2',gear:'2'};if(!['6','7','0'].includes(P.sk.char))P.sk.char='6';if(!P.own)P.own={};/* maps open one at a time, in order: each map is unlocked by winning the one before it */{let pv=null;for(const k in MAPS){const m=MAPS[k];if(pv&&m.unlock)m.unlock=pv;if(!pv||m.unlock)pv=k}}for(const k in MAPS){const u=MAPS[k].unlock;if(u&&!P.unl[k]&&(P.best[u]||0)>LW)P.unl[k]=true}
 const saveP=()=>store('sg-prog',JSON.stringify(P));saveP();
 var FXL=store('sg-fxl')==='1';
 /* fix2 (2026-12-03): coin pickups drive upgrades (no end-of-wave pick), enemies fade between waves, pause info + icon buttons */

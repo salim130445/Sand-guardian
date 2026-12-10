@@ -4276,10 +4276,13 @@ const PPCSS=H=>`
 .ppDot{position:absolute;top:-8px;inset-inline-end:-6px;min-width:24px;height:24px;border-radius:12px;background:#e6122f;border:2px solid #fff;color:#fff;font:700 13px/20px Tajawal,sans-serif;font-style:normal}`;
 function ppParts(r){const K={g:'مفتاح ذهبي',s:'مفتاح فضي',b:'مفتاح برونزي'};
  return r.k==='gems'?['+'+r.v,'جواهر']:r.k==='item'?['',(r.sl==='weapon'?'سلاح ':'درع ')+RAR[r.r].n]:r.k==='comp'?['','رفيق: '+CP[r.c].n]:r.k==='key'?['+'+r.v,K[r.t]]:r.k==='hp'?['+'+r.v,'صحة']:r.k==='atk'?['+'+r.v+'٪','هجوم']:r.k==='coins'?['+'+r.v,'فلوس']:r.k==='hsh'?['+'+r.v,'شظايا بطل']:r.k==='csh'?['+'+r.v,'قطع رفيق']:r.k==='htok'?['+'+r.v,'شارات الأبطال']:r.k==='ctok'?['+'+r.v,'نقاط الرفقاء']:['+'+r.v,'تذكرة تخطي']}
+let ppPz=0;
+function ppPuz(c){const id='ppPz'+(++ppPz),w=104,h=Math.round(w*c.h/c.w),d='M20 28H40C40 28 36 14 50 14C64 14 60 28 60 28H80V46C80 46 94 42 94 55C94 68 80 64 80 64V86H60C60 86 64 72 50 72C36 72 40 86 40 86H20V64C20 64 34 68 34 55C34 42 20 46 20 46Z';
+ return '<svg viewBox="8 8 92 84" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="'+id+'"><path d="'+d+'"/></clipPath></defs><path d="'+d+'" fill="#2a1a4a" stroke="#000" stroke-width="7" stroke-linejoin="round" opacity=".55" transform="translate(0,3)"/><path d="'+d+'" fill="#6b4bb0"/><image href="'+c.u+'" x="'+(54-w/2)+'" y="16" width="'+w+'" height="'+h+'" clip-path="url(#'+id+')" preserveAspectRatio="xMidYMin meet"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>'}
 function ppIcon(r){try{const im=u=>'<img src="'+u+'" alt="">';
  if(r.k==='gems')return svg('gem');if(r.k==='coins')return svg('coin');if(r.k==='hp')return svg('heart');if(r.k==='atk')return svg('battle');
  if(r.k==='key')return keySvg(r.t);if(r.k==='tix')return tixSvg();if(r.k==='htok')return svg('trophy');if(r.k==='ctok')return svg('navUp');
- if(r.k==='comp')return im(CPIMG[r.c]);if(r.k==='csh')return im(CPIMG.chest);if(r.k==='hsh')return im(CB2[cbLook].u);
+ if(r.k==='comp')return im(CPIMG[r.c]);if(r.k==='csh')return im(CPIMG.chest);if(r.k==='hsh')return ppPuz(CB2[cbLook]);
  if(r.k==='item')return itIco({u:0,s:r.sl,t:r.sl==='weapon'?(r.r===1?'sword':'rifle'):'vest',r:r.r,l:1,n:1})}catch(e){}return PPIC[r.k]||'🎁'}
 let ppView='hub';
 function ppUI(){{const b=$('ppBox');if(b)b.classList.toggle('rpV',ppView==='royal')}if(ppView==='path')return ppPath();if(ppView==='royal')return rpPath();const B=$('ppBox');if(!B)return;ppCssOn();const d=ppD(),nx=d.n<PPN?ppNeed(d.n+1):0,pc=nx?Math.round(Math.min(1,d.x/nx)*100):100,sl=(d.s||0)+(d.b||0);

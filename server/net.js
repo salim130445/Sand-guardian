@@ -24,6 +24,14 @@
     return fetch(path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, signal: c.signal })
       .then(function (r) { clearTimeout(t); return r.json().then(function (j) { return { status: r.status, json: j }; }); });
   }
+  // Right after entering an account code on this device: take the account's saved name and photo from the server.
+  function pull() {
+    return call('GET', '/v1/me?image=1', null, st.token).then(function (m) {
+      if (m.status !== 200) return;
+      var ok = false; try { ok = window.__sgNet && window.__sgNet.restore && window.__sgNet.restore(m.json.name || '', m.json.image || ''); } catch (e) {}
+      if (ok) { st.n = m.json.name || name(); delete st.pull; keep(); }
+    }).catch(function () {});
+  }
   function register() {
     return call('POST', '/v1/register', { name: name() }).then(function (r) {
       if (r.status !== 201) throw new Error('register');
@@ -33,12 +41,12 @@
   }
   function connect() {
     st = load();
-    var p = st && st.token ? call('GET', '/v1/me', null, st.token).then(function (r) { if (r.status === 401) return register(); if (r.status !== 200) throw new Error('me'); admin = !!r.json.admin; code = r.json.code || ''; }) : register();
+    var p = st && st.token ? call('GET', '/v1/me', null, st.token).then(function (r) { if (r.status === 401) return register(); if (r.status !== 200) throw new Error('me'); admin = !!r.json.admin; code = r.json.code || ''; if (st.pull) return pull(); }) : register();
     return p.then(function () { show(true); }).catch(function () { show(false); });
   }
   function syncName() {
     var n = name();
-    if (!st || !st.token || !n || n === st.n) return;
+    if (!st || !st.token || st.pull || !n || n === st.n) return;
     call('POST', '/v1/name', { name: n }, st.token).then(function (r) { if (r.status === 200) { st.n = n; keep(); show(true); } }).catch(function () { show(false); });
   }
   var sent = null;
@@ -91,7 +99,7 @@
       if (v === code) { msg('هذا رمز حسابك الحالي.'); return; }
       msg('جاري التحقق…');
       call('POST', '/v1/link', { code: v }, st && st.token).then(function (r) {
-        if (r.status === 200) { st = { id: r.json.id, token: r.json.token, n: '' }; keep(); try { localStorage.setItem('sg-code-ok', '1'); } catch (e) {} msg('تم، جاري فتح حسابك…'); setTimeout(function () { location.reload(); }, 700); }
+        if (r.status === 200) { st = { id: r.json.id, token: r.json.token, n: '', pull: 1 }; keep(); try { localStorage.setItem('sg-code-ok', '1'); } catch (e) {} msg('تم، جاري فتح حسابك…'); setTimeout(function () { location.reload(); }, 700); }
         else if (r.status === 429) msg('محاولات كثيرة. جرب بعد ربع ساعة.');
         else msg('الرمز غلط.' + (r.json && r.json.left >= 0 ? ' باقي لك ' + r.json.left + ' محاولات.' : ''));
       }).catch(function () { msg('ما قدرنا نتصل بالسيرفر.'); });

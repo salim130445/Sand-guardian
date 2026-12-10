@@ -91,7 +91,8 @@ export default {
 
       if (method === 'GET' && path === '/v1/me') {
         const w = await env.DB.prepare('SELECT coins, gems FROM wallets WHERE player_id = ?').bind(me.id).first();
-        return J({ id: me.id, name: me.name, coins: w?.coins ?? 0, gems: w?.gems ?? 0, admin: !!me.is_admin, code: await ensureCode(env, me) });
+        const av = await env.DB.prepare('SELECT avatar FROM players WHERE id = ?').bind(me.id).first();
+        return J({ id: me.id, name: me.name, coins: w?.coins ?? 0, gems: w?.gems ?? 0, admin: !!me.is_admin, code: await ensureCode(env, me), image: url.searchParams.get('image') === '1' ? (av?.avatar || '') : undefined, hasImage: !!(av && av.avatar) });
       }
 
       if (method === 'POST' && path === '/v1/name') {

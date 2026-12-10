@@ -50,3 +50,17 @@ CREATE TABLE IF NOT EXISTS scores (
   PRIMARY KEY (event_id, player_id)
 );
 CREATE INDEX IF NOT EXISTS scores_rank ON scores(event_id, damage DESC);
+
+-- royal path season ranking: one row per player per season (season = UTC month, e.g. 2026-12)
+CREATE TABLE IF NOT EXISTS season_ranks (
+  season TEXT NOT NULL,
+  player_id TEXT NOT NULL REFERENCES players(id),
+  points INTEGER NOT NULL,
+  region TEXT NOT NULL DEFAULT 'XX',
+  day INTEGER NOT NULL DEFAULT 0,
+  day_gain INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (season, player_id)
+);
+CREATE INDEX IF NOT EXISTS season_ranks_world ON season_ranks(season, points DESC);
+CREATE INDEX IF NOT EXISTS season_ranks_region ON season_ranks(season, region, points DESC);

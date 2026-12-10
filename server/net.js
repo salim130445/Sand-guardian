@@ -39,6 +39,20 @@
     if (!st || !st.token || !n || n === st.n) return;
     call('POST', '/v1/name', { name: n }, st.token).then(function (r) { if (r.status === 200) { st.n = n; keep(); show(true); } }).catch(function () { show(false); });
   }
-  function start() { connect().then(function () { setInterval(syncName, 5000); setInterval(function () { if (!online) connect(); }, 60000); }); }
+  var sent = null;
+  function syncRank() {
+    var r; try { r = window.__sgNet && window.__sgNet.rank && window.__sgNet.rank(); } catch (e) { r = null; }
+    if (!online || !st || !st.token || !r || !r.s || !(r.p > 0)) return Promise.resolve();
+    var key = r.s + ':' + r.p; if (key === sent) return Promise.resolve();
+    return call('POST', '/v1/rank', { season: r.s, points: r.p }, st.token).then(function (x) { if (x.status === 200 || x.status === 409) sent = key; }).catch(function () {});
+  }
+  window.sgRank = {
+    get: function (scope) {
+      if (!st || !st.token) return Promise.reject(new Error('offline'));
+      return syncRank().then(function () { return call('GET', '/v1/rank?scope=' + (scope === 'region' ? 'region' : 'world'), null, st.token); })
+        .then(function (r) { if (r.status !== 200) throw new Error('rank'); return r.json; });
+    }
+  };
+  function start() { connect().then(function () { setInterval(syncName, 5000); setInterval(syncRank, 20000); setInterval(function () { if (!online) connect(); }, 60000); }); }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();

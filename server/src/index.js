@@ -8,6 +8,10 @@ const rand = (n) => hex(crypto.getRandomValues(new Uint8Array(n)));
 const cleanName = (s) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
 const int = (v) => (Number.isInteger(v) ? v : null);
 
+const RANK_DAY_CAP = 3000; // most season points one player can gain in a day
+const seasonNow = () => new Date().toISOString().slice(0, 7);
+const country = (req) => { const c = (req.cf && req.cf.country) || 'XX'; return /^[A-Z]{2}$/.test(c) ? c : 'XX'; };
+
 async function auth(req, env) {
   const m = /^Bearer ([0-9a-f]{64})$/.exec(req.headers.get('authorization') || '');
   if (!m) return null;
@@ -63,6 +67,33 @@ export default {
         await env.DB.prepare('INSERT INTO scores (event_id, player_id, damage, seconds, updated_at) VALUES (?,?,?,?,?) ON CONFLICT(event_id, player_id) DO UPDATE SET damage = excluded.damage, seconds = excluded.seconds, updated_at = excluded.updated_at WHERE excluded.damage > scores.damage').bind(ev.id, me.id, damage, seconds, t).run();
         const best = await env.DB.prepare('SELECT damage FROM scores WHERE event_id = ? AND player_id = ?').bind(ev.id, me.id).first();
         return J({ best: best.damage });
+      }
+
+      if (method === 'POST' && path === '/v1/rank') {
+        // Season points come from the device, so the server only lets them grow, and only up to a daily cap.
+        const b = await body(req), pts = int(b.points), t = now(), day = Math.floor(t / 86400), season = seasonNow();
+        if (String(b.season || '') !== season) return J({ error: 'season_closed', season }, 409);
+        if (pts === null || pts < 0) return J({ error: 'bad_points' }, 422);
+        const region = country(req);
+        const row = await env.DB.prepare('SELECT points, day, day_gain FROM season_ranks WHERE season = ? AND player_id = ?').bind(season, me.id).first();
+        const used = row && row.day === day ? row.day_gain : 0, have = row ? row.points : 0;
+        const add = Math.max(0, Math.min(pts - have, RANK_DAY_CAP - used));
+        if (!row) await env.DB.prepare('INSERT INTO season_ranks (season, player_id, points, region, day, day_gain, updated_at) VALUES (?,?,?,?,?,?,?)').bind(season, me.id, add, region, day, add, t).run();
+        else if (add > 0) await env.DB.prepare('UPDATE season_ranks SET points = ?, region = ?, day = ?, day_gain = ?, updated_at = ? WHERE season = ? AND player_id = ?').bind(have + add, region, day, used + add, t, season, me.id).run();
+        return J({ season, points: have + add });
+      }
+
+      if (method === 'GET' && path === '/v1/rank') {
+        const season = seasonNow(), scope = url.searchParams.get('scope') === 'region' ? 'region' : 'world';
+        const mine = await env.DB.prepare('SELECT points, region FROM season_ranks WHERE season = ? AND player_id = ?').bind(season, me.id).first();
+        const region = mine ? mine.region : country(req), reg = scope === 'region';
+        const top = await env.DB.prepare('SELECT r.player_id, p.name, r.points FROM season_ranks r JOIN players p ON p.id = r.player_id WHERE r.season = ?' + (reg ? ' AND r.region = ?' : '') + ' AND r.points > 0 ORDER BY r.points DESC, r.updated_at ASC LIMIT 100').bind(...(reg ? [season, region] : [season])).all();
+        let meOut = null;
+        if (mine && mine.points > 0) {
+          const above = await env.DB.prepare('SELECT COUNT(*) AS c FROM season_ranks WHERE season = ?' + (reg ? ' AND region = ?' : '') + ' AND points > ?').bind(...(reg ? [season, region, mine.points] : [season, mine.points])).first();
+          meOut = { rank: above.c + 1, points: mine.points };
+        }
+        return J({ season, scope, region, top: top.results.map((x, i) => ({ rank: i + 1, name: x.name || 'لاعب', points: x.points, me: x.player_id === me.id })), me: meOut });
       }
 
       if (method === 'POST' && path === '/v1/purchase') {

@@ -4,7 +4,12 @@ CREATE TABLE IF NOT EXISTS players (
   token_hash TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL DEFAULT '',
   created_at INTEGER NOT NULL,
-  last_seen INTEGER NOT NULL
+  last_seen INTEGER NOT NULL,
+  avatar TEXT NOT NULL DEFAULT '',
+  avatar_at INTEGER NOT NULL DEFAULT 0,
+  stats TEXT NOT NULL DEFAULT '',
+  photo_hidden INTEGER NOT NULL DEFAULT 0,
+  name_hidden INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS wallets (
   player_id TEXT PRIMARY KEY REFERENCES players(id),
@@ -65,3 +70,18 @@ CREATE TABLE IF NOT EXISTS season_ranks (
 );
 CREATE INDEX IF NOT EXISTS season_ranks_world ON season_ranks(season, points DESC);
 CREATE INDEX IF NOT EXISTS season_ranks_region ON season_ranks(season, region, points DESC);
+
+-- player photo, public stats and reports (added after the first release; on an existing database run the ALTERs once)
+-- ALTER TABLE players ADD COLUMN avatar TEXT NOT NULL DEFAULT '';
+-- ALTER TABLE players ADD COLUMN avatar_at INTEGER NOT NULL DEFAULT 0;
+-- ALTER TABLE players ADD COLUMN stats TEXT NOT NULL DEFAULT '';
+-- ALTER TABLE players ADD COLUMN photo_hidden INTEGER NOT NULL DEFAULT 0;
+-- ALTER TABLE players ADD COLUMN name_hidden INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS reports (
+  reporter_id TEXT NOT NULL REFERENCES players(id),
+  target_id TEXT NOT NULL REFERENCES players(id),
+  reason TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (reporter_id, target_id, reason)
+);
+CREATE INDEX IF NOT EXISTS reports_target ON reports(target_id, reason);

@@ -11,7 +11,7 @@ if (hasGame && existsSync(game + 'img')) cpSync(game + 'img', out + 'img', { rec
 let html = readFileSync((hasGame ? game : root) + 'index.html', 'utf8');
 const anchor = '(function(){\nconst $=id=>document.getElementById(id);';
 if (!html.includes(anchor)) throw new Error('build: game script anchor not found, index.html changed');
-html = html.replace(anchor, anchor + "window.__sgNet={name:()=>{try{return (P.pf&&P.pf.n)||''}catch(e){return ''}},rank:()=>{try{const d=rpD();return {s:d.sk,p:d.tp|0,l:cbLook}}catch(e){return null}}};");
+html = html.replace(anchor, anchor + "window.__sgNet={name:()=>{try{return (P.pf&&P.pf.n)||''}catch(e){return ''}},rank:()=>{try{const d=rpD();return {s:d.sk,p:d.tp|0,l:cbLook,st:{r:P.st.runs|0,w:P.st.wins|0,k:P.st.kills|0,lv:d.n|0}}}catch(e){return null}}};");
 if (!html.includes('</body>')) throw new Error('build: </body> not found');
 html = html.replace('</body>', '<script src="net.js"></script></body>');
 writeFileSync(out + 'index.html', html);

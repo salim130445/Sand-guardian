@@ -43,10 +43,14 @@
   function syncRank() {
     var r; try { r = window.__sgNet && window.__sgNet.rank && window.__sgNet.rank(); } catch (e) { r = null; }
     if (!online || !st || !st.token || !r || !r.s || !(r.p > 0)) return Promise.resolve();
-    var key = r.s + ':' + r.p + ':' + (r.l || ''); if (key === sent) return Promise.resolve();
-    return call('POST', '/v1/rank', { season: r.s, points: r.p, look: r.l || '' }, st.token).then(function (x) { if (x.status === 200 || x.status === 409) sent = key; }).catch(function () {});
+    var key = r.s + ':' + r.p + ':' + (r.l || '') + ':' + JSON.stringify(r.st || {}); if (key === sent) return Promise.resolve();
+    return call('POST', '/v1/rank', { season: r.s, points: r.p, look: r.l || '', stats: r.st || null }, st.token).then(function (x) { if (x.status === 200 || x.status === 409) sent = key; }).catch(function () {});
   }
+  function need() { if (!st || !st.token) throw new Error('offline'); }
   window.sgRank = {
+    avatar: function (img) { return Promise.resolve().then(need).then(function () { return call('POST', '/v1/avatar', { image: img || '' }, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('avatar'); return true; }); },
+    player: function (id) { return Promise.resolve().then(need).then(function () { return call('GET', '/v1/player/' + id, null, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('player'); return r.json; }); },
+    report: function (id, reason) { return Promise.resolve().then(need).then(function () { return call('POST', '/v1/report', { target: id, reason: reason }, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('report'); return true; }); },
     get: function (scope) {
       if (!st || !st.token) return Promise.reject(new Error('offline'));
       return syncRank().then(function () { return call('GET', '/v1/rank?scope=' + (scope === 'region' ? 'region' : 'world'), null, st.token); })

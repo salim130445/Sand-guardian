@@ -8,6 +8,7 @@ const rand = (n) => hex(crypto.getRandomValues(new Uint8Array(n)));
 const cleanName = (s) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
 const int = (v) => (Number.isInteger(v) ? v : null);
 
+const REPORTS_TO_HIDE = 3;
 const RANK_DAY_CAP = 3000; // most season points one player can gain in a day
 const seasonNow = () => new Date().toISOString().slice(0, 7);
 const country = (req) => { const c = (req.cf && req.cf.country) || 'XX'; return /^[A-Z]{2}$/.test(c) ? c : 'XX'; };
@@ -43,6 +44,15 @@ export default {
         return J({ event: ev, top: r.results.map((x, i) => ({ rank: i + 1, name: x.name || 'لاعب', damage: x.damage })) });
       }
 
+      if (method === 'GET' && path.startsWith('/v1/avatar/')) {
+        const id = path.slice(11);
+        const r = /^[0-9a-f]{16}$/.test(id) ? await env.DB.prepare('SELECT avatar FROM players WHERE id = ? AND photo_hidden = 0').bind(id).first() : null;
+        if (!r || !r.avatar) return J({ error: 'not_found' }, 404);
+        const bin = atob(r.avatar.slice(r.avatar.indexOf(',') + 1)), buf = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+        return new Response(buf, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff' } });
+      }
+
       const me = await auth(req, env);
       if (!me) return J({ error: 'unauthorized' }, 401);
 
@@ -69,12 +79,48 @@ export default {
         return J({ best: best.damage });
       }
 
+      if (method === 'POST' && path === '/v1/avatar') {
+        // A small square JPEG made by the game (128x128). Empty string removes the photo.
+        const img = String((await body(req)).image || '');
+        if (img && (img.length > 40000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(img))) return J({ error: 'bad_image' }, 422);
+        await env.DB.prepare('UPDATE players SET avatar = ?, avatar_at = ? WHERE id = ?').bind(img, now(), me.id).run();
+        return J({ ok: true });
+      }
+
+      if (method === 'GET' && path.startsWith('/v1/player/')) {
+        const id = path.slice(11), season = seasonNow();
+        const p = /^[0-9a-f]{16}$/.test(id) ? await env.DB.prepare('SELECT id, name, stats, avatar_at, photo_hidden, name_hidden, (length(avatar) > 0) AS has_av FROM players WHERE id = ?').bind(id).first() : null;
+        if (!p) return J({ error: 'not_found' }, 404);
+        const r = await env.DB.prepare('SELECT points, look, region FROM season_ranks WHERE season = ? AND player_id = ?').bind(season, id).first();
+        let rank = null;
+        if (r && r.points > 0) rank = (await env.DB.prepare('SELECT COUNT(*) AS c FROM season_ranks WHERE season = ? AND points > ?').bind(season, r.points).first()).c + 1;
+        let stats = {}; try { stats = JSON.parse(p.stats || '{}'); } catch { stats = {}; }
+        return J({ id: p.id, name: p.name_hidden ? 'لاعب' : (p.name || 'لاعب'), look: r ? r.look : '', av: p.has_av && !p.photo_hidden ? p.avatar_at : 0, stats, points: r ? r.points : 0, rank, region: r ? r.region : '', me: p.id === me.id });
+      }
+
+      if (method === 'POST' && path === '/v1/report') {
+        const b = await body(req), target = String(b.target || ''), reason = String(b.reason || '');
+        if (!['photo', 'name', 'cheat', 'other'].includes(reason) || !/^[0-9a-f]{16}$/.test(target) || target === me.id) return J({ error: 'bad_request' }, 400);
+        if (!(await env.DB.prepare('SELECT id FROM players WHERE id = ?').bind(target).first())) return J({ error: 'not_found' }, 404);
+        await env.DB.prepare('INSERT OR IGNORE INTO reports (reporter_id, target_id, reason, created_at) VALUES (?,?,?,?)').bind(me.id, target, reason, now()).run();
+        // Three different players reporting the same thing hides it until the owner reviews it.
+        if (reason === 'photo' || reason === 'name') {
+          const c = (await env.DB.prepare('SELECT COUNT(*) AS c FROM reports WHERE target_id = ? AND reason = ?').bind(target, reason).first()).c;
+          if (c >= REPORTS_TO_HIDE) await env.DB.prepare('UPDATE players SET ' + (reason === 'photo' ? 'photo_hidden' : 'name_hidden') + ' = 1 WHERE id = ?').bind(target).run();
+        }
+        return J({ ok: true });
+      }
+
       if (method === 'POST' && path === '/v1/rank') {
         // Season points come from the device, so the server only lets them grow, and only up to a daily cap.
         const b = await body(req), pts = int(b.points), t = now(), day = Math.floor(t / 86400), season = seasonNow();
         if (String(b.season || '') !== season) return J({ error: 'season_closed', season }, 409);
         if (pts === null || pts < 0) return J({ error: 'bad_points' }, 422);
         const region = country(req), look = /^[a-z]{1,12}$/.test(String(b.look || '')) ? String(b.look) : '';
+        if (b.stats && typeof b.stats === 'object') {
+          const n = (v) => Math.max(0, Math.min(1e9, Math.floor(Number(v) || 0)));
+          await env.DB.prepare('UPDATE players SET stats = ? WHERE id = ?').bind(JSON.stringify({ r: n(b.stats.r), w: n(b.stats.w), k: n(b.stats.k), lv: n(b.stats.lv) }), me.id).run();
+        }
         const row = await env.DB.prepare('SELECT points, day, day_gain, look FROM season_ranks WHERE season = ? AND player_id = ?').bind(season, me.id).first();
         const used = row && row.day === day ? row.day_gain : 0, have = row ? row.points : 0;
         const add = Math.max(0, Math.min(pts - have, RANK_DAY_CAP - used));
@@ -88,13 +134,13 @@ export default {
         const season = seasonNow(), scope = url.searchParams.get('scope') === 'region' ? 'region' : 'world';
         const mine = await env.DB.prepare('SELECT points, region FROM season_ranks WHERE season = ? AND player_id = ?').bind(season, me.id).first();
         const region = mine ? mine.region : country(req), reg = scope === 'region';
-        const top = await env.DB.prepare('SELECT r.player_id, p.name, r.points, r.look FROM season_ranks r JOIN players p ON p.id = r.player_id WHERE r.season = ?' + (reg ? ' AND r.region = ?' : '') + ' AND r.points > 0 ORDER BY r.points DESC, r.updated_at ASC LIMIT 100').bind(...(reg ? [season, region] : [season])).all();
+        const top = await env.DB.prepare('SELECT r.player_id, p.name, r.points, r.look, p.avatar_at, p.photo_hidden, p.name_hidden, (length(p.avatar) > 0) AS has_av FROM season_ranks r JOIN players p ON p.id = r.player_id WHERE r.season = ?' + (reg ? ' AND r.region = ?' : '') + ' AND r.points > 0 ORDER BY r.points DESC, r.updated_at ASC LIMIT 100').bind(...(reg ? [season, region] : [season])).all();
         let meOut = null;
         if (mine && mine.points > 0) {
           const above = await env.DB.prepare('SELECT COUNT(*) AS c FROM season_ranks WHERE season = ?' + (reg ? ' AND region = ?' : '') + ' AND points > ?').bind(...(reg ? [season, region, mine.points] : [season, mine.points])).first();
           meOut = { rank: above.c + 1, points: mine.points };
         }
-        return J({ season, scope, region, top: top.results.map((x, i) => ({ rank: i + 1, name: x.name || 'لاعب', points: x.points, look: x.look || '', me: x.player_id === me.id })), me: meOut });
+        return J({ season, scope, region, top: top.results.map((x, i) => ({ rank: i + 1, id: x.player_id, name: x.name_hidden ? 'لاعب' : (x.name || 'لاعب'), points: x.points, look: x.look || '', av: x.has_av && !x.photo_hidden ? x.avatar_at : 0, me: x.player_id === me.id })), me: meOut });
       }
 
       if (method === 'POST' && path === '/v1/purchase') {

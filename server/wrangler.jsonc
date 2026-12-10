@@ -1,0 +1,14 @@
+{
+  // Sand Guardian backend (Cloudflare Worker + D1)
+  "name": "sand-guardian-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sand-guardian-db",
+      "database_id": "7202ba32-cb5b-4169-95f0-eaa4d0583671"
+    }
+  ]
+}

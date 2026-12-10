@@ -1,0 +1,44 @@
+// Test build only: links the game to the Sand Guardian server.
+// Step 1: automatic account + display name sync. The game keeps working if the server is unreachable.
+(function () {
+  var KEY = 'sg-net', st = null, badge = null, online = false;
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function name() { try { return (window.__sgNet && window.__sgNet.name()) || ''; } catch (e) { return ''; } }
+  function show(ok) {
+    online = ok;
+    try {
+      if (!badge) {
+        badge = document.createElement('div'); badge.setAttribute('role', 'status'); badge.setAttribute('aria-live', 'polite');
+        badge.style.cssText = 'position:fixed;top:2px;left:50%;transform:translateX(-50%);z-index:99999;font:700 11px sans-serif;padding:2px 10px;border-radius:10px;color:#fff;pointer-events:none;opacity:.9;direction:rtl;white-space:nowrap';
+        document.body.appendChild(badge);
+      }
+      badge.style.background = ok ? '#1b7f3b' : '#8a2222';
+      badge.textContent = ok ? 'نسخة تجربة · متصل بالسيرفر ✓ · لاعب ' + st.id.slice(0, 6) : 'نسخة تجربة · غير متصل بالسيرفر';
+    } catch (e) {}
+  }
+  function call(method, path, body, token) {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 7000), h = { 'content-type': 'application/json' };
+    if (token) h.authorization = 'Bearer ' + token;
+    return fetch(path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, signal: c.signal })
+      .then(function (r) { clearTimeout(t); return r.json().then(function (j) { return { status: r.status, json: j }; }); });
+  }
+  function register() {
+    return call('POST', '/v1/register', { name: name() }).then(function (r) {
+      if (r.status !== 201) throw new Error('register');
+      st = { id: r.json.id, token: r.json.token, n: name() }; keep();
+    });
+  }
+  function connect() {
+    st = load();
+    var p = st && st.token ? call('GET', '/v1/me', null, st.token).then(function (r) { if (r.status === 401) return register(); if (r.status !== 200) throw new Error('me'); }) : register();
+    return p.then(function () { show(true); }).catch(function () { show(false); });
+  }
+  function syncName() {
+    var n = name();
+    if (!st || !st.token || !n || n === st.n) return;
+    call('POST', '/v1/name', { name: n }, st.token).then(function (r) { if (r.status === 200) { st.n = n; keep(); show(true); } }).catch(function () { show(false); });
+  }
+  function start() { connect().then(function () { setInterval(syncName, 5000); setInterval(function () { if (!online) connect(); }, 60000); }); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();

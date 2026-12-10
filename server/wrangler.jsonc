@@ -4,6 +4,9 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
+  // test copy of the game, built by build.mjs from the repo root
+  "build": { "command": "node build.mjs" },
+  "assets": { "directory": "./public" },
   "d1_databases": [
     {
       "binding": "DB",

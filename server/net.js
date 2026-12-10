@@ -59,6 +59,16 @@
   }
   function connect() {
     st = load();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    if (!st || !st.token) {
+      // Nothing saved on this device: before making a new account, ask whether the cookie still knows this player.
+      return call('GET', '/v1/session', null, null).then(function (r) {
+        if (r.status === 200 && r.json.token) { st = { id: r.json.id, token: r.json.token, n: '', pull: 1 }; keep(); try { localStorage.setItem('sg-code-ok', '1'); } catch (e) {} }
+      }).catch(function () {}).then(connect2);
+    }
+    return connect2();
+  }
+  function connect2() {
     var p = st && st.token ? call('GET', '/v1/me', null, st.token).then(function (r) { if (r.status === 401) return register(); if (r.status !== 200) throw new Error('me'); admin = !!r.json.admin; code = r.json.code || ''; if (st.pull) return pull(); }) : register();
     return p.then(function () { show(true); }).catch(function () { show(false); });
   }

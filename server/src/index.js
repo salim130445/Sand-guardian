@@ -22,6 +22,9 @@ async function ensureCode(env, me) {
 // Boss challenge: one event every 5 days, id "boss-<cycle>", same cycle maths as the game.
 const BOSS_PERIOD = 5 * 86400, BOSS_SECONDS = 90, BOSS_MAX_DPS = 200000;
 const bossNow = () => { const c = Math.floor(Date.now() / 1000 / BOSS_PERIOD); return { id: 'boss-' + c, starts: c * BOSS_PERIOD, ends: (c + 1) * BOSS_PERIOD }; };
+// A long-lived cookie remembers the device's account, so if the browser empties the game's saved data the account still comes back by itself.
+const cookieFor = (token) => 'sg=' + token + '; Max-Age=31536000; Path=/; Secure; HttpOnly; SameSite=Lax';
+const withCookie = (res, token) => { res.headers.append('set-cookie', cookieFor(token)); return res; };
 const REPORTS_TO_HIDE = 3;
 const RANK_DAY_CAP = 3000; // most season points one player can gain in a day
 const seasonNow = () => new Date().toISOString().slice(0, 7);
@@ -52,7 +55,7 @@ export default {
           env.DB.prepare('INSERT INTO players (id, token_hash, name, created_at, last_seen) VALUES (?,?,?,?,?)').bind(id, await sha(token), cleanName(b.name), t, t),
           env.DB.prepare('INSERT INTO wallets (player_id, coins, gems, updated_at) VALUES (?,0,0,?)').bind(id, t),
         ]);
-        return J({ id, token }, 201); // the token is shown once; the game keeps it on the device
+        return withCookie(J({ id, token }, 201), token); // the token is shown once; the game keeps it on the device
       }
 
       if (method === 'GET' && path === '/v1/leaderboard') {
@@ -86,7 +89,17 @@ export default {
           const used = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM season_ranks WHERE player_id = ?1) + (SELECT COUNT(*) FROM reports WHERE reporter_id = ?1 OR target_id = ?1) + (SELECT COUNT(*) FROM purchases WHERE player_id = ?1) + (SELECT COUNT(*) FROM scores WHERE player_id = ?1) + (SELECT COUNT(*) FROM sessions WHERE player_id = ?1) + (SELECT length(avatar) + is_admin FROM players WHERE id = ?1) AS n").bind(old.id).first();
           if (used && used.n === 0) await env.DB.batch([env.DB.prepare('DELETE FROM wallets WHERE player_id = ?').bind(old.id), env.DB.prepare('DELETE FROM players WHERE id = ?').bind(old.id)]);
         }
-        return J({ id: p.id, token });
+        return withCookie(J({ id: p.id, token }), token);
+      }
+
+      if (method === 'GET' && path === '/v1/session') {
+        // Used only when the game finds no saved account on this device: the cookie, if it survived, gives the account back.
+        const m = /(?:^|;\s*)sg=([0-9a-f]{64})/.exec(req.headers.get('cookie') || '');
+        if (!m) return J({ error: 'no_session' }, 404);
+        const h = await sha(m[1]);
+        const p = (await env.DB.prepare('SELECT id FROM players WHERE token_hash = ?').bind(h).first()) || (await env.DB.prepare('SELECT player_id AS id FROM sessions WHERE token_hash = ?').bind(h).first());
+        if (!p) return J({ error: 'no_session' }, 404);
+        return J({ id: p.id, token: m[1] });
       }
 
       const me = await auth(req, env);
@@ -95,7 +108,7 @@ export default {
       if (method === 'GET' && path === '/v1/me') {
         const w = await env.DB.prepare('SELECT coins, gems FROM wallets WHERE player_id = ?').bind(me.id).first();
         const av = await env.DB.prepare('SELECT avatar FROM players WHERE id = ?').bind(me.id).first();
-        return J({ id: me.id, name: me.name, coins: w?.coins ?? 0, gems: w?.gems ?? 0, admin: !!me.is_admin, code: await ensureCode(env, me), image: url.searchParams.get('image') === '1' ? (av?.avatar || '') : undefined, hasImage: !!(av && av.avatar) });
+        return withCookie(J({ id: me.id, name: me.name, coins: w?.coins ?? 0, gems: w?.gems ?? 0, admin: !!me.is_admin, code: await ensureCode(env, me), image: url.searchParams.get('image') === '1' ? (av?.avatar || '') : undefined, hasImage: !!(av && av.avatar) }), (/^Bearer ([0-9a-f]{64})$/.exec(req.headers.get('authorization') || '') || [])[1] || '');
       }
 
       if (method === 'POST' && path === '/v1/name') {

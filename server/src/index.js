@@ -79,8 +79,8 @@ export default {
         const used = row && row.day === day ? row.day_gain : 0, have = row ? row.points : 0;
         const add = Math.max(0, Math.min(pts - have, RANK_DAY_CAP - used));
         if (!row) await env.DB.prepare('INSERT INTO season_ranks (season, player_id, points, region, day, day_gain, updated_at, look) VALUES (?,?,?,?,?,?,?,?)').bind(season, me.id, add, region, day, add, t, look).run();
-        else if (add > 0) await env.DB.prepare('UPDATE season_ranks SET points = ?, region = ?, day = ?, day_gain = ?, updated_at = ?, look = ? WHERE season = ? AND player_id = ?').bind(have + add, region, day, used + add, t, look, season, me.id).run();
-        else await env.DB.prepare('UPDATE season_ranks SET look = ? WHERE season = ? AND player_id = ?').bind(look, season, me.id).run();
+        else if (add > 0) await env.DB.prepare('UPDATE season_ranks SET points = ?, region = ?, day = ?, day_gain = ?, updated_at = ?, look = CASE WHEN ? = '' THEN look ELSE ? END WHERE season = ? AND player_id = ?').bind(have + add, region, day, used + add, t, look, look, season, me.id).run();
+        else if (look) await env.DB.prepare('UPDATE season_ranks SET look = ? WHERE season = ? AND player_id = ?').bind(look, season, me.id).run();
         return J({ season, points: have + add });
       }
 

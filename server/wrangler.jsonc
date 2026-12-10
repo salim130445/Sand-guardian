@@ -1,6 +1,6 @@
 {
   // Sand Guardian backend (Cloudflare Worker + D1)
-  "name": "sand-guardian-api",
+  "name": "sand-guardian",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },

@@ -1,7 +1,7 @@
 // Test build only: links the game to the Sand Guardian server.
 // Step 1: automatic account + display name sync. The game keeps working if the server is unreachable.
 (function () {
-  var KEY = 'sg-net', st = null, badge = null, online = false;
+  var admin = false, KEY = 'sg-net', st = null, badge = null, online = false;
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function name() { try { return (window.__sgNet && window.__sgNet.name()) || ''; } catch (e) { return ''; } }
@@ -31,7 +31,7 @@
   }
   function connect() {
     st = load();
-    var p = st && st.token ? call('GET', '/v1/me', null, st.token).then(function (r) { if (r.status === 401) return register(); if (r.status !== 200) throw new Error('me'); }) : register();
+    var p = st && st.token ? call('GET', '/v1/me', null, st.token).then(function (r) { if (r.status === 401) return register(); if (r.status !== 200) throw new Error('me'); admin = !!r.json.admin; }) : register();
     return p.then(function () { show(true); }).catch(function () { show(false); });
   }
   function syncName() {
@@ -48,6 +48,9 @@
   }
   function need() { if (!st || !st.token) throw new Error('offline'); }
   window.sgRank = {
+    isAdmin: function () { return admin; },
+    adminList: function () { return Promise.resolve().then(need).then(function () { return call('GET', '/v1/admin/reports', null, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('admin'); return r.json.players; }); },
+    adminAct: function (id, action) { return Promise.resolve().then(need).then(function () { return call('POST', '/v1/admin/action', { target: id, action: action }, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('admin'); return true; }); },
     avatar: function (img) { return Promise.resolve().then(need).then(function () { return call('POST', '/v1/avatar', { image: img || '' }, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('avatar'); return true; }); },
     player: function (id) { return Promise.resolve().then(need).then(function () { return call('GET', '/v1/player/' + id, null, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('player'); return r.json; }); },
     report: function (id, reason) { return Promise.resolve().then(need).then(function () { return call('POST', '/v1/report', { target: id, reason: reason }, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('report'); return true; }); },

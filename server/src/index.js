@@ -16,7 +16,7 @@ const country = (req) => { const c = (req.cf && req.cf.country) || 'XX'; return 
 async function auth(req, env) {
   const m = /^Bearer ([0-9a-f]{64})$/.exec(req.headers.get('authorization') || '');
   if (!m) return null;
-  const p = await env.DB.prepare('SELECT id, name FROM players WHERE token_hash = ?').bind(await sha(m[1])).first();
+  const p = await env.DB.prepare('SELECT id, name, is_admin FROM players WHERE token_hash = ?').bind(await sha(m[1])).first();
   if (p) await env.DB.prepare('UPDATE players SET last_seen = ? WHERE id = ?').bind(now(), p.id).run();
   return p;
 }
@@ -58,7 +58,7 @@ export default {
 
       if (method === 'GET' && path === '/v1/me') {
         const w = await env.DB.prepare('SELECT coins, gems FROM wallets WHERE player_id = ?').bind(me.id).first();
-        return J({ id: me.id, name: me.name, coins: w?.coins ?? 0, gems: w?.gems ?? 0 });
+        return J({ id: me.id, name: me.name, coins: w?.coins ?? 0, gems: w?.gems ?? 0, admin: !!me.is_admin });
       }
 
       if (method === 'POST' && path === '/v1/name') {
@@ -83,8 +83,10 @@ export default {
         // A small square JPEG made by the game (128x128). Empty string removes the photo.
         const img = String((await body(req)).image || '');
         if (img && (img.length > 40000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(img))) return J({ error: 'bad_image' }, 422);
-        await env.DB.prepare('UPDATE players SET avatar = ?, avatar_at = ? WHERE id = ?').bind(img, now(), me.id).run();
-        return J({ ok: true });
+        // A photo hidden by reports stays hidden after a new upload, marked 2 = waiting for the owner's review.
+        await env.DB.prepare('UPDATE players SET avatar = ?, avatar_at = ?, photo_hidden = CASE WHEN photo_hidden > 0 AND ? THEN 2 ELSE photo_hidden END WHERE id = ?').bind(img, now(), img ? 1 : 0, me.id).run();
+        const h = await env.DB.prepare('SELECT photo_hidden FROM players WHERE id = ?').bind(me.id).first();
+        return J({ ok: true, hidden: !!(h && h.photo_hidden) });
       }
 
       if (method === 'GET' && path.startsWith('/v1/player/')) {
@@ -98,6 +100,28 @@ export default {
         return J({ id: p.id, name: p.name_hidden ? 'لاعب' : (p.name || 'لاعب'), look: r ? r.look : '', av: p.has_av && !p.photo_hidden ? p.avatar_at : 0, stats, points: r ? r.points : 0, rank, region: r ? r.region : '', me: p.id === me.id });
       }
 
+      if (path.startsWith('/v1/admin/')) {
+        if (!me.is_admin) return J({ error: 'forbidden' }, 403);
+        if (method === 'GET' && path === '/v1/admin/reports') {
+          const r = await env.DB.prepare("SELECT p.id, p.name, p.avatar, p.photo_hidden, p.name_hidden, (SELECT COUNT(*) FROM reports x WHERE x.target_id = p.id AND x.reason = 'photo') AS photo, (SELECT COUNT(*) FROM reports x WHERE x.target_id = p.id AND x.reason = 'name') AS nm, (SELECT COUNT(*) FROM reports x WHERE x.target_id = p.id AND x.reason = 'cheat') AS cheat, (SELECT COUNT(*) FROM reports x WHERE x.target_id = p.id AND x.reason = 'other') AS other FROM players p WHERE p.photo_hidden > 0 OR p.name_hidden > 0 OR p.id IN (SELECT target_id FROM reports) ORDER BY (SELECT MAX(created_at) FROM reports x WHERE x.target_id = p.id) DESC LIMIT 50").all();
+          return J({ players: r.results.map((x) => ({ id: x.id, name: x.name || 'لاعب', image: x.avatar || '', photoHidden: x.photo_hidden, nameHidden: x.name_hidden, reports: { photo: x.photo, name: x.nm, cheat: x.cheat, other: x.other } })) });
+        }
+        if (method === 'POST' && path === '/v1/admin/action') {
+          const b = await body(req), target = String(b.target || ''), act = String(b.action || '');
+          if (!/^[0-9a-f]{16}$/.test(target)) return J({ error: 'bad_request' }, 400);
+          const run = (sql, ...a) => env.DB.prepare(sql).bind(...a).run();
+          if (act === 'show_photo') { await run('UPDATE players SET photo_hidden = 0 WHERE id = ?', target); await run("DELETE FROM reports WHERE target_id = ? AND reason = 'photo'", target); }
+          else if (act === 'delete_photo') { await run("UPDATE players SET avatar = '', photo_hidden = 0 WHERE id = ?", target); await run("DELETE FROM reports WHERE target_id = ? AND reason = 'photo'", target); }
+          else if (act === 'show_name') { await run('UPDATE players SET name_hidden = 0 WHERE id = ?', target); await run("DELETE FROM reports WHERE target_id = ? AND reason = 'name'", target); }
+          else if (act === 'hide_name') await run('UPDATE players SET name_hidden = 1 WHERE id = ?', target);
+          else if (act === 'reset_points') await run('UPDATE season_ranks SET points = 0, day_gain = 0 WHERE season = ? AND player_id = ?', seasonNow(), target);
+          else if (act === 'clear') await run('DELETE FROM reports WHERE target_id = ?', target);
+          else return J({ error: 'bad_action' }, 400);
+          return J({ ok: true });
+        }
+        return J({ error: 'not_found' }, 404);
+      }
+
       if (method === 'POST' && path === '/v1/report') {
         const b = await body(req), target = String(b.target || ''), reason = String(b.reason || '');
         if (!['photo', 'name', 'cheat', 'other'].includes(reason) || !/^[0-9a-f]{16}$/.test(target) || target === me.id) return J({ error: 'bad_request' }, 400);
@@ -106,7 +130,7 @@ export default {
         // Three different players reporting the same thing hides it until the owner reviews it.
         if (reason === 'photo' || reason === 'name') {
           const c = (await env.DB.prepare('SELECT COUNT(*) AS c FROM reports WHERE target_id = ? AND reason = ?').bind(target, reason).first()).c;
-          if (c >= REPORTS_TO_HIDE) await env.DB.prepare('UPDATE players SET ' + (reason === 'photo' ? 'photo_hidden' : 'name_hidden') + ' = 1 WHERE id = ?').bind(target).run();
+          if (c >= REPORTS_TO_HIDE) await env.DB.prepare('UPDATE players SET ' + (reason === 'photo' ? 'photo_hidden = MAX(photo_hidden, 1)' : 'name_hidden = 1') + ' WHERE id = ?').bind(target).run();
         }
         return J({ ok: true });
       }

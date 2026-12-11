@@ -21,8 +21,8 @@ async function ensureCode(env, me) {
 }
 // Boss challenge: one event every 5 days, id "boss-<cycle>", same cycle maths as the game.
 const BOSS_PERIOD = 5 * 86400, BOSS_SECONDS = 90, BOSS_MAX_DPS = 200000;
-// One fight can move rank points by at most this much, and a day's gains are capped (the game's own cap is lower; this one only stops cheating).
-const BOSS_RP_GAIN = 45, BOSS_RP_LOSS = 20, BOSS_RP_DAY = 150;
+// One fight can move rank points by at most this much. There is no daily cap: the player may fight as often as they like.
+const BOSS_RP_GAIN = 45, BOSS_RP_LOSS = 20;
 const bossNow = () => { const c = Math.floor(Date.now() / 1000 / BOSS_PERIOD); return { id: 'boss-' + c, starts: c * BOSS_PERIOD, ends: (c + 1) * BOSS_PERIOD }; };
 // A long-lived cookie remembers the device's account, so if the browser empties the game's saved data the account still comes back by itself.
 const cookieFor = (token) => 'sg=' + token + '; Max-Age=31536000; Path=/; Secure; HttpOnly; SameSite=Lax';
@@ -181,7 +181,6 @@ export default {
           const day = Math.floor(Date.now() / 86400000), row = await env.DB.prepare('SELECT rp, day, day_gain FROM boss_rank WHERE player_id = ?').bind(me.id).first();
           const used = row && row.day === day ? row.day_gain : 0;
           let g = Math.max(-BOSS_RP_LOSS, Math.min(BOSS_RP_GAIN, gain));
-          if (g > 0) g = Math.max(0, Math.min(g, BOSS_RP_DAY - used));
           rp = Math.max(0, (row ? row.rp : 0) + g);
           await env.DB.prepare('INSERT INTO boss_rank (player_id, rp, region, day, day_gain, matches, updated_at) VALUES (?,?,?,?,?,1,?) ON CONFLICT(player_id) DO UPDATE SET rp = excluded.rp, region = excluded.region, day = excluded.day, day_gain = excluded.day_gain, matches = boss_rank.matches + 1, updated_at = excluded.updated_at').bind(me.id, rp, region, day, used + Math.max(0, g), t).run();
         }

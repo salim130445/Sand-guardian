@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS scores (
   damage INTEGER NOT NULL,
   seconds INTEGER NOT NULL,
   updated_at INTEGER NOT NULL,
+  region TEXT NOT NULL DEFAULT 'XX',
   PRIMARY KEY (event_id, player_id)
 );
 CREATE INDEX IF NOT EXISTS scores_rank ON scores(event_id, damage DESC);
@@ -96,3 +97,6 @@ CREATE INDEX IF NOT EXISTS link_tries_ip ON link_tries(ip, at);
 
 -- cloud copy of each player's progress (restored when the account code is entered on another device)
 CREATE TABLE IF NOT EXISTS saves (player_id TEXT PRIMARY KEY REFERENCES players(id), data TEXT NOT NULL, updated_at INTEGER NOT NULL);
+
+-- Boss challenge rank points (5 divisions per tier, 100 points each) and the country used for local rankings.
+CREATE TABLE IF NOT EXISTS boss_rank (player_id TEXT PRIMARY KEY REFERENCES players(id), rp INTEGER NOT NULL DEFAULT 0, region TEXT NOT NULL DEFAULT 'XX', day INTEGER NOT NULL DEFAULT 0, day_gain INTEGER NOT NULL DEFAULT 0, matches INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL);

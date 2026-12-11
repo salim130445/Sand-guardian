@@ -88,8 +88,8 @@
   window.sgRank = {
     isAdmin: function () { return admin; },
     boss: {
-      score: function (ev, damage, seconds) { return Promise.resolve().then(need).then(function () { return call('POST', '/v1/boss/score', { event: ev, damage: damage, seconds: seconds }, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('boss'); return r.json; }); },
-      rank: function (type) { return Promise.resolve().then(need).then(function () { return call('GET', '/v1/boss/rank?type=' + (type === 'tier' ? 'tier' : 'event'), null, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('boss'); return r.json; }); }
+      score: function (ev, damage, seconds, gain) { return Promise.resolve().then(need).then(function () { return call('POST', '/v1/boss/score', { event: ev, damage: damage, seconds: seconds, gain: gain }, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('boss'); return r.json; }); },
+      rank: function (type, scope) { return Promise.resolve().then(need).then(function () { return call('GET', '/v1/boss/rank?type=' + (type === 'tier' ? 'tier' : 'event') + (scope === 'region' ? '&scope=region' : ''), null, st.token); }).then(function (r) { if (r.status !== 200) throw new Error('boss'); return r.json; }); }
     },
     code: function () { return code; },
     codeDialog: function () { if (online && code) codeDialog(false); },

@@ -21,6 +21,8 @@ async function ensureCode(env, me) {
 }
 // Boss challenge: one event every 5 days, id "boss-<cycle>", same cycle maths as the game.
 const BOSS_PERIOD = 5 * 86400, BOSS_SECONDS = 90, BOSS_MAX_DPS = 200000;
+// One fight can move rank points by at most this much, and a day's gains are capped (the game's own cap is lower; this one only stops cheating).
+const BOSS_RP_GAIN = 45, BOSS_RP_LOSS = 20, BOSS_RP_DAY = 150;
 const bossNow = () => { const c = Math.floor(Date.now() / 1000 / BOSS_PERIOD); return { id: 'boss-' + c, starts: c * BOSS_PERIOD, ends: (c + 1) * BOSS_PERIOD }; };
 // A long-lived cookie remembers the device's account, so if the browser empties the game's saved data the account still comes back by itself.
 const cookieFor = (token) => 'sg=' + token + '; Max-Age=31536000; Path=/; Secure; HttpOnly; SameSite=Lax';
@@ -166,33 +168,45 @@ export default {
       }
 
       if (method === 'POST' && path === '/v1/boss/score') {
-        const b = await body(req), ev = bossNow(), damage = int(b.damage), seconds = int(b.seconds), t = now();
+        const b = await body(req), ev = bossNow(), damage = int(b.damage), seconds = int(b.seconds), t = now(), region = country(req);
         if (String(b.event || '') !== ev.id) return J({ error: 'event_closed', event: ev.id }, 409);
         if (damage === null || seconds === null || damage < 0 || seconds < 1 || seconds > BOSS_SECONDS + 5 || damage > seconds * BOSS_MAX_DPS) return J({ error: 'score_rejected' }, 422);
         await env.DB.prepare('INSERT OR IGNORE INTO events (id, name, starts_at, ends_at, max_dps, max_seconds) VALUES (?,?,?,?,?,?)').bind(ev.id, 'boss challenge', ev.starts, ev.ends, BOSS_MAX_DPS, BOSS_SECONDS + 5).run();
-        await env.DB.prepare('INSERT INTO scores (event_id, player_id, damage, seconds, updated_at) VALUES (?,?,?,?,?) ON CONFLICT(event_id, player_id) DO UPDATE SET damage = excluded.damage, seconds = excluded.seconds, updated_at = excluded.updated_at WHERE excluded.damage > scores.damage').bind(ev.id, me.id, damage, seconds, t).run();
+        await env.DB.prepare('INSERT INTO scores (event_id, player_id, damage, seconds, updated_at, region) VALUES (?,?,?,?,?,?) ON CONFLICT(event_id, player_id) DO UPDATE SET damage = excluded.damage, seconds = excluded.seconds, updated_at = excluded.updated_at, region = excluded.region WHERE excluded.damage > scores.damage').bind(ev.id, me.id, damage, seconds, t, region).run();
         const best = await env.DB.prepare('SELECT damage FROM scores WHERE event_id = ? AND player_id = ?').bind(ev.id, me.id).first();
-        return J({ event: ev.id, best: best.damage });
+        // Rank points: the game works out the change for one fight; the server keeps the running total and refuses impossible changes.
+        let rp = null;
+        const gain = int(b.gain);
+        if (gain !== null) {
+          const day = Math.floor(Date.now() / 86400000), row = await env.DB.prepare('SELECT rp, day, day_gain FROM boss_rank WHERE player_id = ?').bind(me.id).first();
+          const used = row && row.day === day ? row.day_gain : 0;
+          let g = Math.max(-BOSS_RP_LOSS, Math.min(BOSS_RP_GAIN, gain));
+          if (g > 0) g = Math.max(0, Math.min(g, BOSS_RP_DAY - used));
+          rp = Math.max(0, (row ? row.rp : 0) + g);
+          await env.DB.prepare('INSERT INTO boss_rank (player_id, rp, region, day, day_gain, matches, updated_at) VALUES (?,?,?,?,?,1,?) ON CONFLICT(player_id) DO UPDATE SET rp = excluded.rp, region = excluded.region, day = excluded.day, day_gain = excluded.day_gain, matches = boss_rank.matches + 1, updated_at = excluded.updated_at').bind(me.id, rp, region, day, used + Math.max(0, g), t).run();
+        }
+        return J({ event: ev.id, best: best.damage, rp });
       }
 
       if (method === 'GET' && path === '/v1/boss/rank') {
-        // type=event: best damage on the current boss. type=tier: damage summed over every boss the player has fought.
-        const ev = bossNow(), tier = url.searchParams.get('type') === 'tier';
+        // type=event: best damage on the current boss. type=tier: rank points. scope=region keeps only players from the caller's country.
+        const ev = bossNow(), tier = url.searchParams.get('type') === 'tier', reg = url.searchParams.get('scope') === 'region';
         const cols = 'p.id, p.name, p.avatar_at, p.photo_hidden, p.name_hidden, (length(p.avatar) > 0) AS has_av';
-        const top = tier
-          ? await env.DB.prepare("SELECT " + cols + ", SUM(s.damage) AS v FROM scores s JOIN players p ON p.id = s.player_id WHERE s.event_id LIKE 'boss-%' GROUP BY p.id HAVING v > 0 ORDER BY v DESC LIMIT 100").all()
-          : await env.DB.prepare('SELECT ' + cols + ', s.damage AS v FROM scores s JOIN players p ON p.id = s.player_id WHERE s.event_id = ? AND s.damage > 0 ORDER BY s.damage DESC, s.updated_at ASC LIMIT 100').bind(ev.id).all();
         const mine = tier
-          ? await env.DB.prepare("SELECT SUM(damage) AS v FROM scores WHERE player_id = ? AND event_id LIKE 'boss-%'").bind(me.id).first()
-          : await env.DB.prepare('SELECT damage AS v FROM scores WHERE event_id = ? AND player_id = ?').bind(ev.id, me.id).first();
+          ? await env.DB.prepare('SELECT rp AS v, region FROM boss_rank WHERE player_id = ?').bind(me.id).first()
+          : await env.DB.prepare('SELECT damage AS v, region FROM scores WHERE event_id = ? AND player_id = ?').bind(ev.id, me.id).first();
+        const region = (mine && mine.region) || country(req);
+        const top = tier
+          ? await env.DB.prepare('SELECT ' + cols + ', r.rp AS v FROM boss_rank r JOIN players p ON p.id = r.player_id WHERE r.rp > 0' + (reg ? ' AND r.region = ?' : '') + ' ORDER BY r.rp DESC, r.updated_at ASC LIMIT 100').bind(...(reg ? [region] : [])).all()
+          : await env.DB.prepare('SELECT ' + cols + ', s.damage AS v FROM scores s JOIN players p ON p.id = s.player_id WHERE s.event_id = ? AND s.damage > 0' + (reg ? ' AND s.region = ?' : '') + ' ORDER BY s.damage DESC, s.updated_at ASC LIMIT 100').bind(...(reg ? [ev.id, region] : [ev.id])).all();
         let meOut = null;
         if (mine && mine.v > 0) {
           const above = tier
-            ? await env.DB.prepare("SELECT COUNT(*) AS c FROM (SELECT SUM(damage) AS v FROM scores WHERE event_id LIKE 'boss-%' GROUP BY player_id HAVING v > ?)").bind(mine.v).first()
-            : await env.DB.prepare('SELECT COUNT(*) AS c FROM scores WHERE event_id = ? AND damage > ?').bind(ev.id, mine.v).first();
+            ? await env.DB.prepare('SELECT COUNT(*) AS c FROM boss_rank WHERE rp > ?' + (reg ? ' AND region = ?' : '')).bind(...(reg ? [mine.v, region] : [mine.v])).first()
+            : await env.DB.prepare('SELECT COUNT(*) AS c FROM scores WHERE event_id = ? AND damage > ?' + (reg ? ' AND region = ?' : '')).bind(...(reg ? [ev.id, mine.v, region] : [ev.id, mine.v])).first();
           meOut = { rank: above.c + 1, value: mine.v };
         }
-        return J({ event: ev.id, ends: ev.ends, type: tier ? 'tier' : 'event', top: top.results.map((x, i) => ({ rank: i + 1, id: x.id, name: x.name_hidden ? 'لاعب' : (x.name || 'لاعب'), value: x.v, look: '', av: x.has_av && !x.photo_hidden ? x.avatar_at : 0, me: x.id === me.id })), me: meOut });
+        return J({ event: ev.id, ends: ev.ends, type: tier ? 'tier' : 'event', scope: reg ? 'region' : 'world', region, top: top.results.map((x, i) => ({ rank: i + 1, id: x.id, name: x.name_hidden ? 'لاعب' : (x.name || 'لاعب'), value: x.v, look: '', av: x.has_av && !x.photo_hidden ? x.avatar_at : 0, me: x.id === me.id })), me: meOut });
       }
 
       if (path.startsWith('/v1/admin/')) {

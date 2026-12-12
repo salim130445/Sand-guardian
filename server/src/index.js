@@ -44,9 +44,23 @@ async function auth(req, env) {
 }
 async function body(req) { try { const b = await req.json(); return b && typeof b === 'object' ? b : {}; } catch { return {}; } }
 
+async function video(req, env) {
+  const r = await env.ASSETS.fetch(new Request(new URL(req.url).toString(), { method: 'GET' }));
+  if (!r.ok) return r;
+  const buf = await r.arrayBuffer(), size = buf.byteLength, h = { 'content-type': 'video/mp4', 'accept-ranges': 'bytes', 'cache-control': 'public, max-age=86400' };
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+  if (!m || (m[1] === '' && m[2] === '')) return new Response(req.method === 'HEAD' ? null : buf, { status: 200, headers: { ...h, 'content-length': String(size) } });
+  let a = m[1] === '' ? size - Number(m[2]) : Number(m[1]), b = m[1] === '' || m[2] === '' ? size - 1 : Math.min(size - 1, Number(m[2]));
+  if (a < 0) a = 0;
+  if (a > b || a >= size) return new Response(null, { status: 416, headers: { ...h, 'content-range': 'bytes */' + size } });
+  return new Response(req.method === 'HEAD' ? null : buf.slice(a, b + 1), { status: 206, headers: { ...h, 'content-range': 'bytes ' + a + '-' + b + '/' + size, 'content-length': String(b - a + 1) } });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), path = url.pathname, method = req.method;
+    // Static files do not answer partial (Range) requests, and Safari will not play a video without them, so videos come through here.
+    if (path.startsWith('/img/') && path.endsWith('.mp4') && env.ASSETS) return video(req, env);
     if (method === 'OPTIONS') return J({});
     try {
       if (method === 'GET' && path === '/health') { await env.DB.prepare('SELECT 1').first(); return J({ ok: true }); }

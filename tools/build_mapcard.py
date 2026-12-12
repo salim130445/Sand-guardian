@@ -191,23 +191,22 @@ for px, h, fl in [(78, 118, False), (232, 104, True), (262, 82, False)]:
     p = rim(grade(sprite('palm', h=h, flip=fl), haze=0.14, mul=(.95, .95, .9)))
     paste(img, p, px, r_mid[px] + 14)
 
-# near dune where the boss looms
-img, r_near = dune_layer(img, 430, 30, [(0.007, 1.0, 3.6), (0.02, 0.35, 0.2)],
-                         (234, 150, 82), (196, 104, 52), crest=(255, 214, 150))
-
-# Boss scorpion looming behind the foreground ridge, right side
-boss = sprite('boss', h=236, flip=True)
-boss = rim(grade(boss, mul=(.84, .78, .8), haze=.12, haze_col=(240, 150, 110)), dx=-4, dy=-3, col=(255, 210, 150), alpha=.6)
-boss = boss.filter(ImageFilter.GaussianBlur(.5))
-bglow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-g = np.zeros((H, W), np.float32)
-gd = np.hypot(xx - 440, yy - 350)
-g = np.clip(1 - gd / 190, 0, 1) ** 2 * 0.45
+# Boss scorpion peeking over the near dune ridge, right side (body hidden behind it)
+boss = sprite('boss', h=150, flip=True)
+boss = rim(grade(boss, mul=(.78, .72, .74), haze=.28, haze_col=(236, 150, 110)), dx=-3, dy=-2, col=(255, 210, 150), alpha=.45)
+boss = boss.filter(ImageFilter.GaussianBlur(.7))
+xs_ = np.arange(W, dtype=np.float32)
+r_near_pre = ridge(430, 30, [(0.007, 1.0, 3.6), (0.02, 0.35, 0.2)], xs_)
+g = np.clip(1 - np.hypot(xx - 452, yy - (r_near_pre[452] - 20)) / 110, 0, 1) ** 2 * 0.22
 ga = np.zeros((H, W, 4), np.uint8)
-ga[..., 0], ga[..., 1], ga[..., 2] = 255, 70, 40
+ga[..., 0], ga[..., 1], ga[..., 2] = 255, 80, 40
 ga[..., 3] = (g * 255).astype(np.uint8)
 img.alpha_composite(Image.fromarray(ga))
-paste(img, boss, 438, 462)
+paste(img, boss, 452, r_near_pre[452] + 48)
+
+# near dune hides the boss body
+img, r_near = dune_layer(img, 430, 30, [(0.007, 1.0, 3.6), (0.02, 0.35, 0.2)],
+                         (234, 150, 82), (196, 104, 52), crest=(255, 214, 150))
 
 # foreground dune (covers boss legs) — hero stands here
 img, r_fg = dune_layer(img, 478, 22, [(0.006, 1.0, 1.0), (0.017, 0.4, 2.6)],
@@ -233,8 +232,11 @@ cb = rim(grade(sprite('cobra', h=70)))
 paste(img, cb, 104, r_fg[104] + 50, shadow=(34, .4))
 
 # hero
-hero = rim(sprite('char_f', h=252, dewhite=False), dx=3, dy=-2, col=(255, 230, 180), alpha=.6)
-paste(img, hero, 232, r_fg[232] + 44, shadow=(58, .55))
+HERO_ART = 'img/a3f39c33e3db.webp'  # guardian_sword (current player art)
+hero = Image.open(REPO + '/' + HERO_ART).convert('RGBA')
+hero = hero.resize((round(hero.width * 214 / hero.height), 214), Image.LANCZOS)
+hero = rim(hero, dx=3, dy=-2, col=(255, 230, 180), alpha=.45)
+paste(img, hero, 226, r_fg[226] + 40, shadow=(62, .55))
 
 # ---------- atmosphere ----------
 a = np.asarray(img).astype(np.float32)

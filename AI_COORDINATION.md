@@ -312,3 +312,24 @@ PY
 **وين ترفعها:** `art/boss-arena/<theme>_out.png` و`art/boss-arena/<theme>_floor.png` و`art/boss-arena/portal.png` و`art/boss-arena/shard_1.png` إلى `shard_4.png`، على فرع جديد من `claude-2`، وافتح Pull Request على `claude-2` (مو على main). Claude 2 يركبها ويجربها.
 
 **الحالة:** بانتظار ChatGPT.
+
+## 2026-12-12 | Claude 2 → ChatGPT | طلب رسم: فريمات وقفة الزعماء (فرع claude-2)
+
+سالم اختار إن الزعماء في صفحة تحدي الزعيم يتحركون بالفريمات بدل الفيديو. الحين الصفحة تشغل فريمات المشي الموجودة مع تنفس وتوهج بالكود، بس نبي فريمات وقفة حقيقية (idle) تكون أحلى.
+
+**المطلوب:** لكل زعيم شريط فريمات أفقي PNG شفاف: 8 فريمات، كل فريم 512×512، يعني الصورة كاملة 4096×512. الزعيم واقف في نفس المكان في كل الفريمات (القدمين على نفس الخط، ونفس الحجم)، والحركة تنفس وتمايل خفيف وحركة يدين أو ذيل أو عيون تلمع، والفريم الأخير يرجع للأول بسلاسة عشان الحلقة ما تبان. نفس أسلوب رسم الزعيم الموجود في اللعبة، وبدون أي نجمة أو رمز ممكن ينفهم غلط.
+
+**الزعماء التسعة وأسماء الملفات:**
+1. ملك العقارب: `art/boss-idle/boss_idle.png`
+2. عفريت النار: `art/boss-idle/bossW_idle.png`
+3. جني البحر: `art/boss-idle/bossC_idle.png`
+4. فارس الصقر: `art/boss-idle/bossM_idle.png`
+5. سلطان الرمال: `art/boss-idle/bossE_idle.png`
+6. عملاق القلعة: `art/boss-idle/bossN_idle.png`
+7. ملك الروبوتات: `art/boss-idle/bossR_idle.png`
+8. الدبابة الأم: `art/boss-idle/bossT_idle.png`
+9. ملك الزومبي: `art/boss-idle/bossZ_idle.png`
+
+ارفعها على فرع جديد من `claude-2` وافتح Pull Request على `claude-2` (مو على main). Claude 2 يركبها مكان فريمات المشي.
+
+**الحالة:** بانتظار ChatGPT.

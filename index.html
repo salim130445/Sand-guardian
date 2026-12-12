@@ -4666,6 +4666,7 @@ function bevDrawHi(cx,cy){const v=S.bev,B=S.boss;if(!v)return;const t=S.time;
  if(v.bk>0){ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';ctx.lineJoin='round';const pu=.65+.35*Math.sin(t*6);for(let k=0;k<v.bk;k++)for(const P of v.ck[k]){for(const w of[[7,'rgba(255,120,40,'+(.25*pu).toFixed(3)+')'],[2.5,'rgba(255,225,150,'+(.9*pu).toFixed(3)+')']]){ctx.lineWidth=w[0];ctx.strokeStyle=w[1];ctx.beginPath();P.forEach((q,i)=>{const x=bx+q[0]*R*(1.4+k*.2),y=by+q[1]*R*(1.4+k*.2);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}}ctx.restore()}
  if(v.ph===3){const pu=.5+.5*Math.sin(t*5);ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,90,40,'+(.35+.25*pu).toFixed(3)+')';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(B.x-cx,B.y-cy,R*1.6+pu*6,R*1.0+pu*4,0,0,TAU);ctx.stroke();ctx.restore()}
  if(v.gd>0){ctx.save();ctx.strokeStyle='rgba(120,220,255,.35)';ctx.lineWidth=2;for(const e of S.en)if(e.bvG&&!e.dead){ctx.beginPath();ctx.moveTo(e.x-cx,e.y-cy-e.r*.6);ctx.lineTo(bx,by);ctx.stroke()}const pu=.5+.5*Math.sin(t*4);ctx.fillStyle='rgba(120,220,255,'+(.08+.05*pu).toFixed(3)+')';ctx.strokeStyle='rgba(150,235,255,'+(.55+.25*pu).toFixed(3)+')';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(bx,by+R*.4,R*1.7,R*1.9,0,0,TAU);ctx.fill();ctx.stroke();ctx.restore()}
+ for(const e of S.en)if(e.bvA&&!e.dead){ctx.fillStyle='rgba(255,110,60,.85)';ctx.beginPath();ctx.moveTo(e.x-cx,e.y-cy-e.r*2.1);ctx.lineTo(e.x-cx-5,e.y-cy-e.r*2.1-8);ctx.lineTo(e.x-cx+5,e.y-cy-e.r*2.1-8);ctx.fill()}
  for(const e of S.en)if(e.bvE&&!e.dead){ctx.strokeStyle='rgba(255,210,80,'+(.6+.3*Math.sin(t*6)).toFixed(3)+')';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(e.x-cx,e.y-cy+e.r*.3,e.r*1.3,e.r*.7,0,0,TAU);ctx.stroke()}}
 function bevOver(){const v=S.bev;if(!v)return;const ph=v.ph||1,t=S.time;
  if(ph>1){const a=ph===2?.06:.09+.04*Math.sin(t*3);ctx.fillStyle=ph===2?'rgba(255,140,40,'+a.toFixed(3)+')':'rgba(220,40,30,'+a.toFixed(3)+')';ctx.fillRect(0,0,W,H)}
@@ -4721,11 +4722,36 @@ function bevZones(dt){const v=S.bev,p=S.p;for(const z of v.z){z.t+=dt;if(!z.hit&
   if(Math.hypot(p.x-z.x,(p.y+10-z.y)/.7)<z.R)damageP(Math.max(8,p.max*(z.k==='f'||z.k==='r'?.15:.13)),'enemy')}}
  v.z=v.z.filter(z=>z.t<z.warn+.1)}
 function bevZonesDraw(cx,cy){for(const z of S.bev.z){if(z.hit)continue;const u=Math.min(1,z.t/z.warn),c=z.k==='f'?'255,70,40':z.k==='r'?'255,185,60':z.k==='w'?'80,220,235':'90,200,255';ctx.save();ctx.translate(z.x-cx,z.y-cy);ctx.scale(1,.7);ctx.fillStyle='rgba('+c+','+(.1+.26*u).toFixed(3)+')';ctx.beginPath();ctx.arc(0,0,z.R,0,TAU);ctx.fill();ctx.strokeStyle='rgba('+c+',.95)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,z.R,0,TAU);ctx.stroke();ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,z.R*u,0,TAU);ctx.stroke();ctx.restore()}}
+/* Claude 2: boss followers arrive through portals shown a second early, in formations (two sides, a pincer, a line, a ring with an escape gap); some have jobs: guards that shield the boss (boss takes less damage while they live), archers that keep away and shoot, bombers; and one elite per phase that bursts into coins. */
+function bevPortal(x,y,n,m,role){const d=Math.hypot(x,y),mx=BEVR-45;if(d>mx){x*=mx/d;y*=mx/d}S.bev.pt.push({x,y,t:0,w:1.1,n,m,role})}
+function bevWave(ph){const v=S.bev,p=S.p,B=S.boss;let al=0;for(const e of S.en)if(!e.dead&&e!==B&&!e.bvc)al++;if(al>=(ph===2?10:16))return;
+ const m=MIXF(ph*2).filter(t=>ET[t]&&!ET[t].boss&&!ET[t].n);if(!m.length)return;
+ const f=['edge','pincer','line','ring'][(rnd()*(ph===2?3:4))|0],py=p.y+10,a0=Math.atan2(py-(B?B.y:0),p.x-(B?B.x:0));
+ if(f==='edge'){const a=rnd()*TAU;for(let i=0;i<2;i++){const b=a+i*Math.PI;let x=Math.cos(b)*(BEVR-50),y=Math.sin(b)*(BEVR-50);if(Math.hypot(x-p.x,y-py)<170){x=-x;y=-y}bevPortal(x,y,3,m)}}
+ else if(f==='pincer'){for(const s of[1,-1])bevPortal(p.x+Math.cos(a0+s*Math.PI/2)*260,py+Math.sin(a0+s*Math.PI/2)*260,3,m)}
+ else if(f==='line'){const a=a0+Math.PI,ux=-Math.sin(a),uy=Math.cos(a);for(let i=-1.5;i<=1.5;i++)bevPortal(p.x+Math.cos(a)*270+ux*i*110,py+Math.sin(a)*270+uy*i*110,2,m)}
+ else{const g=rnd()*TAU;for(let i=0;i<6;i++){const a=g+.6+i*(TAU-1.2)/5;bevPortal(p.x+Math.cos(a)*250,py+Math.sin(a)*250,1,m)}}
+ if(B&&!v.gd&&rnd()<.55)for(const s of[1,-1])bevPortal(B.x+s*(B.r+60),B.y,1,m,'g');
+ hint('bevPt','بوابات تفتح! أتباع الزعيم جايين',12)}
+function bevMobs(dt){const v=S.bev,p=S.p,B=S.boss,ph=v.ph;
+ for(const o of v.pt){o.t+=dt;if(o.done||o.t<o.w)continue;o.done=1;const bm=o.m.filter(t=>ET[t].ab==='boom');
+  for(let i=0;i<o.n;i++){const ty=!o.role&&i===0&&bm.length&&rnd()<.5?bm[(rnd()*bm.length)|0]:o.m[(rnd()*o.m.length)|0];let e=null;try{e=spawnAt(ty,o.x+(rnd()-.5)*40,o.y+(rnd()-.5)*30)}catch(_){}if(!e)continue;e.bvM=1;
+   if(o.role==='g'&&B){e.bvG=1;e.go=Math.atan2(o.y-B.y,o.x-B.x);e.hp=e.mhp=e.hp*3}
+   else if(o.role==='e'){e.bvE=1;e.r=(e.r||14)*1.45;e.hp=e.mhp=e.hp*6;e.dmg=(e.dmg||8)*1.3;v.el=e;hint('bevEl','وحش نخبة! اقتله وياخذك فلوس',12)}
+   else if(i===o.n-1&&ET[ty].ab!=='boom'&&rnd()<.45){e.bvA=1;e.spd*=.6}}
+  if(KFI.fslam)kfx(o.x,o.y,'fslam',{fr:8,life:.4,s0:60,s1:70,add:0,r:0})}
+ v.pt=v.pt.filter(o=>o.t<o.w+.35);
+ if(ph>1&&v.elP!==ph){v.elP=ph;const m=MIXF(ph*2).filter(t=>ET[t]&&!ET[t].boss&&!ET[t].n&&ET[t].ab!=='boom');if(m.length){const a=rnd()*TAU;let x=Math.cos(a)*(BEVR-60),y=Math.sin(a)*(BEVR-60);if(Math.hypot(x-p.x,y-p.y)<200){x=-x;y=-y}v.pt.push({x,y,t:0,w:1.3,n:1,m:[m[0]],role:'e'})}}
+ if(v.el&&(v.el.dead||!S.en.includes(v.el))){const e=v.el;v.el=null;for(let i=0;i<10;i++){if(S.gems.length>=80)break;const a=rnd()*TAU,r=20+rnd()*45,g={x:e.x+Math.cos(a)*r,y:e.y+Math.sin(a)*r,v:3,big:true};bevKeep(g,20);S.gems.push(g)}bevBan('قتلت وحش النخبة!','فلوس زيادة',1.4)}
+ let gd=0;for(const e of S.en){if(e.dead||e===B)continue;
+  if(e.bvG&&B){gd++;e.ga=(e.ga||0)+dt*.8;const a=e.go+e.ga,tx=B.x+Math.cos(a)*(B.r+55),ty=B.y+Math.sin(a)*(B.r+55)*.75,f=Math.min(1,dt*3);e.x+=(tx-e.x)*f;e.y+=(ty-e.y)*f;e.kx=e.ky=0}
+  if(e.bvA){const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;if(d<230){e.x-=dx/d*e.spd*1.8*dt;e.y-=dy/d*e.spd*1.8*dt}e.fc2=(e.fc2===undefined?1+rnd()*1.5:e.fc2)-dt;if(e.fc2<=0&&d<560){e.fc2=2.8+rnd();S.eb.push({x:e.x,y:e.y-e.r*.5,vx:dx/d*170,vy:dy/d*170,life:4,d:Math.max(8,p.max*.16),k:'f',x0:0})}}}
+ if(gd>0&&!v.gd)hint('bevGd','الزعيم محمي بالحراس! اقتلهم عشان ضربك يرجع كامل',12);v.gd=gd}
 function bevTick(dt){const v=S.bev;if(v.done)return;try{bevFxT(dt)}catch(_){}if(v.in>0){v.in-=dt;if(S.boss){S.boss.hp=S.boss.max;bevKeep(S.boss,S.boss.r||40)}bevKeep(S.p,16);v.hu=(v.hu||0)-dt;if(v.hu<=0){v.hu=.25;bevHud()}if(v.in<=0){bevBan('قاتل!','',1.1,1);try{sfx.roar()}catch(_){}}return}v.t-=dt;const el=BEVT-v.t,ph=el<BEVT/3?1:el<BEVT*2/3?2:3;
  if(ph!==v.ph){v.ph=ph;S.flash=Math.max(S.flash||0,.08);try{sfx.roar()}catch(_){}const t=ph===2?'الطور الثاني! الزعيم بدأ يستدعي أتباعه':'الطور الأخير! الزعيم هايج';bevBan(ph===2?'الطور الثاني':'الطور الأخير',ph===2?'الزعيم بدأ يستدعي أتباعه':'الزعيم هايج',1.8,1);v.ch=1.4;say(t,true)}
  {const bk=BEVCH.filter(c=>(S.dmgT||0)>=c).length;if(bk>(v.bk||0)){v.bk=bk;try{bevBreak(bk)}catch(_){}}}if(v.t<=10&&!v.fz){v.fz=1;v.ch=1.5;const t2='الهيجان الأخير!';bevBan(t2,'ضربك أقوى بـ 25٪ لآخر 10 ثواني',1.8,1);say(t2+' ضربك أقوى لآخر 10 ثواني',true)}
  if(S.boss){if(S.boss.hp<5e8)S.boss.hp=S.boss.max;bevKeep(S.boss,S.boss.r||40)}bevKeep(S.p,16);
- v.sm-=dt;if(v.sm<=0){v.sm=ph===2?11:8;if(ph>1)try{const m=MIXF(ph*2),a0=rnd()*TAU;for(let i=0;i<ph-1;i++){let a=a0+i*TAU/(1+ph),x=Math.cos(a)*(BEVR-40),y=Math.sin(a)*(BEVR-40);if(Math.hypot(x-S.p.x,y-S.p.y)<160){x=-x;y=-y}for(let j=0;j<3;j++)spawnAt(m[(rnd()*m.length)|0],x+(rnd()-.5)*50,y+(rnd()-.5)*50)}}catch(_){}}
+ v.sm-=dt;if(v.sm<=0){v.sm=ph===2?10:7;if(ph>1)try{bevWave(ph)}catch(_){}}try{bevMobs(dt)}catch(_){}
  for(const e of S.en)if(e!==S.boss)bevKeep(e,(e.r||10)*.6);
 /* money for upgrades: the boss sheds coins as it takes damage, and a few slow small monsters wander the arena */
  if(S.boss){const dm=S.dmgT||0,T=40*(1+S.lvl*.3);let n=0;v.dn=v.dn||0;while(dm-v.dn>=T&&n<6){v.dn+=T;n++;if(S.gems.length<60){const a=Math.atan2(S.p.y-S.boss.y,S.p.x-S.boss.x)+(rnd()-.5)*2.4,r=50+rnd()*50,g={x:S.boss.x+Math.cos(a)*r,y:S.boss.y+Math.sin(a)*r,v:3,big:true};bevKeep(g,20);S.gems.push(g)}}}

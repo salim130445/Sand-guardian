@@ -3,13 +3,13 @@
   "name": "English",
   "dir": "ltr",
   "tts": "en-US",
-  "n": 1037
+  "n": 1103
  },
  "es": {
   "name": "Español",
   "dir": "ltr",
   "tts": "es-MX",
-  "n": 1930
+  "n": 1997
  },
  "pt": {
   "name": "Português",
@@ -51,19 +51,19 @@
   "name": "हिन्दी",
   "dir": "ltr",
   "tts": "hi-IN",
-  "n": 1930
+  "n": 1997
  },
  "ur": {
   "name": "اردو",
   "dir": "rtl",
   "tts": "ur-PK",
-  "n": 1930
+  "n": 1997
  },
  "zh": {
   "name": "简体中文",
   "dir": "ltr",
   "tts": "zh-CN",
-  "n": 1930
+  "n": 1997
  },
  "ja": {
   "name": "日本語",

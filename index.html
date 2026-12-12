@@ -2738,7 +2738,7 @@ function monSpec(dt){const p=S.p;for(const e of S.en){if(!e.sx||e.dead||e.fadeT!
 function hzDraw(cx,cy){if(!S.hz)return;for(const h of S.hz){const a=Math.min(1,h.t/.3,(h.life-h.t)/.5),x=h.x-cx,y=h.y-cy;ctx.save();ctx.translate(x,y);ctx.scale(1,.6);const g=ctx.createRadialGradient(0,0,2,0,0,h.r);g.addColorStop(0,'rgba('+h.c+','+(.6*a)+')');g.addColorStop(.75,'rgba('+h.c+','+(.42*a)+')');g.addColorStop(1,'rgba('+h.c+',0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,h.r,0,TAU);ctx.fill();
     ctx.fillStyle='rgba(255,255,255,'+(.35*a)+')';for(let i=0;i<4;i++){const ph=(S.time*.7+i*.27+h.x*.01)%1,bx=Math.cos(i*2.4+h.x)*h.r*.55,by=Math.sin(i*1.7+h.y)*h.r*.5-ph*10;ctx.beginPath();ctx.arc(bx,by,2.2*(1-ph),0,TAU);ctx.fill()}ctx.restore()}}
 function monNew(e){const T=ET[e.type];const k=e.sk0&&!e.sk?e.sk0:monSkin(e);if(!k||!MONN.CFG[k])return false;
-  const G=MONN.CFG[k],fr=MONN.bake(k),B=G.b,zs=T.top?(T.spd>80?40:43)/62:0,sc=G.img?(T.top?1:e.r/13)*G.sc:T.top?zs:e.r/13*G.sc,dirR=Math.cos(e.ang||0)>0;let im,iw=null;
+  const G=MONN.CFG[k],fr=MONN.bake(k),B=G.b,zs=T.top?(T.spd>80?40:43)/62:0,sc=G.img?(T.top?1:e.r/13)*G.sc:T.top?zs:e.r/13*G.sc,dirR=eFaceR(e,Math.cos(e.ang||0),.4);let im,iw=null;
   if(e.dieT!==undefined)im=fr.d[Math.min(MONN.ND-1,Math.floor(e.dieT/.34*MONN.ND))];
   else{const near=!S.demo&&k!=='cobra'&&Math.hypot(S.p.x-e.x,S.p.y-e.y)<e.r+34;if(near){const i=Math.floor(((S.time*1.5+(e.ph||0)*.13)%1+1)%1*MONN.NA)%MONN.NA;im=fr.a[i];iw=fr.aw[i]}else{const sp=k==='zombf'?1.7:1,i=Math.floor((((e.ph||0)*sp/G.per)%1+1)%1*MONN.NW)%MONN.NW;im=fr.w[i];iw=fr.ww[i]}}
   if((e.elite||T.gl)&&e.dieT===undefined){ctx.save();ctx.globalAlpha*=.5+.2*Math.sin(S.time*5);const g=ctx.createRadialGradient(0,0,2,0,0,e.r*1.7);g.addColorStop(0,e.elite?'#ff4a2a':T.gl);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,e.r*1.7,0,TAU);ctx.fill();ctx.restore()}
@@ -2756,7 +2756,9 @@ function hdTick(dt){if(window.ZOOT){zooTick(dt);return}const w=S.wave,p=S.p,C=60
   S.hdEl-=dt;if(S.hdEl<=0&&!S.hdE){S.hdEl=55;const a=rnd()*TAU,e=spawnAt(base,p.x+Math.cos(a)*R,p.y+Math.sin(a)*R);e.hp=e.mhp=e.mhp*14;e.r*=1.6;e.dmg*=1.6;e.spd*=.85;e.elite=1;S.hdE=e;toast('وحش النخبة! اقتله وخذ الصندوق')}
   if(S.hdE&&(S.hdE.dead||S.hdE.hp<=0||S.en.indexOf(S.hdE)<0)){S.boxes.push({x:S.hdE.x,y:S.hdE.y,t:0});S.hdE=null}}
 /*MONN-END*/
-function enemySpr(e){const T=ET[e.type];let sn=T.sp||e.type;if(T.rob)sn=sn.replace('Drive1',Math.floor((e.ph||0)*9)%2?'Drive2':'Drive1');const q0=sprQ('world',sn)||sprQ('wep',sn);if(!q0)return false;const fl=e.fl>0,ph=e.ph||0,dirR=Math.cos(e.ang||0)>0,fr=(RIGHT[q0.s]&&RIGHT[q0.s][sn])||T.fr,flip=fr?!dirR:dirR;
+/* Which way a monster's picture faces. It only turns when the reason to turn is clear (enough sideways) and not again within a short moment, so a monster pressed against the player from above or below does not flip left-right every frame. */
+function eFaceR(e,c,th){if(e.fcR===undefined||(c>th&&!e.fcR||c<-th&&e.fcR)&&S.time-(e.fcT||-9)>.35){e.fcR=c>0;e.fcT=S.time}return e.fcR}
+function enemySpr(e){const T=ET[e.type];let sn=T.sp||e.type;if(T.rob)sn=sn.replace('Drive1',Math.floor((e.ph||0)*9)%2?'Drive2':'Drive1');const q0=sprQ('world',sn)||sprQ('wep',sn);if(!q0)return false;const fl=e.fl>0,ph=e.ph||0,dirR=eFaceR(e,Math.cos(e.ang||0),.4),fr=(RIGHT[q0.s]&&RIGHT[q0.s][sn])||T.fr,flip=fr?!dirR:dirR;
   if(T.top||T.gho)return enemyN(e,T,q0,fl,ph,dirR);
   const big=sn==='boss',sz=e.r*(big?3.4:(sn==='dust'?3.1:sn==='crab'?2.8:sn.startsWith('falcon')?3.6:3.3)*(T.boss||T.n?1:.82)),bob=Math.abs(Math.sin(ph*14))*e.r*.1;
   if(T.gl){ctx.save();ctx.globalAlpha=.45+.25*Math.sin(S.time*(T.ab==='boom'?12:4));const g=ctx.createRadialGradient(0,0,2,0,0,e.r*1.5);g.addColorStop(0,T.gl);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,e.r*1.5,0,TAU);ctx.fill();ctx.restore()}
@@ -3022,9 +3024,11 @@ const NBX={"castle_ground": "img/2876fc218f72.webp", "castle_hit": "img/8a10301a
 const NBK={boss:'scorpion',bossW:'fire',bossC:'sea',bossM:'falcon',bossE:'sand',bossN:'castle'},NB=NBK,NBIM={};
 function nbImg(n){let im=NBIM[n];if(!im){const src=(NBD[n]||NBX[n]);if(!src)return null;im=NBIM[n]=new Image();im.src=src}return im}
 function nbOk(im){return im&&im.complete&&im.naturalWidth>0}
+/* how tall each set's ground picture is compared with its width: hazards hurt inside the drawn shape, not a taller circle */
+const NBRY={scorpion:.6,fire:.8,sea:.4,sand:.58};
 function nbDraw(e){const k=NBK[e.type],dead=e.bdT!==undefined,an=dead?'death':(e.nbAn&&e.nbAn.t<1.25?e.nbAn.k:'walk'),im=nbImg(k+'_'+an);if(!nbOk(im))return false;
   const f=dead?Math.min(14,Math.floor(e.bdT/1.25*15)):an==='walk'?Math.floor(S.time*11+(e.gp===undefined?(e.gp=(rnd()*7)|0):e.gp|0))%15:Math.min(14,Math.floor(e.nbAn.t*12)),
-    cw=im.naturalWidth/5,ch=im.naturalHeight/3,D=e.r*4.4,w=D*cw/ch,flip=S.p.x<e.x;
+    cw=im.naturalWidth/5,ch=im.naturalHeight/3,D=e.r*4.4,w=D*cw/ch,flip=!eFaceR(e,(S.p.x-e.x)/Math.max(8,e.r),.45);
   ctx.save();if(e.nbAl!==undefined)ctx.globalAlpha*=Math.max(0,Math.min(1,e.nbAl));if(flip)ctx.scale(-1,1);
   ctx.drawImage(im,(f%5)*cw,Math.floor(f/5)*ch,cw,ch,-w/2,e.r*.7-D*.94,w,D);ctx.restore();return true}
 const nbR=(a,b)=>a+rnd()*(b-a);
@@ -3106,13 +3110,13 @@ function nbTick(dt){nbDead=false;S.nbSlow=1;S.nbPx=0;S.nbPy=0;if(!S.nbh)S.nbh=[]
     if(h.k==='delay'){if(h.t>=h.dur){h.dead=1;if(live)h.then()}}
     else if(h.k==='warn'){if(h.t>=h.dur){h.dead=1;h.then()}}
     else if(h.k==='hit'){if(h.t>=h.dur)h.dead=1}
-    else if(h.k==='fall'){if(h.t>=h.dur){h.dead=1;sfx.boom();if(Math.hypot(pf.x-h.x,pf.y-h.y)<h.R&&nbDmg(h.dmg))nbDead=true;h.then&&h.then()}}
+    else if(h.k==='fall'){if(h.t>=h.dur){h.dead=1;sfx.boom();if(Math.hypot(pf.x-h.x,(pf.y-h.y)/.55)<h.R&&nbDmg(h.dmg))nbDead=true;h.then&&h.then()}}
     else if(h.k==='proj'){const u=Math.min(1,h.t/h.T);h.x=h.x0+(h.tx-h.x0)*u;h.y=h.y0+(h.ty-h.y0)*u-Math.sin(u*Math.PI)*h.arc;h.a=Math.atan2(h.ty-h.y0,h.tx-h.x0);
       if(!h.air&&h.dmg&&Math.hypot(pf.x-h.x,pf.y-10-h.y)<h.hitR+(h.grow?20:0)){h.dead=1;nbHit(h.x,h.y,60);sfx.hit();if(nbDmg(h.dmg))nbDead=true;continue}
       if(u>=1){h.dead=1;if(!h.free){h.done&&h.done();sfx.boom()}}}
     else if(h.k==='gnd'){if(h.t>=h.life){h.dead=1;continue}
-      if(h.strike&&!h.strk){h.strk=1;if(Math.hypot(pf.x-h.x,pf.y-h.y)<h.strike.R&&nbDmg(h.strike.d))nbDead=true}
-      const dd=Math.hypot(pf.x-h.x,pf.y-h.y);
+      if(h.strike&&!h.strk){h.strk=1;if(Math.hypot(pf.x-h.x,(pf.y-h.y)/.55)<h.strike.R&&nbDmg(h.strike.d))nbDead=true}
+      const ry=h.part==='ground'&&NBRY[NBK[(h.boss||B||{}).type]]||1,dd=Math.hypot(pf.x-h.x,(pf.y-h.y)/ry);
       if(h.kind==='poison'||h.kind==='fire'){if(dd<h.R){h.tick-=dt;if(h.tick<=0){h.tick=.5;if(nbDmg((h.kind==='fire'?.13:.11)*((B&&B.dmg)||26)))nbDead=true;hint('nbg'+h.kind,h.kind==='fire'?'أنت واقف على نار! اطلع منها':'أنت واقف على سم! اطلع منه',4)}}}
       else if(h.kind==='ring'){if(Math.abs(dd-h.R)<26){h.tick-=dt;if(h.tick<=0){h.tick=.5;if(nbDmg(h.dot))nbDead=true}}}
       else if(h.kind==='slow'&&dd<h.R){S.nbSlow=Math.min(S.nbSlow,h.sl||.6);if(h.pull&&dd>6){S.nbPx+=(h.x-pf.x)/dd*h.pull;S.nbPy+=(h.y-pf.y)/dd*h.pull}if(h.dot){h.tick-=dt;if(h.tick<=0){h.tick=.6;if(nbDmg(h.dot))nbDead=true}}hint('nbslow','الأرض تسحبك! اطلع منها',5)}}
@@ -4086,7 +4090,7 @@ function update(dt){
   for(const t of S.tw){t.x+=t.vx*dt;t.a+=t.vx*dt/t.r;t.b+=dt*6;if(Math.abs(t.x-p.x)>W)t.gone=true}
   S.tw=S.tw.filter(t=>!t.gone);
   for(const f of S.fx){f.t+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.9;f.vy=f.vy*.9+(f.sq?220*dt:0)}if(S.kf){for(const f of S.kf){f.t+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=f.vr*dt}S.kf=S.kf.filter(f=>f.t<f.life)}
-  S.fx=S.fx.filter(f=>f.t<f.life);if(S.dz){for(const z of S.dz)z.t+=dt;S.dz=S.dz.filter(z=>z.t<.34)}if(S.gd){for(const g of S.gd)g.t+=dt;S.gd=S.gd.filter(g=>g.t<g.life)}if(S.wrn){for(const w of S.wrn){w.t+=dt;if(!w.hit&&w.t>=w.warn){w.hit=1;if(KFI.fshell)kfx(w.x,w.y-10,'fshell',{fr:8,life:.4,s0:90,s1:100,add:0,r:0});S.shake=Math.max(S.shake,4);if(Math.hypot(S.p.x-w.x,S.p.y-w.y)<w.R&&!S.demo){S.wrn=S.wrn.filter(q=>!q.hit);if(damageP(w.d,'enemy'))return}}}if(S.wrn)S.wrn=S.wrn.filter(w=>w.t<w.warn+.05)}
+  S.fx=S.fx.filter(f=>f.t<f.life);{const cap=LITE?220:480;if(S.fx.length>cap)S.fx.splice(0,S.fx.length-cap)}if(S.dz){for(const z of S.dz)z.t+=dt;S.dz=S.dz.filter(z=>z.t<.34)}if(S.gd){for(const g of S.gd)g.t+=dt;S.gd=S.gd.filter(g=>g.t<g.life)}if(S.wrn){for(const w of S.wrn){w.t+=dt;if(!w.hit&&w.t>=w.warn){w.hit=1;if(KFI.fshell)kfx(w.x,w.y-10,'fshell',{fr:8,life:.4,s0:90,s1:100,add:0,r:0});S.shake=Math.max(S.shake,4);if(Math.hypot(S.p.x-w.x,(S.p.y-w.y)/.62)<w.R&&!S.demo){S.wrn=S.wrn.filter(q=>!q.hit);if(damageP(w.d,'enemy'))return}}}if(S.wrn)S.wrn=S.wrn.filter(w=>w.t<w.warn+.05)}
   if(S.bdz){for(const z of S.bdz){z.t+=dt;z.e.bdT=z.t}S.bdz=S.bdz.filter(z=>z.t<(NB[z.e.type]?1.3:1.2))}
   for(const q of S.prints)q.t+=dt;S.prints=S.prints.filter(q=>q.t<6);
   for(const L of [S.nums,S.arcs,S.booms,S.bolts])for(const a of L)a.t+=dt;
@@ -5562,7 +5566,7 @@ $('devG').addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(w
   const b=e.target.closest('.dvb');if(!b||b.disabled)return;const o=DEV.find(x=>x.id===b.dataset.d);if(o.id!=='reset')resetAsk=0;const msg=o.f();saveP();if(S&&S.demo)menuUI();coinsUI();devUI();$('dvMsg').textContent=msg;sfx.coin();say(msg)});
 addEventListener('resize',()=>{if(P.dev.menu)devShow()});
 devShow();
-function demo(){C.wls='';$('svvig').hidden=true;if(survPrev||MAP===SVMAP){MAP=MAPS[survPrev&&MAPS[survPrev]?survPrev:(P.map&&MAPS[P.map]&&P.unl[P.map]?P.map:'desert')];survPrev=null;cache=new Map();sandPat=null}bgDirty=true;S=fresh();S.demo=true;syncMenuMusic();S.wave=4;S.w={khanjar:2,sword:2,falcon:2};S.p.x=60;S.p.y=40;
+function demo(){C.wls='';$('svvig').hidden=true;{const h=document.getElementById('bevHud');if(h)h.remove()}if(MAP&&MAP.bv){MAP=MAPS[P.map&&MAPS[P.map]&&P.unl[P.map]?P.map:'desert'];cache=new Map();sandPat=null}if(survPrev||MAP===SVMAP){MAP=MAPS[survPrev&&MAPS[survPrev]?survPrev:(P.map&&MAPS[P.map]&&P.unl[P.map]?P.map:'desert')];survPrev=null;cache=new Map();sandPat=null}bgDirty=true;S=fresh();S.demo=true;syncMenuMusic();S.wave=4;S.w={khanjar:2,sword:2,falcon:2};S.p.x=60;S.p.y=40;
   for(let i=0;i<16;i++){const a=i*TAU/16,R=150+rnd()*170;spawnAt(MIXF(4)[i%MIXF(4).length],S.p.x+Math.cos(a)*R,S.p.y+Math.sin(a)*R)}
   for(let i=0;i<10;i++)S.gems.push({x:S.p.x+(rnd()-.5)*360,y:S.p.y+(rnd()-.5)*300,v:1});
   S.items.push({x:S.p.x+120,y:S.p.y+90});
@@ -6159,7 +6163,7 @@ function gPat(n){if(GPC[n])return GPC[n];const P=GPAL[n],c=document.createElemen
   for(let i=0;i<(sand?170:330);i++){const x=r()*512,y=r()*512,dk=r()<.55,h=sand?1.5+r()*2:3+r()*4.5;g.globalAlpha=sand?.28:.34+r()*.2;g.strokeStyle=dk?P[3]:P[1];g.lineWidth=sand?1.6:1.3;wrap((ox,oy)=>{if(x+ox<-8||x+ox>520||y+oy<-8||y+oy>520)return;g.beginPath();if(sand){g.arc(x+ox,y+oy,.7,0,7)}else{g.moveTo(x+ox,y+oy);g.lineTo(x+ox+(r()-.5)*3,y+oy-h);g.moveTo(x+ox+2.5,y+oy);g.lineTo(x+ox+3.5,y+oy-h*.7)}g.stroke()})}
   if(sand)for(let i=0;i<26;i++){const x=r()*512,y=r()*512,w=30+r()*60;g.globalAlpha=.16;g.strokeStyle=P[2];g.lineWidth=2;wrap((ox,oy)=>{g.beginPath();g.moveTo(x+ox,y+oy);g.quadraticCurveTo(x+ox+w/2,y+oy-5,x+ox+w,y+oy);g.stroke()})}
   g.globalAlpha=1;return GPC[n]=ctx.createPattern(c,'repeat')}
-function groundT(cx,cy){const T=MAP.tg,ts=T.ts;ctx.fillStyle=MAP.sand;ctx.fillRect(0,0,W,H);if(!nReady())return;const PG=T.base.length===1&&GPAL[T.base[0][0]]?gPat(T.base[0][0]):null;
+function groundT(cx,cy){const T=MAP.tg,ts=T.ts;ctx.fillStyle=MAP.sand;ctx.fillRect(0,0,W,H);if(!nReady())return;const PG=T.base&&T.base.length===1&&GPAL[T.base[0][0]]?gPat(T.base[0][0]):null;
   if(PG){ctx.save();const ox=-(((cx%512)+512)%512),oy=-(((cy%512)+512)%512);ctx.translate(ox,oy);ctx.fillStyle=PG;ctx.fillRect(0,0,W+512,H+512);ctx.restore()}
   const s0=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=!T.px;const ar=MAP.shape==='arena'?MAP.half:0;
   if(ar){ctx.save();ctx.beginPath();ctx.rect(-ar-cx,-ar-cy,ar*2,ar*2);ctx.clip()}
@@ -6464,11 +6468,13 @@ function dust(e,fl){const t=e.ph*6;ctx.lineCap='round';
   for(let i=0;i<6;i++){const a=t*1.4+i*1.05;ellS(Math.cos(a)*e.r*1.15,Math.sin(a)*e.r*.6-6,2.2,2.2,0,'#a8703a','#4a2a10',.6)}
   ell(0,-9,5.5,5.5,0,'rgba(110,60,25,.65)');ell(-4,-13,1.8,1.8,0,'#ffe85a');ell(4,-13,1.8,1.8,0,'#ffe85a')}
 const BART={bossZ:1,bossT:1,bossR:1,bossG:1};
+/* where the drawn body sits inside a boss sheet's first frame, as a share of the frame width; used to keep the body on the boss's centre when it turns */
+function bartCx(t){const im=KFI['bart_'+t+'_move'];if(!im||!im.complete||!im.naturalWidth)return 0;if(im.__cx!==undefined)return im.__cx;try{const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,160,160,0,0,160,160);const d=g.getImageData(0,0,160,160).data;let sx=0,sa=0;for(let i=3;i<d.length;i+=4){const a=d[i];if(a>40){sx+=(((i-3)>>2)%160)*a;sa+=a}}im.__cx=sa?sx/sa/160-.5:0}catch(_){im.__cx=0}return im.__cx}
 function bossArt(e){if(NB[e.type])return nbDraw(e);if(!BART[e.type])return false;const dead=e.bdT!==undefined;const ak=dead?null:e.air>0?'flight':e.lz>0?'laser':e.art>0?'artillery':e.sm>0?'summon':e.cs>0?'cast':null;const k=dead?'death':ak?ak:(e.s===1||e.s===2||e.s===3)?'strike':'move',im=KFI['bart_'+e.type+'_'+k];if(!im)return false;
   let f;if(ak){if(ak==='flight'){const el=e.airT||0;f=el<.5?Math.min(2,Math.floor(el/.5*3)):e.air<.6?6+Math.min(1,Math.floor((.6-e.air)/.3)):(Math.floor(S.time*6)%2?3:5)}else if(ak==='laser')f=e.lzf?5:Math.min(4,Math.floor((1-e.lz)/.65*5));else{const tot=ak==='artillery'?.8:ak==='summon'?1:.8,v=ak==='artillery'?e.art:ak==='summon'?e.sm:e.cs;f=Math.min(7,Math.floor((1-v/tot)*8))}if(ak==='laser'&&e.lzf&&e.lz>0&&S.lzd)S.lzd.push(e)}else if(dead)f=Math.min(7,Math.floor(e.bdT/1.2*8));else if(k==='strike'){const F=FAMT[famOf(e.type)];f=e.s===1?Math.min(3,Math.floor((1-Math.max(0,e.st)/(e.sT||F[0]))*4)):e.s===2?4+Math.min(1,Math.floor((1-Math.max(0,e.st)/F[1])*2)):6+Math.min(1,Math.floor((1-Math.max(0,e.st)/F[2])*2))}else f=Math.floor((e.ph||S.time)*10+(e.fo===undefined?(e.fo=(Math.abs(e.x)%9)|0):e.fo))%8;
   /* the ghost boss floats: its drawn walk frames do not line up with each other, so one frame is held and the hover is animated smoothly instead */
   let hv=0,hs=1,hl=0;if(e.type==='bossG'&&k==='move'){f=0;const t=S.time*2.2;hv=Math.sin(t)*4;hs=1+Math.sin(t+1.2)*.02;hl=Math.max(-.1,Math.min(.1,(e.bvx||0)/900))}
-  const D=e.r*4.2,flip=(S.p.x<e.x);ctx.save();if(e.nbAl!==undefined)ctx.globalAlpha*=Math.max(0,Math.min(1,e.nbAl));ctx.translate(0,e.r*.55+hv);if(hl)ctx.rotate(hl);if(flip)ctx.scale(-1,1);if(hs!==1)ctx.scale(2-hs,hs);ctx.drawImage(im,f*160,0,160,160,-D/2,-D*.86-(e.air>0&&(e.airT||0)>.4&&e.air>.4?e.r*.5:0),D,D);ctx.restore();return true}
+  const D=e.r*4.2,flip=!eFaceR(e,(S.p.x-e.x)/Math.max(8,e.r),.45);ctx.save();if(e.nbAl!==undefined)ctx.globalAlpha*=Math.max(0,Math.min(1,e.nbAl));ctx.translate(0,e.r*.55+hv);if(hl)ctx.rotate(hl);if(flip)ctx.scale(-1,1);if(hs!==1)ctx.scale(2-hs,hs);{const bc=bartCx(e.type);if(bc)ctx.translate(-bc*D,0)}ctx.drawImage(im,f*160,0,160,160,-D/2,-D*.86-(e.air>0&&(e.airT||0)>.4&&e.air>.4?e.r*.5:0),D,D);ctx.restore();return true}
 const ETN={n:0};function eDraw(e,x,y){if(e.fadeT!==undefined){const a0=ctx.globalAlpha;ctx.globalAlpha=Math.max(0,Math.min(1,e.fadeT/.7));try{enemy(e,x,y)}finally{ctx.globalAlpha=a0}return}if(!(e.fl>0)||S.demo||ETN.n>=(LITE?6:14)||e.dieT!==undefined){enemy(e,x,y);return}ETN.n++;const u=Math.min(1,e.fl/.08),Wd=Math.ceil(e.r*6+60),m=ctx.getTransform?ctx.getTransform():null,k=m?Math.hypot(m.a,m.b):1;if(!window.__EFC)window.__EFC=document.createElement('canvas');const C=window.__EFC,pw=Math.ceil(Wd*k);if(C.width<pw){C.width=pw;C.height=pw}const c=C.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,pw,pw);c.setTransform(k,0,0,k,0,0);c.imageSmoothingEnabled=ctx.imageSmoothingEnabled;const o=ctx,f0=e.fl;ctx=c;e.fl=0;try{enemy(e,Wd/2,Wd/2)}finally{ctx=o;e.fl=f0}c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(215,30,30,'+(.55*u).toFixed(3)+')';c.fillRect(0,0,pw,pw);c.globalCompositeOperation='source-over';ctx.drawImage(C,0,0,pw,pw,x-Wd/2,y-Wd/2,Wd,Wd)}
 function eTell(e){const f=famOf(e.type),F=FAMT[f],T=ET[e.type],a=Math.atan2(S.p.y-e.y,S.p.x-e.x),ca=Math.cos(a),sa=Math.sin(a),r=e.r;let ox=0,oy=0,sx=1,sy=1,al=1;
   if(f==='ghost'&&!(BART[e.type]&&T.boss)){oy+=Math.sin(S.time*2.4+(e.gp===undefined?(e.gp=rnd()*7):e.gp))*r*.22}

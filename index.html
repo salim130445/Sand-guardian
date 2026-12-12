@@ -4644,11 +4644,20 @@ function bevDrawLow(cx,cy){const v=S.bev,ph=(v&&v.ph)||1,x=-cx,y=-cy,th=(v&&v.th
  ctx.restore();bevZonesDraw(cx,cy)}
 /* Claude 2: boss intro with its title, phase banners, the boss cracking at each chest level, a glow before each attack, a fiery aura in the last phase, phase lighting, and the final 10-second frenzy. */
 /* Claude 2: painted effects from ChatGPT's pack (img/gx), loaded only for the boss fight: impacts, ground warnings, portals, graves, mines, tornadoes, the armour shatter and the intro pillar. */
-const BEVGX=['magma','mhit','warn','water','vortex','shatter','pillar','ring','spikes','hand','coffin','mine','tornado','quake','pool','thunder','tidal'];
+const BEVGX=['skS','skM','skA','magma','mhit','warn','water','vortex','shatter','pillar','ring','spikes','hand','coffin','mine','tornado','quake','pool','thunder','tidal'];
 function bevGxLoad(){for(const k of BEVGX){const id='gx_'+k;if(!KFI[id]){const im=new Image();im.decoding='async';im.src='img/gx/'+k+'.webp';KFI[id]=im}}}
 function bevGx(k){const im=KFI['gx_'+k];return im&&im.complete&&im.naturalWidth>0?'gx_'+k:null}
 function bevGfx(x,y,k,s,life,o){const id=bevGx(k);if(id)kfx(x,y,id,Object.assign({c:'w',life:life||.5,s0:s*.8,s1:s,a:1,add:0,r:0,fade:1},o||{}))}
 function bevGdraw(k,x,y,s,a,rot){const id=bevGx(k);if(!id)return;const im=KFI[id];ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);if(rot)ctx.rotate(rot);ctx.drawImage(im,-s/2,-s/2,s,s);ctx.restore()}
+/* Claude 2: three skeleton followers from ChatGPT's art. The red swordsman comes in small groups from the first phase, the purple mage joins in the second phase and casts from a distance, and the golden armoured one joins in the last phase and takes half damage. Each fades away with a ghost in its colour. */
+Object.assign(ET,{skS:{hp:40,spd:80,r:14,dmg:9,xp:2,c:'#c0392b',fam:'zomb',bvsk:'skS',an:'محارب هيكل'},skM:{hp:30,spd:62,r:14,dmg:7,xp:2,c:'#8e44ad',fam:'zomb',bvsk:'skM',an:'ساحر هيكل'},skA:{hp:130,spd:46,r:18,dmg:14,xp:3,c:'#d4a017',fam:'zomb',bvsk:'skA',ab:'armor',an:'هيكل مدرّع'}});
+const BEVSKC={skS:'255,80,60',skM:'190,110,255',skA:'255,205,80'};
+function bevSkArt(e){const T=ET[e.type];if(!T||!T.bvsk)return false;const id='gx_'+T.bvsk,im=KFI[id];if(!im||!im.complete||!im.naturalWidth)return false;
+ const fw=im.naturalWidth/5,fh=im.naturalHeight/3,dead=e.dieT!==undefined,f=dead?0:Math.floor(S.time*(T.spd>70?16:12)+(e.gp===undefined?(e.gp=(rnd()*15)|0):e.gp))%15,D=e.r*4.3,w=D*fw/fh,R=eFaceR(e,Math.cos(e.ang||0),.4);
+ ctx.save();if(dead)ctx.globalAlpha*=Math.max(0,1-e.dieT/.34);if(!R)ctx.scale(-1,1);ctx.drawImage(im,(f%5)*fw,Math.floor(f/5)*fh,fw,fh,-w/2,e.r*.9-D,w,D);
+ if(e.fl>0&&!dead){ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.55;ctx.drawImage(im,(f%5)*fw,Math.floor(f/5)*fh,fw,fh,-w/2,e.r*.9-D,w,D)}ctx.restore();
+ if(dead){const k=e.dieT/.34,c=BEVSKC[e.type],y=-e.r*1.5-k*e.r*3,g=ctx.createRadialGradient(0,y,0,0,y,e.r*1.4);g.addColorStop(0,'rgba('+c+','+(.7*(1-k)).toFixed(3)+')');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,y,e.r*1.1,e.r*1.5,0,0,TAU);ctx.fill()}
+ return true}
 function bevCss(){if($('bevCss2'))return;const st=document.createElement('style');st.id='bevCss2';st.textContent='#bevBan{position:fixed;left:50%;top:24%;transform:translate(-50%,-12px) scale(.92);opacity:0;pointer-events:none;z-index:59;text-align:center;direction:rtl;transition:opacity .25s,transform .25s;white-space:nowrap}#bevBan.on{opacity:1;transform:translate(-50%,0) scale(1)}#bevBan b{display:block;font:400 26px Lalezar,Tajawal,sans-serif;color:#ffe6a8;text-shadow:0 2px 0 #3a1a08,0 0 16px rgba(255,170,60,.6)}#bevBan i{display:block;font:700 14px Tajawal,sans-serif;font-style:normal;color:#f6ead6;text-shadow:0 1px 3px #000;margin-top:2px}#bevBan.big b{font-size:40px}#bevBan.big i{font-size:17px;color:#ffd27a}#bevHud .bvPc{font-size:12px;color:#bfe9a8}#bevHud .bvPc.dn{color:#ffb3a0}#bevHud.fz{border-color:#ff3a2a;box-shadow:0 0 14px rgba(255,60,40,.7)}';document.head.appendChild(st)}
 function bevBan(t,s,d,big){bevCss();let b=$('bevBan');if(!b){b=document.createElement('div');b.id='bevBan';b.setAttribute('aria-hidden','true');document.body.appendChild(b)}b.className=big?'big':'';b.innerHTML='<b>'+t+'</b>'+(s?'<i>'+s+'</i>':'');void b.offsetWidth;b.classList.add('on');clearTimeout(bevBan.tm);bevBan.tm=setTimeout(()=>{const e=$('bevBan');if(e)e.classList.remove('on')},(d||1.8)*1000)}
 function bevBanOff(){clearTimeout(bevBan.tm);const e=$('bevBan');if(e)e.remove()}
@@ -4731,7 +4740,7 @@ function bevZonesDraw(cx,cy){const pic=S.bev.z.length<=40;for(const z of S.bev.z
 /* Claude 2: boss followers arrive through portals shown a second early, in formations (two sides, a pincer, a line, a ring with an escape gap); some have jobs: guards that shield the boss (boss takes less damage while they live), archers that keep away and shoot, bombers; and one elite per phase that bursts into coins. */
 function bevPortal(x,y,n,m,role){const d=Math.hypot(x,y),mx=BEVR-45;if(d>mx){x*=mx/d;y*=mx/d}S.bev.pt.push({x,y,t:0,w:1.1,n,m,role})}
 function bevWave(ph){const v=S.bev,p=S.p,B=S.boss;let al=0;for(const e of S.en)if(!e.dead&&e!==B&&!e.bvc)al++;if(al>=(ph===2?10:16))return;
- const m=MIXF(ph*2).filter(t=>ET[t]&&!ET[t].boss&&!ET[t].n);if(!m.length)return;
+ const m=MIXF(ph*2).filter(t=>ET[t]&&!ET[t].boss&&!ET[t].n).concat(['skS','skS','skM','skM'],ph>2?['skA','skA','skA']:[]);
  const f=['edge','pincer','line','ring'][(rnd()*(ph===2?3:4))|0],py=p.y+10,a0=Math.atan2(py-(B?B.y:0),p.x-(B?B.x:0));
  if(f==='edge'){const a=rnd()*TAU;for(let i=0;i<2;i++){const b=a+i*Math.PI;let x=Math.cos(b)*(BEVR-50),y=Math.sin(b)*(BEVR-50);if(Math.hypot(x-p.x,y-py)<170){x=-x;y=-y}bevPortal(x,y,3,m)}}
  else if(f==='pincer'){for(const s of[1,-1])bevPortal(p.x+Math.cos(a0+s*Math.PI/2)*260,py+Math.sin(a0+s*Math.PI/2)*260,3,m)}
@@ -4744,9 +4753,10 @@ function bevMobs(dt){const v=S.bev,p=S.p,B=S.boss,ph=v.ph;
   for(let i=0;i<o.n;i++){const ty=!o.role&&i===0&&bm.length&&rnd()<.5?bm[(rnd()*bm.length)|0]:o.m[(rnd()*o.m.length)|0];let e=null;try{e=spawnAt(ty,o.x+(rnd()-.5)*40,o.y+(rnd()-.5)*30)}catch(_){}if(!e)continue;e.bvM=1;
    if(o.role==='g'&&B){e.bvG=1;e.go=Math.atan2(o.y-B.y,o.x-B.x);e.hp=e.mhp=e.hp*3}
    else if(o.role==='e'){e.bvE=1;e.r=(e.r||14)*1.45;e.hp=e.mhp=e.hp*6;e.dmg=(e.dmg||8)*1.3;v.el=e;hint('bevEl','وحش نخبة! اقتله وياخذك فلوس',12)}
-   else if(i===o.n-1&&ET[ty].ab!=='boom'&&rnd()<.45){e.bvA=1;e.spd*=.6}}
+   else if(ty==='skM'||(i===o.n-1&&ET[ty].ab!=='boom'&&rnd()<.45)){e.bvA=1;e.spd*=.6}}
   if(KFI.fslam)kfx(o.x,o.y,'fslam',{fr:8,life:.4,s0:60,s1:70,add:0,r:0})}
  v.pt=v.pt.filter(o=>o.t<o.w+.35);
+ if(ph===1&&BEVT-v.t>12){v.s1=(v.s1===undefined?0:v.s1)-dt;if(v.s1<=0){v.s1=13;let al=0;for(const e of S.en)if(e.type==='skS'&&!e.dead)al++;if(al<4){const a=rnd()*TAU;let x=Math.cos(a)*(BEVR-60),y=Math.sin(a)*(BEVR-60);if(Math.hypot(x-p.x,y-p.y)<200){x=-x;y=-y}bevPortal(x,y,2,['skS'])}}}
  if(ph>1&&v.elP!==ph){v.elP=ph;const m=MIXF(ph*2).filter(t=>ET[t]&&!ET[t].boss&&!ET[t].n&&ET[t].ab!=='boom');if(m.length){const a=rnd()*TAU;let x=Math.cos(a)*(BEVR-60),y=Math.sin(a)*(BEVR-60);if(Math.hypot(x-p.x,y-p.y)<200){x=-x;y=-y}v.pt.push({x,y,t:0,w:1.3,n:1,m:[m[0]],role:'e'})}}
  if(v.el&&(v.el.dead||!S.en.includes(v.el))){const e=v.el;v.el=null;for(let i=0;i<10;i++){if(S.gems.length>=80)break;const a=rnd()*TAU,r=20+rnd()*45,g={x:e.x+Math.cos(a)*r,y:e.y+Math.sin(a)*r,v:3,big:true};bevKeep(g,20);S.gems.push(g)}bevGfx(e.x,e.y-e.r,'ring',e.r*5,.6,{add:1});bevBan('قتلت وحش النخبة!','فلوس زيادة',1.4)}
  let gd=0;for(const e of S.en){if(e.dead||e===B)continue;
@@ -6663,7 +6673,7 @@ function enemy(e,x,y){ctx.save();ctx.translate(x,y);const tl=eTell(e);ctx.transl
   if(tl.f==='robot'&&(e.s===1||e.s===2)){const on=Math.floor(S.time*14)%2;ctx.fillStyle=on?'#ff3a2a':'#ffd23f';ctx.beginPath();ctx.arc(0,-e.r-7,3.5,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,80,40,.3)';ctx.beginPath();ctx.arc(0,-e.r-7,8,0,TAU);ctx.fill()}
   if(e.fu!==undefined&&Math.floor(S.time*16)%2){ctx.fillStyle='rgba(255,180,40,.55)';ctx.beginPath();ctx.arc(0,0,e.r+4,0,TAU);ctx.fill()}
   if(e.tel>0){ctx.strokeStyle='rgba(255,40,30,'+(.5+Math.sin(S.time*30)*.4)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,e.r+8,0,TAU);ctx.stroke()}
-  if(bossArt(e)){}else if(monNew(e)){}else if(enemySpr(e)){}else if(e.type==='dust')dust(e,e.fl>0);else{ctx.rotate(e.ang);const s=e.r/13;ctx.scale(s,s);const fl=e.fl>0;
+  if(bossArt(e)){}else if(ET[e.type].bvsk&&bevSkArt(e)){}else if(monNew(e)){}else if(enemySpr(e)){}else if(e.type==='dust')dust(e,e.fl>0);else{ctx.rotate(e.ang);const s=e.r/13;ctx.scale(s,s);const fl=e.fl>0;
     if(e.type==='lizard'||e.type==='glizard')lizard(e,fl,e.type==='glizard');else if(e.type==='beetle')beetle(e,fl);else if(e.type==='cobra'||e.type==='rcobra')cobra(e,fl,e.type==='rcobra');else if(e.type==='crab')crab(e,fl);else scorp(e,fl)}
   ctx.restore();
   if(e.dieT!==undefined)return;

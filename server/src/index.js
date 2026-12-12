@@ -169,7 +169,10 @@ export default {
 
       if (method === 'POST' && path === '/v1/boss/score') {
         const b = await body(req), ev = bossNow(), damage = int(b.damage), seconds = int(b.seconds), t = now(), region = country(req);
-        if (String(b.event || '') !== ev.id) return J({ error: 'event_closed', event: ev.id }, 409);
+        // A fight that started just before the boss changed still counts for the boss it was fought against.
+        const evId = String(b.event || ''), prevId = 'boss-' + (Number(ev.id.slice(5)) - 1), late = evId === prevId && Date.now() / 1000 - ev.starts < 180;
+        if (evId !== ev.id && !late) return J({ error: 'event_closed', event: ev.id }, 409);
+        if (late) { ev.id = prevId; ev.ends = ev.starts; ev.starts = ev.starts - BOSS_PERIOD; }
         if (damage === null || seconds === null || damage < 0 || seconds < 1 || seconds > BOSS_SECONDS + 5 || damage > seconds * BOSS_MAX_DPS) return J({ error: 'score_rejected' }, 422);
         await env.DB.prepare('INSERT OR IGNORE INTO events (id, name, starts_at, ends_at, max_dps, max_seconds) VALUES (?,?,?,?,?,?)').bind(ev.id, 'boss challenge', ev.starts, ev.ends, BOSS_MAX_DPS, BOSS_SECONDS + 5).run();
         await env.DB.prepare('INSERT INTO scores (event_id, player_id, damage, seconds, updated_at, region) VALUES (?,?,?,?,?,?) ON CONFLICT(event_id, player_id) DO UPDATE SET damage = excluded.damage, seconds = excluded.seconds, updated_at = excluded.updated_at, region = excluded.region WHERE excluded.damage > scores.damage').bind(ev.id, me.id, damage, seconds, t, region).run();

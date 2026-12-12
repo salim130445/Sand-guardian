@@ -25,7 +25,9 @@
       .then(function (r) { clearTimeout(t); return r.json().then(function (j) { return { status: r.status, json: j }; }); });
   }
   // Cloud save: the game's saved keys are copied to the server, and brought back after an account code is entered.
-  function localSave() { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sg-[a-z0-9-]+$/.test(k) && k !== KEY && k !== 'sg-code-ok') o[k] = localStorage.getItem(k); } } catch (e) {} return o; }
+  function localSave() { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sg-[a-z0-9-]+$/.test(k) && k !== KEY && k !== 'sg-code-ok' && !SKIP.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; }
+  // Caches and this phone's own speed settings stay out of the cloud save: the translation cache alone can be larger than the whole save limit.
+  var SKIP = /^sg-(i18n|diag|lite|fxl)$/;
   var lastUp = '', lastUpAt = 0;
   function upload(force) {
     if (!online || !st || !st.token || st.pull) return;
